@@ -1,16 +1,17 @@
 <div align="right">
-  <a href="./README.md">Traditional Chinese</a> | <a href="./README.zh-Hans.md">Simplified Chinese</a> | <strong>English</strong>
+  <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 5: Type-Safe Agent (Pydantic AI structured output)
+# Exercise 5: Reject an answer in the wrong format (Pydantic AI)
 
-Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 5.
+> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' structured output / type-safe chapter**
+> 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' structured output / type-safe chapter**
 > - [Pydantic AI official docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor) (another route to typed output)
-> - Full references in [Stage 4 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> - Full references in [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Task
@@ -26,23 +27,27 @@ class AnswerWithConfidence(BaseModel):
 
 Pydantic AI puts **schema validation**—rules about data shape—into the program. If the LLM violates the schema, the framework can reject or retry it. This checks the shape; it **does not prove the answer is true**.
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** Do not mix this Pydantic requirement set with the CrewAI exercises.
 
-### Path A (default, free, local)
+<a id="path-a-default-free-local"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
 Budget: the model API costs **$0**. Local hardware, electricity, and retry time still have a cost.
 
-### Path B (Anthropic, compare a cloud result)
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -55,10 +60,15 @@ Pinned default: `claude-haiku-4-5-20251001`. A request with 2,000 input + 1,000 
 <summary>macOS/Linux commands and verification information</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# Only if you want to compare Claude
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydantic AI testing](https://ai.pydantic.dev/testing/) | [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
@@ -78,10 +88,10 @@ Official sources: [Pydantic AI output](https://ai.pydantic.dev/output/) | [Pydan
 ## Why type-safe agents matter
 
 ```
-Stage 3 Exercise 6: schema = JSON Schema in the prompt
+C1 Exercise 6: schema = JSON Schema in the prompt
     LLM sees it, but what it returns is up to the LLM (may violate)
 
-Stage 4 Exercise 5: schema = Pydantic model in code
+C3 Exercise 5: schema = Pydantic model in code
     LLM violates → framework auto-raises → retry / fix
     A successful output has passed runtime shape checks
     Factual truth still needs a separate check
@@ -96,7 +106,7 @@ For production:
 | Out of bound (confidence=1.5) | Downstream gets bad data | Reject, retry |
 | Extra fields | Depends on your parser | Handled by the Pydantic model's configuration |
 
-**Bottom line**: typed output is useful when downstream code needs fixed fields. Stage 3 Exercise 6 teaches schema design; this exercise turns a schema into a runtime contract and reminds you to add fact checking.
+**Bottom line**: typed output is useful when downstream code needs fixed fields. C1 Exercise 6 teaches schema design; this exercise turns a schema into a runtime contract and reminds you to add fact checking.
 
 ## Core Pydantic AI concepts
 
@@ -130,7 +140,8 @@ Agent(..., retries=3)  # default 1, configurable
 
 When Pydantic AI sees a ValidationError, it appends the error message back into the prompt and asks the LLM to retry.
 
-## What to watch on each path
+<a id="what-to-watch-on-each-path"></a>
+## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -155,6 +166,8 @@ When Pydantic AI sees a ValidationError, it appends the error message back into 
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
 
 ## Extensions
 

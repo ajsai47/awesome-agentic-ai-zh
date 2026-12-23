@@ -2,9 +2,9 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 4：把完整 RAG 接起來
+# 練習 4：先找資料，再請模型回答（RAG）
 
-← 回到 [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.md#練習-4完整-rag-流水線)
+← 回到 [C2 — 查資料、記偏好](../../../stages/06-memory-rag.md#練習-4完整-rag-流水線)
 
 **RAG（Retrieval-Augmented Generation，檢索增強生成）** 會先找資料，再讓模型看著資料回答。它像開卷考試：先翻到對的頁，再作答。
 
@@ -33,19 +33,21 @@
 
 <sub>資料查核：2026-08-30 UTC。</sub>
 
-## ▶️ Path A（Ollama、本機免費）
+<a id="-path-aollama本機免費"></a>
+## ▶️ 本機版（Ollama、免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 模型在本機執行，API 費用是 **$0**。
 
 <details markdown="1">
-<summary>Path B（Anthropic）</summary>
+<summary>雲端版（Anthropic）</summary>
 
 ```powershell
 pip install -r requirements.txt
@@ -64,7 +66,7 @@ python starter_anthropic.py
 
 </details>
 
-**Stage 06 總預算**：五個 Path A 全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端 Path 時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
+**C2 總預算**：五題的本機版全部跑完，API 費用仍是 **$0**（不含下載、磁碟與電費）。選跑雲端版時，費用依 embedding／輸入／輸出 token 實際用量計算；先設小額帳戶上限，成功跑一次就停。
 
 ## ✅ 不連 API 的完整檢查
 

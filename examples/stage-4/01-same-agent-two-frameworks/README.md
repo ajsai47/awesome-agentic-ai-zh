@@ -2,15 +2,16 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 1：同一個 agent、兩個 framework（LangGraph + CrewAI）
+# 練習 1：同一段簡介，用兩個框架各做一次（LangGraph、CrewAI）
 
-對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
+對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 1。
 > 🎓 先執行兩個離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看兩套框架寫的摘要，再啟動本機模型。[教材使用說明](../../../docs/HOW_TO_USE.md)
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 framework 對照 / orchestration 章節**
+> 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**本練習對應 hello-agents 的 framework 對照 / orchestration 章節**
 > - [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) + [CrewAI 官方 docs](https://docs.crewai.com/)
-> - 完整 references 見 [Stage 4 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
+> - 完整 references 見 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
 ## 任務
@@ -23,18 +24,20 @@
 
 分別用 **LangGraph** 和 **CrewAI** 做一次，比較兩種框架如何安排這些步驟。
 
-## 怎麼跑 — 兩條路徑 + 兩個 framework
+<a id="怎麼跑--兩條路徑--兩個-framework"></a>
+## 怎麼跑 — 兩種版本 + 兩個 framework
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把五個 `requirements.txt` 混在一起安裝；它們示範不同 framework，套件需求可能互相衝突。
 
 <a id="local-comparison"></a>
 
-### Path A（默認、本機免費）
+<a id="path-a默認本機免費"></a>
+### 本機版（預設、免費）
 
 在本題的資料夾先跑兩個離線測試。兩次都看到 `all pass` 再往下做。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_crewai.py
@@ -51,7 +54,8 @@ ollama pull qwen2.5:3b
 
 預算：模型 API 是 **$0**；電腦記憶體、電力與下載時間仍有成本。
 
-### Path B（Anthropic、比較雲端結果）
+<a id="path-banthropic比較雲端結果"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -64,7 +68,7 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 <summary>macOS／Linux 指令與查核資訊</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ./.venv/bin/python test.py
 ./.venv/bin/python test_crewai.py
@@ -82,7 +86,7 @@ ollama pull qwen2.5:3b
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # LangGraph 行為
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路徑行為
+.\.venv\Scripts\python.exe test_anthropic.py # 雲端版的行為
 .\.venv\Scripts\python.exe test_crewai.py # CrewAI 行為
 ```
 
@@ -139,6 +143,8 @@ crew.kickoff()
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

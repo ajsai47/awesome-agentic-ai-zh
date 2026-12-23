@@ -2,13 +2,15 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 路线 B｜同事敢用你做的比价工具吗？
+# 路线 C｜同事敢用你做的比价工具吗？
 
-在 GitHub 打开这份教材的项目主页，选择正在阅读的分支，再点 **Code → Download ZIP**。解压后找到 `examples/capstone/quotation-review`。保留同一级的 `materials` 和 `builder` 两个文件夹。路线 A 的练习包只有数据。
+<a id="路线-b同事敢用你做的比价工具吗"></a>
+
+在 GitHub 打开这份教材的项目主页，选择正在阅读的分支，再点 **Code → Download ZIP**。解压后找到 `examples/capstone/quotation-review`。`materials` 和 `builder` 两个文件夹要放在同一级。路线 A、B 的练习包只有数据。
 
 三个语言版本的程序都读 `materials/zh-TW` 里的模拟邮件和丙家商品页。Q17 原始条件由人工录入。读不到商品页就标记 `unavailable`。写入示范只改甲家四格，历史、周报、乙家的写入与异常恢复记录留给你完成。程序没有邮箱、定时运行、发信或下单功能。
 
-在`builder` 文件夹打开终端，用 Python 3.11 以上版本运行第一批。预览和评分只用标准库，无需账号，离线即可运行。
+在 `builder` 文件夹打开终端，用 Python 3.11 以上版本运行第一批。预览和评分只用标准库，无需账号，离线即可运行。
 
 ```powershell
 python starter.py
@@ -64,7 +66,7 @@ python3 starter.py approve
 
 </details>
 
-这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。
+这个练习同时只让一个人操作。`stage` 会把甲家的版本、单价、来源和核对时间列在 `.cache/review.json`。清单里的 `E8 版本` 是表格的一格，`E08` 才是邮件编号。
 
 1. 先按 Enter 拒绝。检查原表有没有变。
 2. **试一次中断。** 把 `.cache/review.json` 改名为 `paused.json`，再运行 `python starter.py approve`。找不到原清单时，程序应该停下来，不能写表。记下错误信息。
@@ -87,7 +89,7 @@ python3 starter.py approve
 程序用固定的 E10 片段要求 JSON，只显示建议，与评分和写入分开。
 
 <details markdown="1">
-<summary>Path A｜本地 Ollama（默认）</summary>
+<summary>本地版｜Ollama（默认）</summary>
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -111,7 +113,7 @@ python3 starter.py suggest
 </details>
 
 <details markdown="1">
-<summary>Path B｜选用 Anthropic 云端比较</summary>
+<summary>云端版｜选用 Anthropic 比较</summary>
 
 先安装 `requirements.txt`，在环境变量设置 `ANTHROPIC_API_KEY`。只在同意将这段虚构文字传到云端后，才运行 `python starter_anthropic.py`。每次调用 `claude-haiku-5-5` 一次，最多 512 个输出 token，无自动重试。完整比较运行一次云端，按账号的实际输入与输出计费，重跑另计。
 
@@ -153,4 +155,4 @@ python3 test_anthropic.py
 
 </details>
 
-`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[项目要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [Stage 7 审批与恢复](../../../stage-7/06-safe-execution/README.zh-Hans.md)。
+`python test.py` 和 `python test_anthropic.py` 用模拟回复检查格式，无法判断真实模型质量。回到[专题要求](../../../../CAPSTONE.zh-Hans.md#track-b-project)或参考 [C4 批准与恢复](../../../stage-7/06-safe-execution/README.zh-Hans.md)。

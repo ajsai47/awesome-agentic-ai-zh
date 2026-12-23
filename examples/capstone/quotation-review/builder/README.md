@@ -2,9 +2,11 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 路線 B｜同事敢用你做的比價工具嗎？
+# 路線 C｜同事敢用你做的比價工具嗎？
 
-在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 A 的練習包只有資料。
+<a id="路線-b同事敢用你做的比價工具嗎"></a>
+
+在 GitHub 打開這份教材的專案首頁，選你正在讀的分支，再按 **Code → Download ZIP**。解壓縮後找到 `examples/capstone/quotation-review`。保留並排的 `materials` 和 `builder` 兩個資料夾。路線 A、B 的練習包只有資料。
 
 三種語言的程式都讀 `materials/zh-TW` 裡的模擬信和丙家商品頁。Q17 原始條件由人抄錄。讀不到商品頁就標記 `unavailable`。寫入示範只改甲家四格，歷史、週報、乙家的寫入與異常復原紀錄留給你完成。程式沒有信箱、排程、寄信或下單功能。
 
@@ -64,7 +66,7 @@ python3 starter.py approve
 
 </details>
 
-這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。
+這個練習同時只讓一個人操作。`stage` 會把甲家的版本、單價、來源和查核時間列在 `.cache/review.json`。清單裡的 `E8 版本` 是表格的一格，`E08` 才是信件編號。
 
 1. 先按 Enter 拒絕。檢查原表有沒有變。
 2. **試一次中斷。** 把 `.cache/review.json` 改名為 `paused.json`，再跑 `python starter.py approve`。找不到原清單時，程式應該停下來，不能寫表。記下錯誤訊息。
@@ -87,7 +89,7 @@ python3 starter.py approve
 程式用固定的 E10 片段要求 JSON，只顯示建議，與評分和寫入分開。
 
 <details markdown="1">
-<summary>Path A｜本機 Ollama（預設）</summary>
+<summary>本機版｜Ollama（預設）</summary>
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -111,7 +113,7 @@ python3 starter.py suggest
 </details>
 
 <details markdown="1">
-<summary>Path B｜選用 Anthropic 雲端比較</summary>
+<summary>雲端版｜選用 Anthropic 比較</summary>
 
 先安裝 `requirements.txt`，在環境變數設定 `ANTHROPIC_API_KEY`。只在同意將這段虛構文字傳到雲端後，才執行 `python starter_anthropic.py`。每次呼叫 `claude-haiku-5-5` 一次，最多 512 個輸出 token，無自動重試。完整比較跑一次雲端，依帳戶的實際輸入與輸出計費，重跑另計。
 
@@ -153,4 +155,4 @@ python3 test_anthropic.py
 
 </details>
 
-`python test.py` 和 `python test_anthropic.py` 用模擬回覆檢查格式，無法判斷真實模型品質。回到[專題要求](../../../../CAPSTONE.md#track-b-project)或參考 [Stage 7 核准與復原](../../../stage-7/06-safe-execution/README.md)。
+`python test.py` 和 `python test_anthropic.py` 用模擬回覆檢查格式，無法判斷真實模型品質。回到[專題要求](../../../../CAPSTONE.md#track-b-project)或參考 [C4 核准與復原](../../../stage-7/06-safe-execution/README.md)。

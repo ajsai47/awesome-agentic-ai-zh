@@ -2,15 +2,16 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-# 练习 2：多 agent 角色分配（CrewAI）
+# 练习 2：一个查、一个写、一个审稿（CrewAI）
 
-对应 [Stage 4 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 2。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+对应 [C3 — Workflow Graph 与 Agent 框架](../../../stages/04-agent-frameworks.zh-Hans.md) 练习 2。
+> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试 `python test.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 两条 SDK path，不是进阶深度教材。深度教材推荐：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章节式 + 16 种 production 能力。**本练习对应 hello-agents 的 multi-agent roles / Crew 章节**
+> 📚 **想学得更深？** 这里只示范重点。想看分章节的教材，可以接着读：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章节的中文教材。**本练习对应 hello-agents 的 multi-agent roles / Crew 章节**
 > - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples)（官方 sequential / hierarchical 范本；⚠️ 已封存 2026-04、仍可当参考）
-> - 完整 references 见 [Stage 4 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
+> - 完整 references 见 [C3 精选 Projects](../../../stages/04-agent-frameworks.zh-Hans.md#-精选-projects)
 
 
 ## 任务
@@ -24,51 +25,60 @@ Researcher → Writer → Critic
 
 这是 **role-based pipeline（角色式流水线）**：你描述每个角色、目标与任务，CrewAI 依顺序传递结果。
 
-## 怎么跑 — 两条路径
+<a id="怎么跑--两条路径"></a>
+## 怎么跑 — 两种版本
 
-> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 Stage 4 五个 `requirements.txt` 混装。
+> ⚠️ **每个练习都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五个 `requirements.txt` 混装。
 
-### Path A（默认、本机免费）
+<a id="path-a默认本机免费"></a>
+### 本地版（默认、免费）
+
+先打开 Ollama。需要手动启动时，**另开一个终端**运行 `ollama serve`，让那个窗口保持打开，再回到原来的窗口。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
-预算：模型 API 是 **$0**；执行时间依 CPU、记忆体、模型与 prompt 而变，请在自己的电脑量测。
+预算：模型 API 是 **$0**；执行时间依 CPU、内存、模型与 prompt 而变，请在自己的电脑测量。
 
-### Path B（Anthropic、比较云端结果）
+<a id="path-banthropic比较云端结果"></a>
+### 云端版（Anthropic、拿来比较）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-预设固定型号：`anthropic/claude-haiku-4-5-20251001`。以 2,000 input + 1,000 output tokens 的单次模型请求为例：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。三个角色可能各调用一次或重试；本练习先设供应商支出上限 **$0.10**。
+默认固定型号：`anthropic/claude-haiku-4-5-20251001`。以 2,000 input + 1,000 output tokens 的单次模型请求为例：`2,000 / 1,000,000 × $1 + 1,000 / 1,000,000 × $5 = $0.007`。三个角色可能各调用一次或重试；本练习先设供应商支出上限 **$0.10**。
 
 <details markdown="1">
-<summary>macOS／Linux 指令与查核资讯</summary>
+<summary>macOS／Linux 命令与核查信息</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比较 Claude 时才需要下面两行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 官方来源：[CrewAI docs](https://docs.crewai.com/)｜[LiteLLM docs](https://docs.litellm.ai/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
-<small>套件、model ID、价格与官方连结查核：2026-08-28 UTC。</small>
+<small>依赖包、model ID、价格与官方链接核查：2026-08-28 UTC。</small>
 </details>
 
 ## 不花钱验证程序逻辑
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # 角色、任务、handoff 与停止条件
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路径行为
+.\.venv\Scripts\python.exe test_anthropic.py # 云端版的行为
 ```
 
 离线测试不调用真模型，但会检查 3 个 agent、3 个 task、sequential process、context dependency、handoff 与可观察的停止条件。模型质量仍要另外实测。
@@ -119,17 +129,18 @@ Crew(..., process=Process.hierarchical) # 多个 manager+worker、需设 manager
 
 这题用 sequential，因为顺序最容易看懂。Hierarchical 会由 manager 分派任务，适合需要动态分工、而且已有评测与停止条件的场景。
 
-## 两个 path 观察重点
+<a id="两个-path-观察重点"></a>
+## 两种版本的观察重点
 
 | 观察项 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
 | Researcher 是否调用 tool | 看 log 与输出验证 | 看 log 与输出验证 |
 | Writer 是否使用研究结果 | 用测试案例检查 | 用相同测试案例检查 |
-| Critic 是否抓到错误 | 不预设一定成功 | 不预设一定成功 |
-| 速度 | 在自己的网络与任务量测 | 在自己的硬体与模型量测 |
+| Critic 是否抓到错误 | 不假定一定成功 | 不假定一定成功 |
+| 速度 | 在自己的网络与任务测量 | 在自己的硬件与模型测量 |
 | 模型 API 成本 | 依 tokens 与调用次数计算 | $0 |
 
-**教学 punchline**：multi-agent 多了交接点；任何角色漏掉资讯，错误都可能往后传。模型大小不是唯一答案，还要测角色 prompt、工具结果、handoff 与停止条件。
+**教学 punchline**：multi-agent 多了交接点；任何角色漏掉信息，错误都可能往后传。模型大小不是唯一答案，还要测角色 prompt、工具结果、handoff 与停止条件。
 
 ## 常见坑
 
@@ -144,6 +155,8 @@ Crew(..., process=Process.hierarchical) # 多个 manager+worker、需设 manager
 $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="ollama/qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 会一直留在这个终端。想换回默认，执行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

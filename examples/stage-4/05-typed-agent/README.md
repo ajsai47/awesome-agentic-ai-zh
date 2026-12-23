@@ -2,15 +2,16 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 5：型別安全 agent（Pydantic AI structured output）
+# 練習 5：答案格式不對，就擋下來（Pydantic AI）
 
-對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 5。
+對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 5。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 structured output / type-safe 章節**
+> 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**本練習對應 hello-agents 的 structured output / type-safe 章節**
 > - [Pydantic AI 官方 docs](https://ai.pydantic.dev/) + [Instructor library](https://github.com/567-labs/instructor)（另一條 typed-output 路線）
-> - 完整 references 見 [Stage 4 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
+> - 完整 references 見 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
 ## 任務
@@ -26,23 +27,27 @@ class AnswerWithConfidence(BaseModel):
 
 Pydantic AI 把 **schema validation（格式規則檢查）** 放進程式：LLM 不照 schema 時，framework 可以拒絕或重試。它能檢查形狀，**不能證明答案內容是真的**。
 
-## 怎麼跑 — 兩條路徑
+<a id="怎麼跑--兩條路徑"></a>
+## 怎麼跑 — 兩種版本
 
 > ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把這題的 Pydantic 需求與 CrewAI 練習混裝。
 
-### Path A（默認、本機免費）
+<a id="path-a默認本機免費"></a>
+### 本機版（預設、免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
 預算：模型 API 是 **$0**；本機硬體、電力與重試時間仍有成本。
 
-### Path B（Anthropic、比較雲端結果）
+<a id="path-banthropic比較雲端結果"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -55,10 +60,15 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 <summary>macOS／Linux 指令與查核資訊</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比較 Claude 時才需要下面兩行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 官方來源：[Pydantic AI output](https://ai.pydantic.dev/output/)｜[Pydantic AI testing](https://ai.pydantic.dev/testing/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
@@ -78,10 +88,10 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 ## 為什麼 type-safe agent 重要
 
 ```
-Stage 3 練習 6：schema = JSON Schema in prompt
+C1 練習 6：schema = JSON Schema in prompt
     LLM 看到、但回什麼是 LLM 決定（可能違反）
 
-Stage 4 練習 5：schema = Pydantic model in code
+C3 練習 5：schema = Pydantic model in code
     LLM 違反 → framework 自動 raise → retry / 修
     成功回傳的 output 已通過 runtime 格式檢查
     內容是否正確仍要另外驗證
@@ -96,7 +106,7 @@ Stage 4 練習 5：schema = Pydantic model in code
 | 邊界錯（confidence=1.5） | 下游用錯誤值 | 拒絕、retry |
 | 多餘欄位 | 依你的 parser 而定 | 依 Pydantic model 設定處理 |
 
-**結論**：下游程式需要固定欄位時，typed output 很有用。Stage 3 練習 6 教 schema 設計；這題把 schema 變成 runtime contract，再提醒你補上事實查核。
+**結論**：下游程式需要固定欄位時，typed output 很有用。C1 練習 6 教 schema 設計；這題把 schema 變成 runtime contract，再提醒你補上事實查核。
 
 ## Pydantic AI 核心觀念
 
@@ -130,7 +140,8 @@ Agent(..., retries=3) # default 1，可調
 
 Pydantic AI 看到 ValidationError、會把錯誤訊息塞回 prompt、要求 LLM 重產。
 
-## 兩個 path 觀察重點
+<a id="兩個-path-觀察重點"></a>
+## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -155,6 +166,8 @@ Pydantic AI 看到 ValidationError、會把錯誤訊息塞回 prompt、要求 LL
 $env:MODEL="claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

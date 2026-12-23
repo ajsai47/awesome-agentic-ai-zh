@@ -6,14 +6,14 @@
 
 这个 repo **本来就是设计给社群一起改良的**——一个人 curate 永远跟不上 AI agent 生态的变化速度。Maintainer 一个季度跑 1 次 review 不够，需要更多眼睛看。
 
-这份 catalog 分**两条轨道**：**Track A**（CLI Power User，`tracks/cli/A1-A3`）跟 **Track B**（Agent Builder，`stages/03-08`，包含 Stage 7.5）。贡献时请注明你动的是哪条轨道——两条的 audience 不一样。
+这份教材分**三条路线**：**路线 A** 直接用 AI Agent（`branches/for-everyday-users.md`）、**路线 B** 用 Coding agent 开发（`tracks/cli/` 和 `stages/05`）、**路线 C** 自己建一套 Agentic Workflow（`stages/03`、`04`、`06`、`07`）。贡献时请注明你动的是哪条路线，三条的读者不一样。
 
 ## 🚪 第一次贡献：好上手的 5 个切入点
 
 不确定从哪开始？挑一个你 30 分钟内能做完的：
 
 1. **🐛 回报过时 entry**：跑 `python scripts/check-repository-freshness.py full`，把归档、停用、搬家或 License 不一致的证据放进 issue
-2. **🔗 修一个失效连结**：你看 stage X 时连结 404 了，直接 PR 改
+2. **🔗 修一个失效链接**：你看 stage X 时链接 404 了，直接 PR 改
 3. **✍️ 补一个 entry 的 `怎么跑` section**：很多 entry 没写安装指令，你跑过就补上
 4. **🌏 修正三语镜像**：对照繁中、简中和英文，把意思不同、链接不同或翻译不顺的地方改好
 5. **💬 对某个 entry 加个人笔记**：你跑过 `练习 3` 卡某个地方，补一句“注意：xxx”
@@ -33,7 +33,7 @@
 
 ### 较低优先（仍然欢迎）
 - 错字修正
-- 连结修正（请先用 `curl -I` 验证）
+- 链接修正（请先用 `curl -I` 验证）
 - Stage 介绍文字优化
 
 ### 不接受
@@ -49,7 +49,7 @@
 ```markdown
 ### [Project Name](url)
 
-| 栏位 | 内容 |
+| 字段 | 内容 |
 |---|---|
 | 语言 | Python / TS / etc. |
 | License | MIT / Apache 2 / ... |

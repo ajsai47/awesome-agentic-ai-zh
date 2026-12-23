@@ -34,12 +34,13 @@ python test_anthropic.py
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試：`python test.py` 和 `python test_anthropic.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
 <details markdown="1">
-<summary>選擇性：用本機 Ollama 跑真模型（Path A）</summary>
+<summary>選擇性：本機版，用 Ollama 跑真模型</summary>
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```bash
 pip install -r requirements.txt
 ollama pull gemma4:e4b
-ollama serve
 python starter.py --live
 ```
 
@@ -48,7 +49,7 @@ python starter.py --live
 </details>
 
 <details markdown="1">
-<summary>選擇性：用 Anthropic 跑真模型（Path B）</summary>
+<summary>選擇性：雲端版，用 Anthropic 跑真模型</summary>
 
 ```bash
 pip install -r requirements.txt
@@ -84,6 +85,6 @@ python starter_anthropic.py --live
 - Anthropic 報認證錯誤：確認 key 放在環境變數，不要寫進程式或 commit。
 - 改良版沒有加分：這是正常結果。記下分數，再一次只改一件事。
 
-> 📚 **想學更深？** 先看 [Anthropic Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)理解「先定成功標準，再改 prompt」；再看 [OpenAI Evals 指南](https://developers.openai.com/api/docs/guides/evals)學較完整的評估流程。需要批次測試時，可接著探索 [`promptfoo/promptfoo`](https://github.com/promptfoo/promptfoo)。完整資源仍放在 [Stage 2 精選 Projects](../../../stages/02-prompt-engineering.md#-精選-projects)，不在這裡重複堆滿頁面。
+> 📚 **想學更深？** 先看 [Anthropic Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) 理解「先定成功標準，再改 prompt」；再看 [OpenAI Evals 指南](https://developers.openai.com/api/docs/guides/evals)學較完整的評估流程。需要批次測試時，可接著探索 [`promptfoo/promptfoo`](https://github.com/promptfoo/promptfoo)。完整資源仍放在 [Stage 2 精選 Projects](../../../stages/02-prompt-engineering.md#-精選-projects)，不在這裡重複堆滿頁面。
 
 </details>

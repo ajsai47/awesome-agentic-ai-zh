@@ -2,9 +2,9 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 4: Wiring Up a Full RAG Pipeline
+# Exercise 4: Find facts first, then answer (RAG)
 
-← Back to [Stage 6 — Memory & RAG](../../../stages/06-memory-rag.en.md#exercise-4-full-rag-pipeline)
+← Back to [C2 — Look things up and remember preferences](../../../stages/06-memory-rag.en.md#exercise-4-full-rag-pipeline)
 
 **RAG (Retrieval-Augmented Generation)** looks things up first, then has the model answer while looking at what it found. It's like an open-book exam: flip to the right page first, then answer.
 
@@ -33,19 +33,21 @@
 
 <sub>Data verified: 2026-08-30 UTC.</sub>
 
-## ▶️ Path A (Ollama, local and free)
+<a id="-path-a-ollama-local-and-free"></a>
+## ▶️ Local version (Ollama, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 python starter.py
 ```
 
 The model runs locally, so the API cost is **$0**.
 
 <details markdown="1">
-<summary>Path B (Anthropic)</summary>
+<summary>Cloud version (Anthropic)</summary>
 
 ```powershell
 pip install -r requirements.txt
@@ -64,7 +66,7 @@ Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/
 
 </details>
 
-**Total Stage 06 budget**: Running all five Path A exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud paths are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
+**Total C2 budget**: Running the local version of all five exercises keeps API fees at **$0** (downloads, disk space, and electricity excluded). Optional cloud versions are billed from actual embedding, input, and output token usage; set a small account cap and stop after one successful run.
 
 ## ✅ Full check without hitting the API
 

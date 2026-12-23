@@ -2,15 +2,16 @@
   <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
 </div>
 
-# 練習 2：多 agent 角色分配（CrewAI）
+# 練習 2：一個查、一個寫、一個審稿（CrewAI）
 
-對應 [Stage 4 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 2。
+對應 [C3 — Workflow Graph 與 Agent 框架](../../../stages/04-agent-frameworks.md) 練習 2。
 > 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
 
-> 📚 **想要 chapter-length 深入版？** 本 folder 的 starter 是 illustrative 版、聚焦核心 pattern + 兩條 SDK path，不是進階深度教材。深度教材推薦：
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ 中文圈最完整、章節式 + 16 種 production 能力。**本練習對應 hello-agents 的 multi-agent roles / Crew 章節**
+> 📚 **想學得更深？** 這裡只示範重點。想看分章節的教材，可以接著讀：
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)　分章節的中文教材。**本練習對應 hello-agents 的 multi-agent roles / Crew 章節**
 > - [CrewAI Examples repo](https://github.com/crewAIInc/crewAI-examples)（官方 sequential / hierarchical 範本；⚠️ 已封存 2026-04、仍可當參考）
-> - 完整 references 見 [Stage 4 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
+> - 完整 references 見 [C3 精選 Projects](../../../stages/04-agent-frameworks.md#-精選-projects)
 
 
 ## 任務
@@ -24,23 +25,27 @@ Researcher → Writer → Critic
 
 這是 **role-based pipeline（角色式流水線）**：你描述每個角色、目標與任務，CrewAI 依順序傳遞結果。
 
-## 怎麼跑 — 兩條路徑
+<a id="怎麼跑--兩條路徑"></a>
+## 怎麼跑 — 兩種版本
 
-> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 Stage 4 五個 `requirements.txt` 混裝。
+> ⚠️ **每個練習都要有自己的 Python 3.11 `.venv`。** 不要把 C3 五個 `requirements.txt` 混裝。
 
-### Path A（默認、本機免費）
+<a id="path-a默認本機免費"></a>
+### 本機版（預設、免費）
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 .\.venv\Scripts\python.exe starter.py
 ```
 
 預算：模型 API 是 **$0**；執行時間依 CPU、記憶體、模型與 prompt 而變，請在自己的電腦量測。
 
-### Path B（Anthropic、比較雲端結果）
+<a id="path-banthropic比較雲端結果"></a>
+### 雲端版（Anthropic、拿來比較）
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -53,10 +58,15 @@ $env:ANTHROPIC_API_KEY="sk-ant-..."
 <summary>macOS／Linux 指令與查核資訊</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 ./.venv/bin/python test.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# 只有想比較 Claude 時才需要下面兩行
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 官方來源：[CrewAI docs](https://docs.crewai.com/)｜[LiteLLM docs](https://docs.litellm.ai/)｜[Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
@@ -68,7 +78,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 ```powershell
 .\.venv\Scripts\python.exe test.py # 角色、任務、handoff 與停止條件
-.\.venv\Scripts\python.exe test_anthropic.py # Anthropic 路徑行為
+.\.venv\Scripts\python.exe test_anthropic.py # 雲端版的行為
 ```
 
 離線測試不呼叫真模型，但會檢查 3 個 agent、3 個 task、sequential process、context dependency、handoff 與可觀察的停止條件。模型品質仍要另外實測。
@@ -87,7 +97,7 @@ researcher = Agent(
 )
 ```
 
-**重點**：`role` 跟 `goal` 影響 prompt 質量很大。不要寫「Agent」、要寫「Researcher who finds factual data」。
+**重點**：`role` 跟 `goal` 影響 prompt 品質很大。不要寫「Agent」、要寫「Researcher who finds factual data」。
 
 ### Task
 
@@ -119,7 +129,8 @@ Crew(..., process=Process.hierarchical) # 多個 manager+worker、需設 manager
 
 這題用 sequential，因為順序最容易看懂。Hierarchical 會由 manager 分派任務，適合需要動態分工、而且已有評測與停止條件的場景。
 
-## 兩個 path 觀察重點
+<a id="兩個-path-觀察重點"></a>
+## 兩種版本的觀察重點
 
 | 觀察項 | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -144,6 +155,8 @@ Crew(..., process=Process.hierarchical) # 多個 manager+worker、需設 manager
 $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="ollama/qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` 會一直留在這個終端機。想換回預設，執行 `Remove-Item Env:MODEL`（macOS／Linux 用 `unset MODEL`）。
 
 ## 延伸
 

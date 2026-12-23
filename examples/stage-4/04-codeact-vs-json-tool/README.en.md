@@ -1,16 +1,17 @@
 <div align="right">
-  <a href="./README.md">Traditional Chinese</a> | <a href="./README.zh-Hans.md">Simplified Chinese</a> | <strong>English</strong>
+  <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-# Exercise 4: CodeAct vs JSON tool (Smolagents)
+# Exercise 4: Let it write code, or only use tools? (Smolagents)
 
-Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 4.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md) for the full method.
+Pairs with [C3 — Workflow Graphs & Agent Frameworks](../../../stages/04-agent-frameworks.en.md) Exercise 4.
+> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
 
-> 📚 **Want the chapter-length version?** The starter in this folder is an illustrative build focused on the core pattern plus two SDK paths — it is not in-depth teaching material. Recommended for depth:
-> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) ⭐ the most complete Chinese-language course out there — chapter by chapter, plus 16 production capabilities. **This exercise maps to hello-agents' CodeAct vs JSON tool chapter**
+> 📚 **Want to go deeper?** This folder shows only the main idea. For full chapters, continue with:
+>
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) — a chapter-by-chapter course in Chinese. **This exercise maps to hello-agents' CodeAct vs JSON tool chapter**
 > - [Smolagents official cookbook](https://github.com/huggingface/smolagents/tree/main/examples)
-> - Full references in [Stage 4 Curated Projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
+> - Full references in [C3 curated projects](../../../stages/04-agent-frameworks.en.md#-curated-projects)
 
 
 ## Two agent-action paradigms
@@ -22,17 +23,20 @@ Pairs with [Stage 4 — Workflow Graphs & Agent Frameworks](../../../stages/04-a
 
 **Use CodeAct to calculate a population ratio.** Compare this approach with Exercises 1 and 3. How does having the model write code differ from calling a tool with JSON?
 
-## How to run — two paths
+<a id="how-to-run--two-paths"></a>
+## How to run — two versions
 
 > ⚠️ **Give each exercise its own Python 3.11 `.venv`.** This one also requires Docker. Never run model-generated code directly on the host. This teaching container may still access the network, so do not put secrets or private data inside it.
 
-### Path A (default, free, local)
+<a id="path-a-default-free-local"></a>
+### Local version (default, free)
+
+Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ollama pull qwen2.5:3b
-ollama serve
 docker version
 .\.venv\Scripts\python.exe test_docker_smoke.py
 .\.venv\Scripts\python.exe starter.py
@@ -40,7 +44,8 @@ docker version
 
 Budget: the model API costs **$0**. Local hardware, electricity, and Docker resources still have a cost. A smaller model may need correction steps, so the starter limits `max_steps` to 4.
 
-### Path B (Anthropic, compare a cloud result)
+<a id="path-b-anthropic-compare-a-cloud-result"></a>
+### Cloud version (Anthropic, for comparison)
 
 ```powershell
 $env:ANTHROPIC_API_KEY="sk-ant-..."
@@ -53,12 +58,17 @@ Pinned default: `anthropic/claude-haiku-4-5-20251001`. A request with 2,000 inpu
 <summary>macOS/Linux commands and verification information</summary>
 
 ```bash
-python3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 ./.venv/bin/python -m pip install -r requirements.txt
-export ANTHROPIC_API_KEY="sk-ant-..."
 docker version
 ./.venv/bin/python test.py
 ./.venv/bin/python test_docker_smoke.py
+ollama pull qwen2.5:3b
+./.venv/bin/python starter.py
+
+# Only if you want to compare Claude
+export ANTHROPIC_API_KEY="sk-ant-..."
+./.venv/bin/python starter_anthropic.py
 ```
 
 Price formula: `input_tokens / 1,000,000 × $1 + output_tokens / 1,000,000 × $5`.
@@ -88,7 +98,7 @@ The LLM doesn't return JSON — it returns a **Python code block**:
 ```python
 pop_taipei = lookup_fact(query="Taipei population")  # 2602000
 pop_nyc = lookup_fact(query="New York population")   # 8336000
-ratio = calculator(expression=f"{pop_taipei}/{pop_nyc}")  # 0.3122
+ratio = calculator(expression=f"{pop_taipei}/{pop_nyc}")  # 0.3121
 print(ratio)
 ```
 
@@ -112,7 +122,8 @@ This example explicitly uses a Docker executor. The Jupyter control port is boun
 
 **HuggingFace's stance**: CodeAct is closer to how humans solve problems — use a variable for intermediate results, don't re-fetch each step.
 
-## What to watch on each path
+<a id="what-to-watch-on-each-path"></a>
+## What to watch in each version
 
 | Observation | Anthropic Claude haiku | Ollama qwen2.5:3b |
 |---|---|---|
@@ -137,6 +148,8 @@ This example explicitly uses a Docker executor. The Jupyter control port is boun
 $env:MODEL="anthropic/claude-sonnet-5"; .\.venv\Scripts\python.exe starter_anthropic.py
 $env:MODEL="qwen2.5:7b"; .\.venv\Scripts\python.exe starter.py
 ```
+
+`MODEL` stays set in this terminal. To go back to the default, run `Remove-Item Env:MODEL` (`unset MODEL` on macOS or Linux).
 
 ## Extensions
 

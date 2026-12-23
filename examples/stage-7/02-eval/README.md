@@ -6,7 +6,7 @@
 
 **Eval（評測）** 像一張固定考卷：每次改 Prompt、模型或程式後，都用同一批題目再考一次。
 
-對應 [Stage 7 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 1。
+對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 核心練習 1。
 
 ## 🎯 學習目標
 
@@ -17,28 +17,24 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製：
+在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
-py -3.11 -m venv .venv
+uv venv --python 3.11 --seed .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe test.py
 .\.venv\Scripts\python.exe test_anthropic.py
 ```
 
-看到兩份 `🎉`，就代表 8 題版本化資料、5／3 分組、多次 trials、baseline 比較、空回覆與 Judge parser 都通過。這一步只用假回覆，不連網也不需要 API key。
+看到兩份 `🎉` 就過關。這代表 8 題版本化資料、5／3 分組、多次 trials、baseline 比較、空回覆與 Judge parser 都通過。這一步只用假回覆，不連網也不需要 API key。
 
 <details markdown="1">
-<summary>Path A：用 Ollama 跑 Eval</summary>
+<summary>本機版：用 Ollama 跑 Eval</summary>
+
+先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
 ollama pull qwen3.5:4b
-ollama serve
-```
-
-另開 PowerShell：
-
-```powershell
 .\.venv\Scripts\python.exe starter.py
 ```
 
@@ -67,23 +63,48 @@ Ollama 不收模型 API 費，但電力、硬體、下載與等待時間仍有�
 </details>
 
 <details markdown="1">
-<summary>Path B：用 Anthropic 跑同一份考卷</summary>
+<summary>雲端版：用 Anthropic 跑同一份考卷</summary>
 
 ```powershell
 $env:ANTHROPIC_API_KEY = "貼上你的金鑰"
-$env:MODEL = "claude-haiku-4-5-20251001"
 .\.venv\Scripts\python.exe starter_anthropic.py
 ```
 
-Anthropic 路徑也支援上面的 `--split`、`--trials`、`--save-report` 與 `--baseline`。
+雲端版也支援上面的 `--split`、`--trials`、`--save-report` 與 `--baseline`。
 
-Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
+程式預設用 `claude-haiku-4-5-20251001`。Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ```text
 估算費用 = (input_tokens × $1 / 1M) + (output_tokens × $5 / 1M)
 ```
 
 實際費用取決於每題的 token。先在供應商 Console 設定 `$1` spend limit，再用實際 usage 計算；不要把範例估算當帳單。
+
+</details>
+
+<a id="macos-linux"></a>
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+先跑測試，再用 Ollama 試一次。本機版不花模型費。
+
+```bash
+uv venv --python 3.11 --seed .venv
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python test.py
+./.venv/bin/python test_anthropic.py
+ollama pull qwen3.5:4b
+./.venv/bin/python starter.py
+```
+
+想比較 Claude，再執行這兩行，會依用量計費。
+
+```bash
+export ANTHROPIC_API_KEY="貼上你的金鑰"
+./.venv/bin/python starter_anthropic.py
+```
+
+想存報告或跑保留考卷，把上面的 `.\.venv\Scripts\python.exe` 換成 `./.venv/bin/python`，後面照抄就好。
 
 </details>
 
@@ -101,7 +122,8 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 | 題目形狀 | 先用什麼 | 為什麼 |
 |---|---|---|
-| 答案必須含 `Tokyo` | substring | 快、便宜、結果固定 |
+| 答案必須提到 `9 a.m.`（上午 9 點開館） | substring | 快、便宜、結果固定 |
+| 公告沒寫票價，要回 `NOT STATED`（沒寫） | exact | 先講好怎麼答，對錯就不用猜 |
 | 必須符合 JSON schema | schema validator | 直接檢查結構 |
 | 語氣是否清楚 | LLM-as-judge + 人工抽查 | 沒有單一固定字串 |
 
@@ -109,13 +131,17 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 
 ## 只改一件事
 
-打開 `eval_cases.json`，把一題開發組換成你的真實失敗案例。保留唯一 `id`、成功條件、grader 與不含機密的來源說明；只要 case 內容改了，就更新 `dataset_version`。再跑：
+打開 `eval_cases.json`，每一題的 `note` 用中文寫著在考什麼。前兩題是你在 C2 留下的星光館開館時間和票價。
+
+看完後，挑一題 `dev_` 開頭的，換成你的助手真的答錯過的問題。欄位照原本的填，`id` 別和其他題重複，也別放機密。題目改了，就把 `dataset_version` 也改掉。再跑：
 
 ```powershell
 .\.venv\Scripts\python.exe test.py
 ```
 
-不用先抄到空白文字檔；直接改可執行的資料，確認報告能指出失敗的 `id`。
+看到 `🎉` 表示格式寫對了。出現錯誤時，先看最後一行，它會說哪裡沒寫對。
+
+想知道助手答得對不對，照上面的本機版跑 `starter.py`。沒過的題會列出 `id`。
 
 ## 成功檢查
 
@@ -157,6 +183,6 @@ Haiku 4.5 的單價是 input `$1 / 1M` tokens、output `$5 / 1M` tokens：
 - ⭐⭐⭐⭐ [Weights & Biases Weave](https://wandb.ai/site/weave)：把 traces、資料與評測放在同一套工作流。
 - ⭐⭐⭐⭐ [Braintrust](https://www.braintrust.dev/)：適合做多版本實驗與結果追蹤。
 
-完整清單見 [Stage 7 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects範本--sdk--工具-collection)。
+完整清單見 [C4 精選 Projects](../../../stages/07-multi-agent-production.md#-精選-projects)。
 
 <small>模型、價格、套件與連結查核：2026-09-13 UTC。</small>

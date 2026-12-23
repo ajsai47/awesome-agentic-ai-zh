@@ -4,7 +4,7 @@
   <a href="./README.md">繁體中文</a> | <a href="./README.zh-Hans.md">简体中文</a> | <strong>English</strong>
 </div>
 
-Want to try an assistant in your usual chat window? Start with the poster reminder. If you want to write code, try the Python example.
+Want to try an assistant in your usual chat window? Start with the reminder in A1. If you want to write code, try the Python example.
 
 ## 🧭 What are you stuck on?
 
@@ -12,7 +12,7 @@ Want to try an assistant in your usual chat window? Start with the poster remind
 <table align="center">
 <thead><tr><th scope="col">I want to</th><th scope="col">Start here</th></tr></thead>
 <tbody>
-<tr><td align="left">Try an assistant</td><td align="left"><a href="../tracks/cli/A1-cli-intro.en.md">A1 · Edit a reminder</a></td></tr>
+<tr><td align="left">Try an assistant</td><td align="left"><a href="../branches/for-everyday-users.en.md#reminder-practice">A1 · Write a reminder</a></td></tr>
 <tr><td align="left">Learn the basics</td><td align="left"><a href="../stages/00-foundations.en.md">Stage 0 · AI agents</a></td></tr>
 <tr><td align="left">Learn with AI</td><td align="left"><a href="study-plan.en.md">Try a recipe</a></td></tr>
 <tr><td align="left">Find a course</td><td align="left"><a href="courses.en.md">Compare courses</a></td></tr>
@@ -41,7 +41,7 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 <table align="center">
 <thead><tr><th scope="col">Topic</th><th scope="col">Guide</th><th scope="col">What you can learn</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Study plan</a></td><td align="left">Ask an assistant to teach you one step at a time with a tomato and egg recipe.</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Basics</th><td align="left"><a href="study-plan.en.md">Practice with AI</a></td><td align="left">Ask an assistant to teach you one step at a time with a tomato and egg recipe.</td></tr>
 <tr><td align="left"><a href="glossary.en.md">Glossary</a></td><td align="left">Look up a term and follow the link back to an example.</td></tr>
 <tr><td align="left"><a href="courses.en.md">Courses</a></td><td align="left">Compare prerequisites, fees and certificates.</td></tr>
 <tr><td align="left"><a href="setup-guide.en.md">Setup</a></td><td align="left">Choose a browser or desktop app, or set up your development tools.</td></tr>
@@ -72,21 +72,16 @@ You’ll find many of the examples on GitHub. [Get started with GitHub](../resou
 ## 🔁 Where do you return next?
 
 - Learn the basics in [Stage 0](../stages/00-foundations.en.md).
-- Ask an assistant to edit a reminder in [A1](../tracks/cli/A1-cli-intro.en.md).
-- Connect a tool to your own agent in [Stage 3](../stages/03-tool-use-and-hello-agent.en.md).
+- Ask an assistant to write a reminder in [A1](../branches/for-everyday-users.en.md#reminder-practice).
+- Ask a coding agent to change one line, then undo it, in [B1](../tracks/cli/A1-cli-intro.en.md).
+- Connect a tool to your own agent in [C1](../stages/03-tool-use-and-hello-agent.en.md).
+- Read a longer course in Chinese: [Hello-Agents](https://github.com/datawhalechina/hello-agents) goes from the fundamentals to hands-on projects.
 - <a href="../index.en.md#course-map">Back to the course map</a>
 
 ## ✅ 30-second completion check
 
 - [ ] I picked a guide and know what to try first.
 - [ ] I know how to check my result and where to go next.
-
-<details markdown="1">
-<summary>Looking for a longer course in Chinese?</summary>
-
-[Hello-Agents](https://github.com/datawhalechina/hello-agents) covers the fundamentals and includes hands-on projects. Choose the chapter that matches your question.
-
-</details>
 
 <details markdown="1">
 <summary>How maintainers choose resources</summary>
