@@ -2,7 +2,7 @@
 
 # 🚀 从零开始 — 给新手的设置指南
 
-> [← 返回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md)
 
 <!-- freshness: canonical=resources/setup-guide.md; verified_on=2026-12-16; scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; max_age_days=90 -->
 
@@ -43,7 +43,7 @@
 | 先和模型聊天 | **Web Chat**：在浏览器里对话 | 打开 [Claude](https://claude.ai)、[ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Mistral Vibe](https://chat.mistral.ai) |
 | 在电脑 App 里聊天或处理文件 | **Desktop App**：装在电脑上的聊天界面 | 从产品的官方下载页安装 |
 | 写程序时请 AI 协助 | **IDE Assistant** 就在代码编辑器里 | 先看[开发者路线](../branches/for-developer.zh-Hans.md) |
-| 让助手在指定文件夹读取和修改文件，或执行命令 | **CLI Agent** 在终端里工作 | 先看 [CLI Agents 指南](cli-agents-guide.zh-Hans.md) |
+| 让助手在指定文件夹读取和修改文件，或执行命令 | **CLI Agent** 在终端里工作 | 先看 [CLI 助手指南](cli-agents-guide.zh-Hans.md) |
 | 自己写程序调用模型 | **API** 让程序向模型服务发出请求 | 照着下方的步骤 1、2、3 做 |
 
 </div>
@@ -56,32 +56,32 @@
 <table align="center">
 <thead><tr><th scope="col">类型</th><th scope="col">官方入口／项目</th><th scope="col">先知道什么</th><th scope="col">推荐度</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude</a></td><td>云端聊天界面；方案和功能依账号、地区而异</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</a></td><td>云端聊天界面；ChatGPT 订阅不等于 OpenAI API 额度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></td><td>云端聊天界面；连接服务前先看数据权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chat.mistral.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/mistral.svg" alt='' width="24" height="24" align="middle" /> Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊几句，可以从 Vibe Work 开始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Web Chat</th><td><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude</a></td><td>云端聊天界面；方案和功能依账号、地区而异</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT</a></td><td>云端聊天界面；ChatGPT 订阅不等于 OpenAI API 额度</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini</a></td><td>云端聊天界面；连接服务前先看数据权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chat.mistral.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/mistral.svg" alt='' width="24" height="24" align="absmiddle" /> Mistral Vibe</a></td><td>原名 Le Chat。想先和模型聊几句，可以从 Vibe Work 开始。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Desktop</a></td><td>Windows、macOS 和 Linux。Linux 版仍在测试，支持 Ubuntu 和 Debian</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://chatgpt.com/download"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT Desktop</a></td><td>平台要求以官方下载页为准</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://gemini.google/mac"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini for desktop</a></td><td>可下载 Windows 或 macOS 版，也可通过浏览器打开</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Desktop</th><td><a href="https://claude.com/download"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude Desktop</a></td><td>Windows、macOS 和 Linux。Linux 版仍在测试，支持 Ubuntu 和 Debian</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://chatgpt.com/download"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT Desktop</a></td><td>平台要求以官方下载页为准</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://gemini.google/mac"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini for desktop</a></td><td>可下载 Windows 或 macOS 版，也可通过浏览器打开</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://lmstudio.ai/download">LM Studio</a></td><td>在自己的电脑上跑模型，有图形界面。先看硬件需求和文件权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> Grok Build（原 Cursor）</a></td><td>会用 AI 的程序编辑器。每次修改、运行命令前先看一眼</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle">IDE／Editor</th><td><a href="https://docs.grok.com/build"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="absmiddle" /> Grok Build（原 Cursor）</a></td><td>会用 AI 的程序编辑器。每次修改、运行命令前先看一眼</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://devin.ai/desktop">Devin Desktop（原 Windsurf）</a></td><td>Windsurf 改名后的桌面版 Coding agent。先看工具权限和方案</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://cline.bot"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td><td>装在 VS Code 里的 Coding agent。先只开必要的权限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://cline.bot"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> Cline</a></td><td>装在 VS Code 里的 Coding agent。先只开必要的权限</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://zed.dev/ai">Zed AI</a></td><td>Zed 编辑器内置的 AI 功能</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/features/copilot"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot</a></td><td>GitHub、编辑器和其他地方都能用，权限各不相同</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/features/copilot"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="absmiddle" /> GitHub Copilot</a></td><td>GitHub、编辑器和其他地方都能用，权限各不相同</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Code</a></td><td>先保留每次动手前的询问，从小文件夹开始</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="middle" /> OpenAI Codex</a></td><td>先确认它在隔离环境里运行、动手前会问你，也看得到改了哪里</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini CLI</a></td><td>主要面向企业的 Gemini Code Assist。个人免费账号和 Google AI Pro／Ultra 用户请看 Antigravity CLI</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="middle" /> OpenCode</a></td><td>能换不同厂商模型的 Coding agent，本身不是模型</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="middle" /> goose</a></td><td>可以接不同厂商的模型和插件。先缩小工具权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">CLI Agent</th><td><a href="https://code.claude.com/docs/en/quickstart"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude Code</a></td><td>先保留每次动手前的询问，从小文件夹开始</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="absmiddle" /> OpenAI Codex</a></td><td>先确认它在隔离环境里运行、动手前会问你，也看得到改了哪里</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini CLI</a></td><td>主要面向企业的 Gemini Code Assist。个人免费账号和 Google AI Pro／Ultra 用户请看 Antigravity CLI</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> OpenCode</a></td><td>能换不同厂商模型的 Coding agent，本身不是模型</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/aaif-goose/goose"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="absmiddle" /> goose</a></td><td>可以接不同厂商的模型和插件。先缩小工具权限</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://aider.chat/docs/">Aider</a></td><td>跟 Git 绑在一起，会自动 commit。每一次提交还是要自己看过</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../resources/ui/brands/hermes-agent.svg" alt='' width="24" height="24" align="middle" /> Hermes Agent</a></td><td>什么事都能试的助手。先在隔离环境做小任务</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/NousResearch/hermes-agent"><img class="aaz-brand-icon" src="../resources/ui/brands/hermes-agent.svg" alt='' width="24" height="24" align="absmiddle" /> Hermes Agent</a></td><td>什么事都能试的助手。先在隔离环境做小任务</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
 </table>
 
@@ -204,7 +204,7 @@ uv run --python 3.12 python --version
 
 - Windows 可以使用 `winget install --id=astral-sh.uv -e`。
 - macOS 可以使用 `brew install uv`。
-- 也可以从 [uv 官方安装页](https://docs.astral.sh/uv/getting-started/installation/) 下载安装包。
+- 也可以从 [uv 官方安装页](https://docs.astral.sh/uv/getting-started/installation/)下载安装包。
 - 公司电脑拦下安装程序？先停下来问管理员，别关掉防护软件。
 
 已经有 Python 3.10–3.14 也没关系，`uv` 会自己找。上面的命令只是让大家都用同一版 3.12。
@@ -423,7 +423,7 @@ description: 当用户明确请你打招呼时，用两种语言回复。
 | 用终端里的助手工作 | [B1 — 改一行，再还原](../tracks/cli/A1-cli-intro.zh-Hans.md) |
 | 把工具接给助手，看各家还能做什么 | [B4 — 接工具](../stages/05-claude-code-ecosystem.zh-Hans.md) |
 | 用自己电脑上的模型 | [Cookbook：本地模型教程](cookbook.zh-Hans.md#6-用自己电脑上的模型改代码) |
-| 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [名词表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
+| 还分不清 OpenRouter、Ollama、OpenCode 或 Pi | [术语表：先分清五种工具身份](glossary.zh-Hans.md#-先分清五种工具身份) |
 
 </div>
 

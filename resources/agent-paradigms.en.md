@@ -2,7 +2,7 @@
 
 # How to classify Agent tools: identity, surface, and deployment
 
-> [← Back to the main README](../README.en.md)
+> [← Back to the main route](../README.en.md) · Optional: read it before you pick a tool in B1 or a framework in C3
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
@@ -20,7 +20,7 @@ If you open an assistant on your computer, do your files stay there? Check what 
 
 </div>
 
-Moving from a terminal to an editor changes the **interface (Surface)**. Switching from a cloud model to a local one changes the **Deployment**. The assistant’s main job, its **Identity**, is still to help you write code.
+Moving from a terminal to an editor changes the **Surface**. Switching from a cloud model to a local one changes the **Deployment**. The **Identity** stays the same: it still helps you write code.
 
 ## 🎯 What you will learn
 
@@ -66,7 +66,7 @@ Read the examples along the bottom. OpenCode or Pi can edit files. You can route
 
 ## 📚 Required reading
 
-1. [CLI Agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
+1. [CLI agents guide](cli-agents-guide.en.md): compare sign-in, Providers, Sandboxes, project rules, and permissions.
 2. [C3: Workflow Graphs & Agent Frameworks](../stages/04-agent-frameworks.en.md): learn Frameworks and Workflow Graphs.
 3. [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md): learn Skills, MCP, Hooks, and Subagents.
 4. [C4: Agent Production Engineering](../stages/07-multi-agent-production.en.md): learn Harnesses, Loops, Graphs, system-wide Eval, and production boundaries.
@@ -115,7 +115,7 @@ A **Subagent** is an isolated worker that receives one small part of a task from
 
 For either path, give the Subagent a precise scope, output format, budget, stop condition, and verification method. The main Agent must still read the result. “Used multiple Agents” is not evidence of correctness.
 
-Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [copy-ready Subagent Cookbook](subagent-cookbook.en.md).
+Continue with [B4 Subagents](../stages/05-claude-code-ecosystem.en.md) and the [Subagent cookbook](subagent-cookbook.en.md).
 
 ## 🎯 Curated projects and learning resources
 

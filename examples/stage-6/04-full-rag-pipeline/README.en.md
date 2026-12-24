@@ -36,6 +36,8 @@
 <a id="-path-a-ollama-local-and-free"></a>
 ## ▶️ Local version (Ollama, free)
 
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/04-full-rag-pipeline`. Now paste the commands.
+
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
@@ -55,6 +57,8 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+Run the lines one at a time. On macOS or Linux, replace the second line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+
 The default model is `claude-haiku-4-5`. Current standard pricing is **$1** per million input tokens and **$5** per million output tokens; actual cost is computed from token usage:
 
 ```text
@@ -63,6 +67,8 @@ cost = input tokens ÷ 1,000,000 × 1
 ```
 
 Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) again before running it, and set a small usage cap.
+
+<small>Price checked · 2026-12-23 UTC</small>
 
 </details>
 
@@ -115,4 +121,4 @@ This cuts down on made-up answers, but doesn't guarantee zero hallucination. A p
 
 </details>
 
-Next: swap external documents for things the user has said before, and finish [Exercise 5: Long-term Memory](../05-long-term-memory/README.en.md).
+Next: in [Exercise 5: Remember a preference](../05-long-term-memory/README.en.md), swap external documents for things the user has said.

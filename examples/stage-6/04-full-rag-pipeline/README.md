@@ -36,6 +36,8 @@
 <a id="-path-aollama本機免費"></a>
 ## ▶️ 本機版（Ollama、免費）
 
+在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-6/04-full-rag-pipeline`。接著貼上指令。
+
 先打開 Ollama。需要手動啟動時，**另開一個終端機**執行 `ollama serve`，讓那個視窗保持開著，再回到原來的視窗。
 
 ```powershell
@@ -55,6 +57,8 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+一行一行執行。macOS／Linux 把第二行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
+
 預設模型是 `claude-haiku-4-5`。現行標準價格為每百萬輸入 token **$1**、輸出 token **$5**；實際費用依 token 用量計算：
 
 ```text
@@ -63,6 +67,8 @@ python starter_anthropic.py
 ```
 
 執行前請再看 [Anthropic 官方價格頁](https://platform.claude.com/docs/en/about-claude/pricing)，並設定小額使用上限。
+
+<small>價格查核 · 2026-12-23 UTC</small>
 
 </details>
 
@@ -115,4 +121,4 @@ answer = generate(query, contexts)
 
 </details>
 
-下一步：把外部文件換成使用者過去說過的事，完成 [練習 5：Long-term Memory](../05-long-term-memory/README.md)。
+下一步：到[練習 5：記住一項偏好](../05-long-term-memory/README.md)，把外部文件換成使用者說過的事。

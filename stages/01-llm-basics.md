@@ -4,7 +4,7 @@
 
 <a id="stage-1--llm-基礎llm-basics" name="user-content-stage-1--llm-基礎llm-basics"></a>
 
-如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="middle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
+如果你問 <a class="agent-product" href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a>「東京今天會下雨，出門要帶什麼？」它可能會提醒你帶傘。
 
 助手回答問題時，靠的是**大型語言模型（Large Language Model，LLM）**。你可以把它想成助手的「大腦」。可是，它怎麼會從「下雨」想到「傘」？
 
@@ -28,7 +28,7 @@
 
 模型產生文字也有點像接話。文字會先分成一小段一小段，每一段叫作**詞元（Token）**。模型根據前面的內容，估計下一個詞元有哪些可能、各有多大機率。系統選出一個，接到原來的文字後面，再繼續選下一個。
 
-**走路線 A 或 B，讀到「必修閱讀」就好。** 接著回答[自我檢查](#自我檢查)的前四題，再去 Stage 2。後面的程式練習給路線 C，建議先做完[第一個](#第一次練習怎麼開始)。
+**走路線 A，讀到「必修閱讀」前面就好。走路線 B，多看必修閱讀的前兩份。** 接著回答[自我檢查](#自我檢查)的前四題，再去 Stage 2。後面的程式練習給路線 C，建議先做完[第一個](#第一次練習怎麼開始)。
 
 <a id="三個核心詞" name="user-content-三個核心詞"></a>
 <a id="1-token詞元" name="user-content-1-token詞元"></a>
@@ -40,7 +40,7 @@
 
 整理餐費時，光看「改成 130 元」，很難知道要改哪一筆。如果前面還有「午餐記錯了」，意思就清楚多了。
 
-建議先看懂前三個詞。後三個是調整模型的設定，寫程式時再回來看就好。
+建議先看懂前三個詞。第四個知道意思就好，最後兩個等寫程式時再回來看。
 
 <div class="reader-core-terms" role="region" tabindex="0" aria-label="語言模型的六個核心詞">
 <table align="center">
@@ -129,7 +129,7 @@
 
 ![上排第 1 到 3 格是資料、預訓練和基礎模型。第 4 格是後訓練，用 SFT、DPO、RLHF 三種方法教。第 5 格是指令模型。右下第 6 格是推論，讀這次的問題，寫出回答。左下是 Agent 系統，有提示詞、先查再答（RAG）、記憶、工具和執行架構，箭頭指向推論。](../resources/diagrams/model-lifecycle-to-agent.png)
 
-還有其他做法。**群組相對策略最佳化** Group Relative Policy Optimization（GRPO） 會比較同一題的多個回答。**參數高效微調** Parameter-Efficient Fine-Tuning（PEFT） 只調整少量參數，例如**低秩調適** Low-Rank Adaptation（LoRA）只訓練額外加上的小矩陣。
+還有其他做法。**群組相對策略最佳化** Group Relative Policy Optimization（GRPO）會比較同一題的多個回答。**參數高效微調** Parameter-Efficient Fine-Tuning（PEFT）只調整少量參數，例如**低秩調適** Low-Rank Adaptation（LoRA）只訓練額外加上的小矩陣。
 
 讓小模型跟著另一個模型學叫**蒸餾（Distillation）**。用較少位元表示數值叫**量化（Quantization）**。詳見[模型訓練與調整選修指南](../resources/model-training-guide.md)。
 
@@ -352,7 +352,8 @@ for label, prompt in PROMPTS.items():
     input_count = 0
     output_tokens = []
     for _ in range(20):
-        msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80, temperature=1.0,
+        # 新版 Anthropic 套件不收 temperature，這裡用預設值
+        msg = client.messages.create(model="claude-haiku-4-5", max_tokens=80,
                                      messages=[{"role": "user", "content": prompt}])
         input_count += msg.usage.input_tokens
         total_out += msg.usage.output_tokens
@@ -689,7 +690,7 @@ print(msg.usage)
 <a id="查模型規格"></a>
 ## 📖 查模型規格與費用
 
-用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> <strong>Codex</strong></a> 寫程式時，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> <strong>Google Antigravity</strong></a>，也可以選 **Gemini** 模型。
+用 <a class="agent-product" href="https://openai.com/codex/"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Codex</strong></a> 寫程式時，**GPT** 是它能用的模型系列。如果你用的是 <a class="agent-product" href="https://antigravity.google/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> <strong>Google Antigravity</strong></a>，也可以選 **Gemini** 模型。
 
 <details markdown="1">
 <summary>查 18 個模型家族的規格、費用和授權</summary>
@@ -863,7 +864,7 @@ print(msg.usage)
 
 Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真實 API 評測；既有練習預設模型不變。遷移前檢查 thinking block 相容性、prefix 驗證、computer-use 工具與 advisor 模型配對。
 
-**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子助手；複雜的程式開發仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；temperature 練習與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考 [發布公告](https://www.anthropic.com/claude-haiku-5-5) 與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
+**Haiku 5.5（2026-10-07 發布）** 適合分類、摘要與範圍明確的子助手；複雜的程式開發仍先評估 Sonnet／Opus。API ID 是固定的 `claude-haiku-5-5`，沒有日期尾碼或另一個 alias。練習 1、3 改用 5.5；練習 2 與跨章範例保留 Haiku 4.5 相容基線。5.5 預設 adaptive thinking，須依區塊 `type` 取文字、保留 thinking 區塊並重新計算 token；不能只換 ID。參考[發布公告](https://www.anthropic.com/claude-haiku-5-5)與 [Haiku 5.5 遷移指南](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide)。
 
 <small>查核日期 · Haiku · 2026-10-08 UTC · Fable / Mythos · 2026-11-09 UTC · Opus / Sonnet 5.6 · 2026-12-22 UTC</small>
 
@@ -1363,7 +1364,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">限制</th><td>舊版 <code>hy4-preview</code> 已於 2026-12-07 下線，<code>hy3-preview</code> 已於 2026-08-31 下線。</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定價</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 遷移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct (可下載權重)</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://cloud.tencent.com/document/product/1823/130051">TokenHub 模型列表</a> · <a href="https://cloud.tencent.com/document/product/1823/130055">TokenHub 定價</a> · <a href="https://cloud.tencent.com/announce/detail/2391">Hy3 遷移公告</a> · <a href="https://huggingface.co/tencent/Hunyuan-A13B-Instruct">Hunyuan-A13B-Instruct（可下載權重）</a></td></tr>
   </tbody>
 </table>
 
@@ -1433,7 +1434,7 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
     <tr><th scope="row">限制</th><td>要確認帳號可用地區、配額與實際帳單；不要把供應商自述 benchmark 當跨模型排名</td></tr>
   </tbody>
   <tbody data-field="sources">
-    <tr><th scope="row">官方來源</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro 規格與價格</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API 模型列表</a> · <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL">MiMo-V2.6-Pro-RL (可下載權重)</a></td></tr>
+    <tr><th scope="row">官方來源</th><td><a href="https://mimo.mi.com/models/en-US/mimo-v2.6-pro">MiMo V2.6 Pro 規格與價格</a> · <a href="https://mimo.mi.com/docs/en-US/api/model/list-models">MiMo API 模型列表</a> · <a href="https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL">MiMo-V2.6-Pro-RL（可下載權重）</a></td></tr>
   </tbody>
 </table>
 
@@ -1478,8 +1479,8 @@ Fable 5.2 與 Mythos 5.2 於 2026-11-09 發布。這是文件更新，不是真�
 **選讀 · 讓程式在幾個答案中做選擇**
 
 <!-- decision-electives:start -->
-- **Decisions API（判斷介面，正式可用）**：讓 `gpt-6-luna` 從固定答案中分類、評分或估計機率。每次請求最多 400 個問題，不會自己執行工具。一般未命中快取輸入為 US$0.10／百萬 token，不收輸出 token 費。快取、長上下文與區域加價另查 [官方指南](https://developers.openai.com/api/docs/guides/decisions)；這不是一般文字生成的價格。
-- **Clef（可自架的決策模型）**：把文字、圖片與固定選項交給它，取回各答案的機率，不用它寫文章。Cloudflare 的 27B 權重採 Apache-2.0；它不是 Jev 的型號，也不是聊天模型。[官方模型卡](https://huggingface.co/Cloudflare/clef) 的實測環境使用 H200，不能據此保證一般筆電可跑。這裡只提供選讀，未實測本機執行。
+- **Decisions API（判斷介面，正式可用）**：讓 `gpt-6-luna` 從固定答案中分類、評分或估計機率。每次請求最多 400 個問題，不會自己執行工具。一般未命中快取輸入為 US$0.10／百萬 token，不收輸出 token 費。快取、長上下文與區域加價另查[官方指南](https://developers.openai.com/api/docs/guides/decisions)；這不是一般文字生成的價格。
+- **Clef（可自架的決策模型）**：把文字、圖片與固定選項交給它，取回各答案的機率，不用它寫文章。Cloudflare 的 27B 權重採 Apache-2.0；它不是 Jev 的型號，也不是聊天模型。[官方模型卡](https://huggingface.co/Cloudflare/clef)的實測環境使用 H200，不能據此保證一般筆電可跑。這裡只提供選讀，未實測本機執行。
 
 兩者的分數都不是行動許可。先用自己的案例檢查錯誤，再由程式檢查權限；不確定或高風險時交給人。
 <!-- decision-electives:end -->

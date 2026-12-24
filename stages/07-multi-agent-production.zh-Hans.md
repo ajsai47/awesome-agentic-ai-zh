@@ -54,7 +54,7 @@
 <a id="-先认识核心词"></a>
 ## 🧩 先认识十九个核心词
 
-先看“再证明有做对”那一组就好。
+先看“再证明做对了”那一组就好。
 
 <div class="reader-core-terms">
 <table align="center">
@@ -68,7 +68,7 @@
 <tr><td><strong>Handoff（交接）</strong></td><td>把接力棒和笔记一起交出去</td><td>一个 Agent 把控制权、必要数据与成果证据交给另一个 Agent</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">再证明有做对</th><td><strong>Evaluation／Eval（评测）</strong></td><td>用同一张检查表反复检查</td><td>用固定案例、环境、评分方法与门槛测量 Agent 的结果和过程</td></tr>
+<tr><th scope="rowgroup" rowspan="7" align="center" valign="middle">再证明做对了</th><td><strong>Evaluation／Eval（评测）</strong></td><td>用同一张检查表反复检查</td><td>用固定案例、环境、评分方法与门槛测量 Agent 的结果和过程</td></tr>
 <tr><td><strong>Outcome（结果）</strong></td><td>最后真的发生什么</td><td>任务结束时外部可验证的状态；本章要确认摘要真的包含三个合格来源，而不是只相信 Agent 说“完成了”</td></tr>
 <tr><td><strong>Trajectory（轨迹）</strong></td><td>一路留下的脚印</td><td>一次运行中做过的事，包括工具调用、中间结果、错误与输出</td></tr>
 <tr><td><strong>Grader（评分器）</strong></td><td>照规则批改一份答案</td><td>依成功条件为一个 Eval Case 评分的方法、程序或模型；本章要求保留规则与人工抽查</td></tr>
@@ -200,7 +200,7 @@ Eval 可以让 Loop 重试、让 Graph 换路，或要求 Harness 停止。把 H
 
 IBM 用 `Goal → Action → Observation → Adjustment` 说明较外层的 **Loop Engineering**。重点不是让 Agent 永远自己跑，而是每一轮都能回答：**目标还成立吗？证据够了吗？要继续、停止，还是交给人？**
 
-模型变强时，某个补丁可能可以删掉。例如 Anthropic 在较新模型上移除了先前使用的 context reset。这只表示**这个补丁经同一组 Eval 证明不再需要**，权限、安全、log 和 recovery 还是要留。来源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐项保留、简化或移除，放在 [进阶设计的 Model–Harness Fit](07.5-advanced-agentic-concepts.zh-Hans.md)。
+模型变强时，某个补丁可能可以删掉。例如 Anthropic 在较新模型上移除了先前使用的 context reset。这只表示**这个补丁经同一组 Eval 证明不再需要**，权限、安全、log 和 recovery 还是要留。来源：[Anthropic — Harness design for long-running applications](https://www.anthropic.com/research/harness-design-long-running-apps)。如何逐项保留、简化或移除，放在[进阶设计的 Model–Harness Fit](07.5-advanced-agentic-concepts.zh-Hans.md)。
 
 <a id="-graph-engineering--把步骤loop-与批准排成完整路线"></a>
 ## 🗺 Workflow Graph：遇到岔路时知道往哪走
@@ -268,7 +268,7 @@ Eval 不是一个分数，也不是最后才补的报表。先写清楚“怎样
 
 经人检查、可重复使用的完整案例集合，本项目称为 **Reviewed Eval Set（已审查评测集）**。外部数据有时写 **Golden Set** 或 **Reference Set**，但这些名称没有跨供应商一致定义。看到它们时，要回到来源确认它是在说题目、答案、标准，还是整套数据。
 
-> **Golden／Reference Set 不只是 input，也不等于训练数据或 Few-shot 范例。** 它通常包含完整案例、条件、参考证据与评分方法；实际字段仍要看当前项目的定义。
+> **Golden／Reference Set 不只是 input，也不等于训练数据或 Few-shot 示例。** 它通常包含完整案例、条件、参考证据与评分方法；实际字段仍要看当前项目的定义。
 
 最后再加入这些测量词：
 
@@ -388,7 +388,7 @@ cd ../../..
 <summary>🛠 展开：练习顺序、云端版与观察重点</summary>
 
 1. 先照上面四段命令做。测试用的是模拟数据，不用 API 密钥。
-2. [Eval](../examples/stage-7/02-eval/README.zh-Hans.md)、[Observability](../examples/stage-7/03-observability/README.zh-Hans.md) 与 [Deploy](../examples/stage-7/05-deploy/README.zh-Hans.md) 测试通过后，才按各自的说明选择本地版（Ollama）或云端版（Anthropic）；[Safe Execution](../examples/stage-7/06-safe-execution/README.zh-Hans.md) 全程使用假动作，不需要模型。
+2. [核心练习 1](../examples/stage-7/02-eval/README.zh-Hans.md)、[核心练习 2](../examples/stage-7/03-observability/README.zh-Hans.md) 和[核心练习 4](../examples/stage-7/05-deploy/README.zh-Hans.md) 测试通过后，才按各自的说明选择本地版（Ollama）或云端版（Anthropic）；[核心练习 3](../examples/stage-7/06-safe-execution/README.zh-Hans.md) 全程使用假动作，不需要模型。
 3. 只改一件事：评分规则、trace 字段、批准结果、checkpoint 损坏情境或 API 错误处理。
 4. 再跑测试，写下“改了什么、哪个结果变了、是否超过预算”。
 5. 核心练习 4 的 Docker 是加分项；先用 FastAPI 测试确认行为，再启动服务。
@@ -495,7 +495,7 @@ cd ../../..
 <a id="-精选-projects范本--sdk--工具-collection"></a>
 ## 🎯 精选 Projects
 
-助手没等批准就发了摘要。按 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/) 核对记录，少了哪一步？
+助手没等批准就发了摘要。按 [Google Agent Development Kit（ADK）示例](https://adk.dev/evaluate/)核对记录，少了哪一步？
 
 按用途选，星级不是 GitHub stars。先做好单 Agent 基准，再比较 OpenAI Responses Multi-agent 和 Google Antigravity。这两项的三星依文档教学价值评分，未实跑 API。
 

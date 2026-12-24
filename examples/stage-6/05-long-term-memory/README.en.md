@@ -37,6 +37,8 @@ Ordinary chat history is like writing on a whiteboard: close the program, and th
 <a id="-path-a-ollama-local-and-free"></a>
 ## ▶️ Local version (Ollama, free)
 
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/05-long-term-memory`. Now paste the commands.
+
 Open Ollama first. To start it yourself, **open a second terminal**, run `ollama serve` and leave that window open. Then come back to this one.
 
 ```powershell
@@ -56,7 +58,11 @@ $env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key"
 python starter_anthropic.py
 ```
 
+Run the lines one at a time. On macOS or Linux, replace the second line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
+
 `claude-haiku-4-5` is billed by token, at **$1** per million input tokens and **$5** per million output tokens. Check the [official Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before running it and set a small usage cap.
+
+<small>Price checked · 2026-12-23 UTC</small>
 
 </details>
 

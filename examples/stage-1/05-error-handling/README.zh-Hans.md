@@ -5,7 +5,7 @@
 # 练习 5：错误处理与自动重试
 
 对应 [Stage 1 — 认识语言模型](../../../stages/01-llm-basics.zh-Hans.md) 练习 5。
-> 🎓 **学习模式**：先运行提供的 `starter.py`（`python starter.py`），然后只改一个小地方，再重新运行现有测试：`python test.py` 和 `python test_anthropic.py`。如果测试失败，就撤销或修正这一个改动，再试一次。不需要重命名文件，也不需要重写整份解答。完整方法见 [`docs/HOW_TO_USE.zh-Hans.md`](../../../docs/HOW_TO_USE.zh-Hans.md)。
+> 🎓 在项目的 `examples/stage-1/05-error-handling` 文件夹打开终端，按下面的命令装好依赖包，先运行离线测试。只改一个地方，再重新运行测试。文件不需要重命名，也不需要重写整份代码。想看模型怎么回答，再启动本地模型。[怎么用这份教材](../../../docs/HOW_TO_USE.zh-Hans.md)
 
 ## 为什么这题重要
 
@@ -28,13 +28,14 @@
 
 ```bash
 pip install -r requirements.txt
+python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
 **单次与整章预算**　每次和整章都是 $0。本地版可以看到连不上 Ollama 和内容太长时的反应。
 
-用 `uv` 装 Python 的话，跳过 `pip` 那行，最后一行换成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
+用 `uv` 装 Python 的话，跳过 `pip` 那行，把 `python` 都换成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 <a id="path-banthropic想看真实-cloud-错误"></a>
 ### 云端版（Anthropic，看真的出错时的样子）

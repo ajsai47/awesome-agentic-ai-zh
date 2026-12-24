@@ -27,7 +27,9 @@ python3 starter.py score --save
 
 </details>
 
-對照 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。乙家的 `B_total` 還是 `null`，這正是第一題要補的地方。沿用上週表格的基準做法答對 **2/5**，起始程式答對 **4/5**。
+用 `uv` 裝 Python 的話，把 `python` 或 `python3` 換成 `uv run --python 3.12 python`。下一節的指令也一樣。
+
+對照 [E08](../materials/zh-TW/batch-1/E08.txt)。甲家每支從 90 降到 85 元，120 支含運共 **10,500 元**。乙家的 `B_total` 還是 `null`，這正是第一題要補的地方。直接沿用上週表格答對 **2/5**，起始程式答對 **4/5**。
 
 `--save` 會把每題的答案存到 `.cache/dev-before.json`。只要在改程式前存一次。檔案已經在的話，程式會保留原檔。
 
@@ -37,13 +39,13 @@ python3 starter.py score --save
 2. 再跑 `python starter.py preview --batch 2`（macOS / Linux 用 `python3 starter.py preview --batch 2`）。這條指令會一起讀兩批信。打開 [E18](../materials/zh-TW/batch-2/E18.txt)。乙家後來保證幾點能送到？讓新版保留原價，更新到貨時間。日期用台北時間 `YYYY-MM-DD HH:MM`。
 3. 改好 `VERSION`，跑 `python starter.py score --compare --trials 2`（macOS / Linux 用 `python3 starter.py score --compare --trials 2`）。程式會跑兩次，每題都跟你剛存的答案比。記下哪題答錯、為什麼、怎麼改。
 
-    原本答對，改完卻答錯，叫做**回歸（regression）**。例如你補了乙家的報價，卻忘了算甲家的折扣。這時第 `D1` 題就會顯示 `regression` 為 `true`。省略 `--compare` 時，對照的是上週的表格。
+    原本答對，改完卻答錯，叫做**退步（regression，也叫回歸）**。例如你補了乙家的報價，卻忘了算甲家的折扣。這時第 `D1` 題就會顯示 `regression` 為 `true`。省略 `--compare` 時，對照的是上週的表格。
 
 4. 改好程式，先存下這一版，再跑 `python starter.py score --split final`（macOS / Linux 用 `python3 starter.py score --split final`）。最後 3 題各用一組新信件。題目是公開的，如果看過題目才改程式，就換新題再測。這 8 題只評程式規則。
 
 ## 先拒絕一次，再試著核准
 
-第一次裝套件？先關閉 Excel。在這個資料夾建立獨立的 Python 環境。後面都用同一個終端機。
+第一次裝套件？先關閉 Excel。在這個資料夾建立獨立的 Python 環境。後面都用同一個終端機。用 `uv` 的話，第一行換成 `uv venv --python 3.12 --seed .venv`，其他幾行照打。
 
 ```powershell
 python -m venv .venv

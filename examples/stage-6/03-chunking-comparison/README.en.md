@@ -36,6 +36,8 @@
 <a id="-run-path-a-first-local-provider-independent-free"></a>
 ## ▶️ Run the local version first (free, the same with any provider)
 
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/03-chunking-comparison`. Now paste the commands.
+
 ```powershell
 pip install -r requirements.txt
 python starter.py
@@ -107,4 +109,4 @@ Don't just count chunks, and don't judge from one pretty example. Prepare real q
 
 </details>
 
-Next: connect chunking, embedding, search, and answering into [Exercise 4: Full RAG](../04-full-rag-pipeline/README.en.md).
+Next: connect chunking, embedding, search, and answering in [Exercise 4: Find facts first, then answer (RAG)](../04-full-rag-pipeline/README.en.md).

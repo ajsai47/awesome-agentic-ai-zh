@@ -2,7 +2,7 @@
 
 # Agent 工具怎么分：身份、操作界面、部署位置
 
-> [← 回主路线 README](../README.zh-Hans.md)
+> [← 回到主路线](../README.zh-Hans.md) · 选读：B1 挑工具或 C3 挑框架前再看
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
@@ -20,12 +20,12 @@
 
 </div>
 
-例如，程序开发助手从终端换到编辑器，改变的是**操作界面（Surface）**。从云端模型换成本机模型，改变的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是帮你写程序。
+例如，程序开发助手从终端换到编辑器，改变的是**操作界面**（Surface）。从云端模型换成本机模型，改变的是**部署位置**（Deployment）。它的**身份**（Identity）仍然是帮你写程序的助手。
 
 ## 🎯 你会学会什么
 
 - 分清 OpenCode、Pi、OpenRouter 和 Ollama，不再把它们当作同一类。
-- 先选择工作身份，再选择界面和部署位置。
+- 先决定要做什么，再选界面与执行位置。
 - 知道“本地”“开源”“有 permission prompt”都不等于安全保证。
 - 把 **Subagent** 当作执行方式，不当作第六种产品。
 
@@ -67,7 +67,7 @@
 <a id="-必读阅读"></a>
 ## 📚 必修阅读
 
-1. [CLI Agents 指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
+1. [CLI 助手指南](cli-agents-guide.zh-Hans.md)：比较登录、Provider、Sandbox、项目规则和权限。
 2. [C3：Workflow Graph 与 Agent 框架](../stages/04-agent-frameworks.zh-Hans.md)：学 Framework 与 Workflow Graph。
 3. [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)：学 Skills、MCP、Hooks 与 Subagents。
 4. [C4：Agent 上线工程](../stages/07-multi-agent-production.zh-Hans.md)：学 Harness、Loop、Graph、跨系统 Eval 与上线边界。
@@ -116,7 +116,7 @@ Hermes Agent 这类工具可以连接 Messaging Gateway。你仍要处理主机�
 
 不论哪条路径，都要给子助手明确范围、输出格式、预算、停止条件和验证方式。主助手仍要读取结果；“使用了多个 Agent”不是正确性的证明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[可直接复制的 Subagent Cookbook](subagent-cookbook.zh-Hans.md)。
+延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.zh-Hans.md) 与[派工示例集](subagent-cookbook.zh-Hans.md)。
 
 ## 🎯 精选 Projects 与学习资源
 

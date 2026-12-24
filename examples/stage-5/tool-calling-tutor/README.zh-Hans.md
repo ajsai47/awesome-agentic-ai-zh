@@ -24,7 +24,9 @@
 
 ## 怎么安装
 
-在项目最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
+这个助教在 Claude Code 里用。还没装的话，先看[第一次打开 Claude Code](../../../resources/setup-guide.zh-Hans.md#-d--第一次打开-claude-code)。
+
+还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选择 **Code → Download ZIP** 并解压。再到最外层（包含 `stages` 和 `examples` 的文件夹）打开终端。下面两种安装方式选一种就好。
 
 <a id="option-auser-级所有-project-共用"></a>
 ### 做法 A：装在个人文件夹（所有项目都能用）
@@ -115,11 +117,13 @@ tool-calling-tutor/
 python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
+用 `uv` 装 Python 的话，把 `python` 换成 `uv run --python 3.12 python`。
+
 看到 `PASS: 5/5`，表示五个案例都写了预期行为，链接的参考文件也都能找到。这一步不会调用模型。想评估模型的实际回答，可以再看 [promptfoo](https://github.com/promptfoo/promptfoo)。这份 `evals.json` 供本示例使用。
 
 ## 跟其他资源的关系
 
-1. 在 [C1 的天气范例](../../stage-3/01-function-calling/README.zh-Hans.md)选本地版，执行 `python starter.py`。
+1. 在 [C1 的天气示例](../../stage-3/01-function-calling/README.zh-Hans.md)选本地版，执行 `python starter.py`。
 2. 如果看到 `Expected exactly one tool call; received 0.`，说明模型没有请程序查天气。安装助教后，在 Claude Code 输入 `/tool-calling-tutor`，粘贴这行消息，问：“我该先检查哪里？”
 3. 按建议改一处，再运行 `python starter.py`。看到 `C1 Exercise 1 Ollama check passed`，就表示这次成功了。
 

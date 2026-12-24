@@ -19,7 +19,7 @@
 
 </div>
 
-> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Here to learn?** Read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/). It works on a phone too.<br>
+> <img class="course-symbol" src="resources/ui/course/interface.webp" width="28" height="28" align="absmiddle" alt=""> **Here to learn?** Read the [docs site](https://wenyuchiou.github.io/awesome-agentic-ai-zh/en/). It works on phones too.<br>
 > <img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> **Here for the code?** Run an [example](examples/README.en.md#first-run). Offline tests are free.
 
 <a id="-what-does-this-map-help-you-do"></a><a id="what-does-this-map-help-you-do"></a>
@@ -67,7 +67,7 @@ All three tracks use the first four chapters. Skip what you know, [pick a task b
 <table align="center">
 <thead><tr><th scope="col" width="31%">Chapter</th><th scope="col">What you’ll learn</th></tr></thead>
 <tbody>
-<tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal agent an AI agent?</strong><br>See when it should ask you first.</td></tr>
+<tr><td><a href="stages/00-foundations.en.md"><img class="course-symbol" src="resources/ui/course/setup.webp" width="28" height="28" align="absmiddle" alt=""> <strong>0</strong><br>Meet AI agents</a></td><td><strong>Is a personal assistant an AI agent?</strong><br>See when it should ask you first.</td></tr>
 <tr><td><a href="stages/01-llm-basics.en.md"><img class="course-symbol" src="resources/ui/course/model.webp" width="28" height="28" align="absmiddle" alt=""> <strong>1</strong><br>Language models</a></td><td><strong>What’s the “brain” of an AI agent?</strong><br>Learn which answers need checking.</td></tr>
 <tr><td><a href="stages/02-prompt-engineering.en.md"><img class="course-symbol" src="resources/ui/course/prompt.webp" width="28" height="28" align="absmiddle" alt=""> <strong>2</strong><br>Writing prompts</a></td><td><strong>How do I explain what I need?</strong><br>Write a prompt for a relaxed Tokyo trip.</td></tr>
 <tr><td><a href="stages/tools-and-skills.en.md"><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>3</strong><br>Tools, connections, skills, and memory</a></td><td><strong>How does the assistant know if you have eggs?</strong><br>Cook dinner to learn about tools, Model Context Protocol (<strong>MCP</strong>), <strong>Skills</strong> and <strong>memory</strong>.</td></tr>
@@ -173,7 +173,7 @@ After B4 or C3, both tracks meet here. **Track B adjusts existing settings. Trac
 
 - Stage 2 · Your instruction is the **Prompt**. It has no examples (Zero-Shot), one (One-Shot) or several (Few-Shot).
 - C1 · Ask, read the result, decide again. That’s an **Agent Loop**.
-- C2 · Choosing what the model needs is **Context Engineering**. Use long-term memory for your preferred unit. Contextual retrieval adds a place name to text.
+- C2 · Choosing what the model needs is **Context Engineering**. Long-term memory keeps your preferred unit. Adding a place name to each passage before indexing is contextual retrieval.
 - C3 · Draw the **Workflow Graph**, then use a framework.
 - Shared by B and C · Its tools and rules are the **Harness**.
 - C4 · A person approves the alert (Human-in-the-loop).
@@ -232,14 +232,14 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 <tr><td><a href="PROGRESS.en.md">Progress tracker</a><br>⭐⭐⭐⭐</td><td>Save your place</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Learn</th><td><a href="resources/glossary.en.md">Core glossary</a><br>⭐⭐⭐⭐⭐</td><td>Look up terms like Chain-of-Thought (CoT)</td></tr>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle">Learn</th><td><a href="resources/glossary.en.md">Glossary</a><br>⭐⭐⭐⭐⭐</td><td>Look up terms like Chain-of-Thought (CoT)</td></tr>
 <tr><td><a href="examples/README.en.md">Runnable examples</a><br>⭐⭐⭐⭐⭐</td><td>Run offline tests</td></tr>
 <tr><td><a href="resources/cookbook.en.md">Hands-on cookbook</a><br>⭐⭐⭐⭐</td><td>Create a Skill from an example</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Resource toolbox</a><br>⭐⭐⭐⭐⭐</td><td>Find guides by task</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">Look it up</th><td><a href="resources/README.en.md">Learning resources</a><br>⭐⭐⭐⭐⭐</td><td>Find guides by task</td></tr>
 <tr><td><a href="RESOURCES.en.md">Full resource list</a><br>⭐⭐⭐⭐</td><td>Find docs and communities</td></tr>
-<tr><td><a href="resources/cli-agents-guide.en.md">CLI agent selection guide</a><br>⭐⭐⭐⭐</td><td>Compare CLI tools</td></tr>
+<tr><td><a href="resources/cli-agents-guide.en.md">CLI agents guide</a><br>⭐⭐⭐⭐</td><td>Compare CLI tools</td></tr>
 <tr><td><a href="resources/courses.en.md">Course and certification map</a><br>⭐⭐⭐⭐</td><td>Find free courses. Tell certificates, badges and exams apart</td></tr>
 </tbody>
 </table>
@@ -255,9 +255,9 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 <li><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Anthropic · Claude Code</strong></a> · Terminal coding assistant.</li>
 <li><a href="https://antigravity.google/"><img class="aaz-brand-icon" src="resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Google Antigravity</strong></a> · AI coding workspace.</li>
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24" align="absmiddle"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
-<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24" align="absmiddle"> <strong>DeepSeek</strong></a> · Language models your code can call.</li>
+<li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24" align="absmiddle"> <strong>DeepSeek</strong></a> · Models your code can call.</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24" align="absmiddle"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> · A personal assistant that uses other apps.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" align="absmiddle" /> <strong>Meta Muse</strong></a> · Personal assistant that uses other apps.</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" align="absmiddle" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 </details>
@@ -271,7 +271,7 @@ New word? See the [glossary](resources/glossary.en.md). First install? Use the [
 <a id="-key-inspirations-and-related-projects"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> Key inspirations and related projects
 - [**Datawhale Hello-Agents**](https://github.com/datawhalechina/hello-agents) — Build agents chapter by chapter.
-- [**Datawhale community**](https://github.com/datawhalechina) — Study with a Chinese-speaking community.
+- [**Datawhale community**](https://github.com/datawhalechina) — Study with others in Chinese.
 - [**ai-guide**](https://github.com/liyupi/ai-guide) — Find AI tools and lessons by topic.
 
 <details markdown="1">
@@ -300,8 +300,8 @@ Free and public. Stars and issues welcome.
 
 <a id="-star-history"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star History
-
 [![GitHub star history for this project](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
+<a id="license"></a>
 ## <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> License
 MIT. Maintained by [@WenyuChiou](https://github.com/WenyuChiou).

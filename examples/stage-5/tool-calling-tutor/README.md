@@ -24,7 +24,9 @@
 
 ## 怎麼安裝
 
-在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。下面兩種安裝方式選一種就好。
+這個助教在 Claude Code 裡用。還沒裝的話，先看[第一次開 Claude Code](../../../resources/setup-guide.md#-d--第一次開-claude-code)。
+
+還沒有專案檔案？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 選 **Code → Download ZIP** 並解壓縮。再到最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。下面兩種安裝方式選一種就好。
 
 <a id="option-auser-級所有-project-共用"></a>
 ### 做法 A：裝在個人資料夾（所有專案都能用）
@@ -114,6 +116,8 @@ tool-calling-tutor/
 ```powershell
 python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
+
+用 `uv` 裝 Python 的話，把 `python` 換成 `uv run --python 3.12 python`。
 
 看到 `PASS: 5/5`，表示五個案例都寫了預期行為，連到的參考檔案也都找得到。這一步不會呼叫模型。想評估模型的實際回答，可以再看 [promptfoo](https://github.com/promptfoo/promptfoo)。這份 `evals.json` 是給本範例用的。
 

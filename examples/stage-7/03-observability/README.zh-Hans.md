@@ -16,7 +16,7 @@
 
 ## 先跑不花模型费的测试
 
-在这个文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
+在项目的 `examples/stage-7/03-observability` 文件夹打开 PowerShell，直接复制。macOS／Linux 用[另一组指令](#macos-linux)。
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -107,7 +107,7 @@ request_id
 
 - [ ] 一次请求只有一个 request ID。
 - [ ] 每个步骤都有名称与 latency。
-- [ ] 空模型回复会留下 error，再抛出例外。
+- [ ] 空模型回复会留下 error，再抛出异常。
 - [ ] Log 不包含 API key、完整 Prompt 或原始 exception 信息。
 
 <details markdown="1">

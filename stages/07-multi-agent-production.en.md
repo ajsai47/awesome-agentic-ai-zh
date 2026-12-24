@@ -10,7 +10,8 @@
 
 Remember Starlight Museum from C2? Ask about its opening hours and ticket price again. To pass, the assistant must say it opens at 9 a.m. on Tuesdays and the notice gives no price.
 
-## 🧭 What this stage does (start here)
+<a id="-what-this-stage-does-start-here"></a>
+## 🧭 What this stop does (start here)
 
 Now a new example: a **research assistant**. It checks three sources, writes a summary and waits for your approval before emailing a colleague. If it stops and restarts, could it send the email twice?
 
@@ -25,7 +26,7 @@ Start with one Agent. Add another to split the work or check it independently.
 
 - Plan 4–6 sessions of 1–2 hours.
 - You need `uv` ([how to install it](../resources/setup-guide.en.md#install-python)). Install Docker only to try deploying in a container in Exercise 4.
-- The offline tests download no model. To run with Ollama, this station uses `qwen3.5:4b`, another download of about 4 GB.
+- The offline tests download no model. To run with Ollama, this stop switches to `qwen3.5:4b`, another download of about 4 GB.
 - Run the tests that need no API key first. Set a small budget before calling a paid model.
 - A work record may contain prompts, tool inputs, and model answers. Do not send passwords, personal data, or customer data directly to a tracing service.
 - Another Agent usually adds another model call, more latency, and more debugging. Do not assume Multi-Agent is automatically faster or more accurate.
@@ -385,7 +386,7 @@ cd ../../..
 <summary>🛠 Expand: exercise order, the cloud version, and what to observe</summary>
 
 1. Start with the four command blocks above. These tests use simulated data and need no API key.
-2. Only after the [Eval](../examples/stage-7/02-eval/README.en.md), [Observability](../examples/stage-7/03-observability/README.en.md), and [Deploy](../examples/stage-7/05-deploy/README.en.md) tests pass, choose the local (Ollama) or cloud (Anthropic) version in that guide; [Safe Execution](../examples/stage-7/06-safe-execution/README.en.md) uses fake actions throughout and needs no model.
+2. Only after the tests for [Core exercise 1](../examples/stage-7/02-eval/README.en.md), [Core exercise 2](../examples/stage-7/03-observability/README.en.md), and [Core exercise 4](../examples/stage-7/05-deploy/README.en.md) pass, choose the local (Ollama) or cloud (Anthropic) version in that guide; [Core exercise 3](../examples/stage-7/06-safe-execution/README.en.md) uses fake actions throughout and needs no model.
 3. Change only one thing: a grading rule, trace field, approval result, corrupted-checkpoint case, or API error response.
 4. Run the test again. Record what changed, which result moved, and whether it stayed within budget.
 5. Docker in core exercise 4 is optional at first. Verify behavior with FastAPI tests before starting a service.

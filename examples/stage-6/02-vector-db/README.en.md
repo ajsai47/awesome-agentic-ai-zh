@@ -36,6 +36,8 @@ Can you find the same document if you rephrase a question? Save the documents an
 <a id="-run-path-a-first-local-provider-independent-free"></a>
 ## ▶️ Run the local version first (free, the same with any provider)
 
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/02-vector-db`. Now paste the commands.
+
 ```powershell
 pip install -r requirements.txt
 python starter.py
@@ -109,4 +111,4 @@ results = semantic_query(collection, "where to drink coffee", top_k=3)
 
 </details>
 
-Next: learn how to split documents in [Exercise 3: Chunking](../03-chunking-comparison/README.en.md) before assembling a complete RAG pipeline.
+Next: learn how to split documents in [Exercise 3: Cut one document three ways](../03-chunking-comparison/README.en.md) before assembling a complete RAG pipeline.

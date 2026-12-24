@@ -68,6 +68,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 <li><a href="branches/for-everyday-users.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> 連接權限</span></a></li>
 <li><a href="branches/for-everyday-users.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> 做成 Skill</span></a></li>
 <li><a href="branches/for-everyday-users.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> 串成流程</span></a></li>
+<li><a href="stages/08-agent-interfaces.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">選修</span> 操作網頁</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -162,7 +163,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
 
 這裡也整理了[**開源專案**](stages/04-agent-frameworks.md#-精選-projects)和[**免費課程**](resources/courses.md)，讓你參考別人的做法，解決工作或生活中遇到的問題。
 
-先看學習目標，跟著範例做一次。接著只改一個地方再試，看看結果有什麼不同。遇到不懂的詞，就查[核心名詞](resources/glossary.md)。
+先看學習目標，跟著範例做一次。接著只改一個地方再試，看看結果有什麼不同。遇到不懂的詞，就查[名詞表](resources/glossary.md)。
 
 想知道這份地圖怎麼整理、怎麼授權，看[專案說明](README.md)。
 
@@ -213,21 +214,21 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">認識 AI 代理人</span>
-    <span class="aaz-route-result">個人助手也算 AI Agent 嗎？ 看看它怎麼改行程，什麼事該先問你。</span>
+    <span class="aaz-route-result">個人助手也算 AI Agent 嗎？看看它怎麼改行程，什麼事該先問你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">認識語言模型</span>
-    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？ 看語言模型怎麼回答，哪些資訊得另外查。</span>
+    <span class="aaz-route-result">AI 代理人的「大腦」是什麼？看語言模型怎麼回答，哪些資訊得另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示詞設計</span>
-    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？ 用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</span>
+    <span class="aaz-route-result">怎麼說，助手才知道我要什麼？用東京行程練習寫提示詞，檢查每天安排得會不會太趕。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/tools-and-skills.md" class="aaz-route-link">
@@ -246,7 +247,7 @@ Stage 0–3 是共用基礎。想直接用助手就選 A，想改檔案或寫程
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">朋友沒說幾點，助手會自己猜嗎？ 核對提醒草稿，確認訊息還沒送出。</span>
+    <span class="aaz-route-result">朋友沒說幾點，助手會自己猜嗎？核對提醒草稿，確認訊息還沒送出。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.md#agent-permissions" class="aaz-route-link">

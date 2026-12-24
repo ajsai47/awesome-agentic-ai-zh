@@ -1,4 +1,4 @@
-# MCP / Skills 整合目錄
+# MCP／Skills 目錄
 
 > **繁體中文** | [简体中文](./mcp-skills-catalog.zh-Hans.md) | [English](./mcp-skills-catalog.en.md)
 
@@ -68,7 +68,7 @@
 16. [網頁搜尋 / 檢索（Web Search / Retrieval）](#16-網頁搜尋--檢索web-search--retrieval)
 17. [資安 / MCP 安全治理](#17-資安--mcp-安全治理)
 
-<small>授權與封存狀態查核：2026-12-22 UTC</small>
+<small>授權與封存狀態查核：2026-12-22 UTC。Outlook MCP 和 Excalidraw MCP 的授權查核：2026-12-23 UTC</small>
 
 ---
 
@@ -425,7 +425,7 @@ Microsoft 365 整合會沿用組織權限；公司帳號先問管理員的政策
 
 **教什麼**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **適合誰**：需要查 repository、整理 issue 或協助 PR review 的 GitHub 使用者。
-**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。想先練習接 MCP，可以從[路線 B 的 B4](../stages/05-claude-code-ecosystem.md)開始。
+**備註**：優先使用 OAuth 或最小權限 token；建立 issue、修改 PR 與觸發 workflow 前保留人工核准。想先練習接 MCP，可以從[路線 B 的 B4](../stages/05-claude-code-ecosystem.md) 開始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -1529,14 +1529,14 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 
 | 欄位 | 內容 |
 |:---|:---|
-| License | MIT <small>(查核 2026-11-25 UTC)</small> |
+| License | MIT <small>（查核 2026-11-25 UTC）</small> |
 | 推薦度 | ⭐⭐⭐（多來源搜尋 Skill） |
 
 </div>
 
 **教什麼**：把近期多來源搜尋、去重和排序接成一個 Skill。比對摘要與原始連結，看看排序如何影響你先讀到的內容。
 **適合誰**：想從單一搜尋 API 進階到多來源調查的人。
-**備註**：用公開主題練習。從 [v4.6.0 的設定說明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md) 開始，在乾淨環境只選 Hacker News、GitHub，並停用瀏覽器 Cookie。查詢會送到這兩個來源。互動熱度不能代替查核。<br><small>2026-11-25 實測：Python 3.12 容器未設定金鑰或登入。公開查詢「Python 3.15」取得 6 筆 Hacker News 和 2 筆 GitHub 結果。</small>
+**備註**：用公開主題練習。從 [v4.6.0 的設定說明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md)開始，在乾淨環境只選 Hacker News、GitHub，並停用瀏覽器 Cookie。查詢會送到這兩個來源。互動熱度不能代替查核。<br><small>2026-11-25 實測：Python 3.12 容器未設定金鑰或登入。公開查詢「Python 3.15」取得 6 筆 Hacker News 和 2 筆 GitHub 結果。</small>
 
 </details>
 

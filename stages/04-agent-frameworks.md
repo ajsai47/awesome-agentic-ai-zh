@@ -134,10 +134,10 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 <details markdown="1">
 <summary>展開 Anthropic／Cognition 證據與成本限制</summary>
 
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建議先從最簡單可行方案開始；framework 可能遮住 prompt 與 response，使用者仍要懂底層。
-- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 說明 multi-agent 適合 breadth-first、可平行的研究。文中的 `90.2%` 是特定 research eval 的相對提升，不是「90% 用例」通則；該系統約使用一般 chat 的 `15×` tokens，也不能套到所有任務。
-- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 強調 context fragmentation：細節散在不同 Agent 後，整體判斷可能變差。文章沒有提出「90% 用例不該使用」的統計。
-- 平行分支的完成時間取決於最慢分支、rate limit、重試與最後整合，不是固定 `1/N`。
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) 建議先從最簡單、做得到的方案開始。框架可能遮住你送出的提示詞和收到的回答，所以底下怎麼跑還是要懂。
+- [Anthropic — Multi-agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) 說明多個 Agent 適合同時查很多方向的研究。文中的 `90.2%` 是某一組研究測試的相對提升，不是「九成情況都適用」。這套系統用掉的 tokens 約是一般聊天的 `15×`，也不能套到所有任務。
+- [Cognition — Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) 提醒：細節散在不同 Agent 後，整體判斷可能變差。文章沒有說「九成情況不該用」。
+- 分給 `N` 個 Agent 同時做，時間不會變成 `1/N`。還要等最慢的那個、用量限制、重試和最後整合。
 
 </details>
 
@@ -175,8 +175,8 @@ C1 的一次來回是 `model → tool call → execute → tool result → model
 | 你現在的情況 | 先看什麼 | 為什麼 |
 |:---|:---|:---|
 | 一個簡單工具迴圈已經夠用 | Raw SDK／C1 寫法 | 最透明、最容易除錯 |
-| 要圖式 state、checkpoint、HITL | **LangGraph** | 低階 orchestration runtime，控制清楚 |
-| 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也支援 persistence 與 human feedback |
+| 要畫出分支、存進度、等人確認 | **LangGraph** | 每一步都由你安排，控制清楚 |
+| 要快速做角色式雛形 | **CrewAI** | Agent、Task、Crew 容易上手；Flows 也能存進度、等人回覆 |
 | 已使用 OpenAI 生態、需要 handoff 與 tracing | **OpenAI Agents SDK** | 需要在工作目錄中操作檔案時，再看 Sandbox Agents |
 | Python／.NET 的 Microsoft 團隊 | **Microsoft Agent Framework** | 已 stable，並有 AutoGen／Semantic Kernel 遷移指南 |
 
@@ -308,7 +308,7 @@ cd ../../..
 
 ## 🎯 精選 Projects
 
-練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph) 找到 `route_email`，看它怎麼分出垃圾郵件。
+練習 3 裡，什麼情況會出現 `REJECTED`？換個例子試試看。在 [Hugging Face 的郵件範例](https://huggingface.co/learn/agents-course/en/unit2/langgraph/first_graph)找到 `route_email`，看它怎麼分出垃圾郵件。
 
 想自己改一條規則，再看 [LangGraph](https://github.com/langchain-ai/langgraph) ⭐⭐⭐⭐⭐。星等代表本章建議的閱讀順序。
 
@@ -368,7 +368,7 @@ cd ../../..
 
 如果還分不清哪一步該由誰決定，回看選擇圖就好，不用重讀 19 列比較表。
 
-流程排好了，助手自己跑的時候，誰來檢查？試幾次該停？到 [B、C 共用](harness-and-loop.md) 設好邊界、檢查和停止條件，再進 C4。
+流程排好了，助手自己跑的時候，誰來檢查？試幾次該停？到 [B、C 共用](harness-and-loop.md)設好邊界、檢查和停止條件，再進 C4。
 
 <details markdown="1">
 <summary>💡 想往別的方向走？</summary>

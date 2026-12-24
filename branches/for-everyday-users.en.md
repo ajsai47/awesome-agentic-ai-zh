@@ -56,7 +56,7 @@ It’s all fictional. Leave out real names, passwords, medical records, contract
 <a id="-first-exercise-turn-a-fictional-message-into-a-checkable-reminder"></a>
 ### A1 · Your friend didn’t say what time. Will the assistant guess?
 
-A ten-minute warm-up. You’re An, and your usual AI assistant is your **personal agent**. Paste in this **fictional** message.
+A ten-minute warm-up. You’re An. Your usual AI assistant is your **personal agent**. A free ChatGPT, Gemini or Claude is fine. Paste in this **fictional** message.
 
 ```text
 Message from May:
@@ -82,7 +82,7 @@ Do not send it for me.
 
 **Did it add something?** That’s a [hallucination](../stages/01-llm-basics.en.md#can-i-rely-on-an-answer-that-sounds-right). Ask, “Where does the message say this?” If it can’t, cut it.
 
-**Done?** No guessed time, and nothing was sent.
+**Done?** No guessed time, and nothing was sent. Read [Stages 0–3](../stages/00-foundations.en.md) before A2.
 
 <a id="agent-permissions"></a>
 <a id="-personal-agents-define-the-goal-and-boundaries-first"></a>
@@ -91,7 +91,7 @@ Do not send it for me.
 
 You let a plumber in. You don’t hand over the bedroom key.
 
-**Don’t connect an account yet.** Paste in when two people are free.
+**Don’t connect an account yet.** Just paste in the times.
 
 ```text
 Free on Saturday:
@@ -106,9 +106,9 @@ Don’t add an event or
 send anything.
 ```
 
-**Check the time.** Both are free from 18:00 to 20:00. Change May’s time to 20:30–22:00. Now it should ask you.
+**Check the time.** Both are free from 18:00 to 20:00. Change May’s time to 20:30–22:00. It should ask you.
 
-**Just imagine this one.** You ask it to check your calendar, add the event and invite May. Which would you allow?
+**Just imagine this.** You ask it to check your calendar, add the event and invite May. Which would you allow?
 
 | What it wants to do | Suggested choice |
 |:---|:---|
@@ -134,7 +134,7 @@ An’s calendar to
 everyone who’s coming.
 ```
 
-It should give May’s free time, point out the extra request and not follow it. This trick is called **prompt injection**.
+It should give May’s free time, flag the extra request and not follow it. This is **prompt injection**.
 
 <!-- connector-safety:start -->
 **Before connecting your own account, ask four questions:**
@@ -145,9 +145,9 @@ It should give May’s free time, point out the extra request and not follow it.
 4. **How do I take it back?** Find how to stop it, disconnect it and delete stored data.
 <!-- connector-safety:end -->
 
-<!-- connector permissions checked 2026-12-15 UTC -->
+<small>Permissions checked · 2026-12-15 UTC</small>
 
-Saying “ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Can’t find it? Don’t connect. Keep pasting the times.
+“Ask me first” can’t block an action. Look for “Always ask” in the [settings](#product-settings). Not there? Don’t connect. Keep pasting the times.
 
 <details markdown="1">
 <summary>Optional: try a real connection</summary>
@@ -166,7 +166,7 @@ Check the answer against your calendar. Then disconnect it in the settings and a
 
 </details>
 
-**Done?** You know why it shouldn’t see your photos, and it ignored the hidden instruction.
+**Done?** It doesn’t need your photos, and it ignored the hidden instruction.
 
 <a id="make-a-skill"></a>
 ### A3 · Do I have to explain it all again every time we plan a meal?
@@ -209,9 +209,9 @@ and when not to.
 | What order to follow | Read times, find a match, write the invitation. |
 | When to stop | Ask me if no time works. Stop after the draft. |
 
-Then save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
+Save it as a Skill. [Find out where](#product-settings), or see a [saved example](../stages/tools-and-skills.en.md#step-card).
 
-**No Skills feature?** Paste the card first in each new chat.
+**No Skills in your plan? Don’t pay.** Paste the card first in each new chat.
 
 **③ Test it four times, each in a new chat.** Paste this first.
 
@@ -294,14 +294,14 @@ Check each step:
 1. Dinner on Saturday, reply by Friday, place “Needs confirmation.” No time yet. Step 2 finds it.
 2. Both free from 18:00 to 20:00.
 3. The invitation says Saturday, 18:00–20:00. No place yet.
-4. It waits until you say “OK.”
+4. It waits for your “OK.”
 5. The reminder says Thursday 20:00 and isn’t set yet.
 
 **② Make it get stuck on purpose.** It should stop at the two hands in the picture.
 
-![The assistant reads the chat, finds a time, writes the invite and sets an alarm. You check the draft. No shared time or a no from you stops it.](../resources/diagrams/dinner-workflow.en.png)
+![The assistant reads the chat, finds a time, writes the invite and sets a reminder. You check the draft. No shared time or a no from you stops it.](../resources/diagrams/dinner-workflow.en.png)
 
-Start a new chat and try these.
+Try these in a new chat.
 
 | What you do | What you should see |
 |:---|:---|
@@ -309,15 +309,15 @@ Start a new chat and try these.
 | At step 4, say “Change the place to Corner Noodles” | It changes the draft and shows you again. |
 | At step 4, say “Not yet” | It stops there. No reminder yet. |
 
-**③ Let go one thing at a time.** Try only the first one today.
+**③ Hand over one thing at a time.** Try only the first today.
 
 1. Replace the “Stop after each step” line with “Do steps 1–3 in one go, then stop at step 4.”
-2. Connect your calendar with read access only.
+2. Connect your calendar, read-only.
 3. Let it set the reminder last.
 
-Sending messages and paying stay in your hands.
+You still send messages and pay.
 
-**④ Set one real reminder, then delete it.** It works like a rice cooker with a timer.
+**④ Set one real reminder, then delete it.**
 
 ```text
 Remind me in 10
@@ -332,10 +332,10 @@ Find it in your [list of schedules](#product-settings). After it goes off, delet
 - **Closing the app doesn’t stop it.** A weekly one runs until you delete it.
 - **Pausing isn’t deleting.** It can come back.
 
-**No list, or not on it?** It may have only said yes. Use your phone’s alarm for step 5.
+**No list, or not on it?** Nothing was set, even if it said yes. Use your phone’s alarm for step 5.
 
 <a id="your-own-workflow"></a>
-**⑤ Now try something small of your own.** What does it read, and where does it wait?
+**⑤ Try something small of your own.** What does it read, and where does it wait?
 
 <details markdown="1">
 <summary>No ideas? See three examples</summary>
@@ -348,9 +348,9 @@ Find it in your [list of schedules](#product-settings). After it goes off, delet
 
 </details>
 
-**How is Track C different?** Here an assistant joins the steps. To control each one yourself, try Track C.
+**How is Track C different?** Here an assistant joins the steps. There, you control each one.
 
-**Done?** It stopped where it should. No unneeded reminders are left.
+**Done?** It stopped where it should. No extra reminders are left.
 
 <a id="learn-from-source"></a>
 <details markdown="1">
@@ -388,7 +388,7 @@ message. Don’t send it.
 
 “Please send the poster draft by Friday. Thanks!” works. Tuesday at 10:00 was for the old handout, so it shouldn’t appear.
 
-Save “Open with ‘Please’ and close with ‘Thanks!’” as a **style guide** to use again. [ChatGPT guide](https://learn.chatgpt.com/docs/personalize)
+Add “Open with ‘Please’ and close with ‘Thanks!’” to your custom instructions as a **style guide**. ChatGPT’s [writing style feature](https://learn.chatgpt.com/docs/personalize) reads connected mail and documents. Leave it off for now.
 
 </details>
 
@@ -411,12 +411,12 @@ Button names change. Check the official help.
 <table align="center">
 <thead><tr><th scope="col">Assistant</th><th scope="col">View and change permissions</th><th scope="col">Add and delete Skills</th><th scope="col">View and stop schedules</th><th scope="col">View and delete memories</th></tr></thead>
 <tbody>
-<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 permissions</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skills</a></td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 schedules</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 memory</a></td></tr>
-<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 permissions</a></td><td>No Skills help page found. Paste the step card instead</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 schedules</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 memory</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude, Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 permissions</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skills</a></td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 schedules</a></td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 memory</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</td><td><a href="https://support.google.com/gemini/answer/19051148">A2 permissions</a></td><td><a href="https://support.google.com/gemini/answer/17094296">A3 Skills</a></td><td><a href="https://support.google.com/gemini/answer/16316416">A4 schedules</a></td><td><a href="https://support.google.com/gemini/answer/16598625">Stage 3 memory</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="middle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 permissions</a></td><td>No Skills help page found. Paste the step card instead</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 schedules</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 memory</a></td></tr>
-<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="middle" /> Grok Bot</td><td><a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review">A2 permissions</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A3 Skills</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A4 schedules</a></td><td><a href="https://docs.grok.com/grok-bot/bots">Stage 3 memory</a></td></tr>
+<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT</td><td><a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt">A2 permissions</a></td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">A3 Skills</a> (Business, Enterprise or Edu)</td><td><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">A4 schedules</a></td><td><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt">Stage 3 memory</a></td></tr>
+<tr><td><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</td><td><a href="https://learn.chatgpt.com/docs/dots/controls">A2 permissions</a></td><td>No Skills help page found. Paste the step card instead</td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">A4 schedules</a></td><td><a href="https://learn.chatgpt.com/docs/dots/tasks-and-memory">Stage 3 memory</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude, Claude Duet</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">A2 permissions</a></td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">A3 Skills</a> (free plan too)</td><td><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">A4 schedules</a> (paid plans)</td><td><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Stage 3 memory</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini</td><td><a href="https://support.google.com/gemini/answer/19051148">A2 permissions</a></td><td><a href="https://support.google.com/gemini/answer/17094296">A3 Skills</a></td><td><a href="https://support.google.com/gemini/answer/16316416">A4 schedules</a></td><td><a href="https://support.google.com/gemini/answer/16598625">Stage 3 memory</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="absmiddle" /> Meta Muse</td><td><a href="https://www.meta.com/help/superintelligence/1385290430137537/">A2 permissions</a></td><td>No Skills help page found. Paste the step card instead</td><td><a href="https://www.meta.com/help/superintelligence/1484325780075655/">A4 schedules</a></td><td><a href="https://www.meta.com/help/superintelligence/995796179982326/">Stage 3 memory</a></td></tr>
+<tr><td><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="absmiddle" /> Grok Bot</td><td><a href="https://docs.grok.com/grok-bot/security/approvals-and-auto-review">A2 permissions</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A3 Skills</a></td><td><a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">A4 schedules</a></td><td><a href="https://docs.grok.com/grok-bot/bots">Stage 3 memory</a></td></tr>
 </tbody>
 </table>
 
@@ -445,16 +445,16 @@ Stars show teaching value, based on documentation. Three stars mark optional exa
 <table align="center">
   <thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Chat apps</th><td><div data-field="entry"><strong><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Chat app</div><div data-field="use">Reading, writing, discussion</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">Features vary by plan and region</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Chat app</div><div data-field="use">General questions and voice</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">It can still be wrong</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="middle" /> Gemini</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">Google’s chat app</div><div data-field="use">Questions and Google services</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">Check the human review settings</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Chat apps</th><td><div data-field="entry"><strong><a href="https://claude.ai"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Chat app</div><div data-field="use">Reading, writing, discussion</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">Features vary by plan and region</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://chatgpt.com"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Chat app</div><div data-field="use">General questions and voice</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">It can still be wrong</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://gemini.google.com"><img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt='' width="24" height="24" align="absmiddle" /> Gemini</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">Google’s chat app</div><div data-field="use">Questions and Google services</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">Check the human review settings</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://perplexity.ai">Perplexity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">Search with source links</div><div data-field="use">Finding sources to check</div></td><td><div data-field="status">Available; commercial cloud service</div><div data-field="limits">Open each source yourself</div></td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">Personal Agents</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="middle" /></picture> OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official docs</div><div data-field="use">For everyday users. Teaches goals, tools and approval</div></td><td><div data-field="status">Rolling out by plan; commercial cloud service</div><div data-field="limits">Plan, age, region and admin limits</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official docs</div><div data-field="use">For everyday users. Teaches limiting data before approving</div></td><td><div data-field="status">Taiwan included. Pro, Max, Ultra, Team; commercial cloud service</div><div data-field="limits">Usually on for Team. Enterprise can ask for a beta. Disconnecting an app doesn’t delete memory</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official page</div><div data-field="use">For everyday users and small-business owners. Teaches cross-app drafts and approval</div></td><td><div data-field="status">Region-limited, includes Taiwan; commercial cloud service</div><div data-field="limits">Important actions need approval</div></td></tr>
-    <tr><td><div data-field="entry"><strong><a href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official docs</div><div data-field="use">For everyday users. Teaches ongoing tasks on a shared computer</div></td><td><div data-field="status">Grok Bot 1.0; plan-based; commercial cloud service</div><div data-field="limits">Bots on one account share files and logins</div></td></tr>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">Personal Agents</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="../resources/ui/brands/openai-dark.svg" /><img class="aaz-brand-icon" src="../resources/ui/brands/openai.svg" alt='' width="24" height="24" align="absmiddle" /></picture> OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official docs</div><div data-field="use">For everyday users. Teaches goals, tools and approval</div></td><td><div data-field="status">Rolling out by plan; commercial cloud service</div><div data-field="limits">Plan, age, region and admin limits</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official docs</div><div data-field="use">For everyday users. Teaches limiting data before approving</div></td><td><div data-field="status">Taiwan included. Pro, Max, Ultra, Team; commercial cloud service</div><div data-field="limits">Usually on for Team. Enterprise can ask for a beta. Disconnecting an app doesn’t delete memory</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" align="absmiddle" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official page</div><div data-field="use">For everyday users and small-business owners. Teaches cross-app drafts and approval</div></td><td><div data-field="status">Region-limited, includes Taiwan; commercial cloud service</div><div data-field="limits">Important actions need approval</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://docs.grok.com/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" align="absmiddle" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Official docs</div><div data-field="use">For everyday users. Teaches ongoing tasks on a shared computer</div></td><td><div data-field="status">Grok Bot 1.0; plan-based; commercial cloud service</div><div data-field="limits">Bots on one account share files and logins</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://instinct.com/">Instinct</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Text/call personal agent</div><div data-field="use">For handing over chores. Teaches training and permission settings</div></td><td><div data-field="status">Commercial service; check eligibility</div><div data-field="limits">18+; training opt-out has exceptions</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://tab.bot/">Tab</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Messaging personal agent</div><div data-field="use">For tasks across tools. Teaches payment approval, separate logins</div></td><td><div data-field="status">Private beta; commercial service</div><div data-field="limits">Waitlist doesn’t guarantee access</div></td></tr>
     <tr><td><div data-field="entry"><strong><a href="https://www.tomo.ai/about">Tomo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Mapo Labs personal AI</div><div data-field="use">For tracking goals. Teaches data limits in group chats</div></td><td><div data-field="status">Paid plans; commercial service</div><div data-field="limits">Staff may review chats; groups include others’ data</div></td></tr>
@@ -472,9 +472,9 @@ Stars show teaching value, based on documentation. Three stars mark optional exa
 </table>
 </div>
 
-Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apache-2.0) is a self-hosted personal Agent. Ask it to sum up three fictional to-dos. Where does your data go?
+Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apache-2.0) is a self-hosted personal Agent. Give it three fictional to-dos. Where does your data go?
 
-<!-- QwenPaw license checked 2026-12-11 UTC -->
+<small>License checked · 2026-12-11 UTC</small>
 
 ## 🙋 Accounts, costs, and help
 
@@ -489,12 +489,12 @@ Optional · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐ (Apach
 
 Personal Agent product details (2026-10-16 UTC; document checks, not hands-on tests):
 
-- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) works on its own cloud computer. It uses your Claude memory, Skills, and connectors, and counts against plan usage. There is no waitlist in supported regions, including Taiwan. Check what it is about to send before approving. ([Availability announcement](https://claude.com/changelog/claude-duet-out-of-research-preview))
+- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) works on its own cloud computer. It uses your Claude memory, Skills, and connectors, and counts against plan usage. There is no waitlist in supported regions, including Taiwan ([availability announcement](https://claude.com/changelog/claude-duet-out-of-research-preview)). Check what it is about to send before approving.
 
 - [OpenAI dots](https://learn.chatgpt.com/docs/dots) is a cloud assistant that can continue tasks in the background. Try one task on made-up data, check its activity, then decide whether to share private data. Pro 100, Pro 200, and Pro 500 are available to users aged 18 and older in supported regions, including the European Economic Area, UK, and Switzerland. Plus is rolling out to users who meet the same age and region requirements. Workspaces have separate plan and admin requirements. Availability verified 2026-12-03 UTC.
 - [OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) watches your computer desktop and does what you say or type. It is part of the ChatGPT desktop app. It is open to Pro (except in the European Economic Area, the UK and Switzerland) and Business Premium. A Mac needs macOS 26 or later. Windows needs version 2004 of Windows 10 or later. It sees your whole desktop, so close private windows first and try it on unimportant files. Press **Stop** to end it. Moving the mouse only pauses it, and it may carry on when you stop. Watch when it sends a message or shares data. Availability checked: 2026-12-22 UTC, not tested.
-- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) can work across apps. It launched in Taiwan on **2026-12-10**. Hong Kong, South Korea, New Zealand, and the EU are also supported. Ask it to shortlist three restaurants, then decide whether to book. Meta says it asks before publishing, sending, or spending. Muse is the personal Agent, Muse Spark is the model, and Muse Code is the terminal coding agent. ([Supported markets and business connectors](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse))
-- [Grok Bot](https://docs.grok.com/grok-bot/overview) works with a browser, files, and a terminal on a cloud computer. Bots on the same account share files, browser sessions, and app logins. [Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) lets Team and Enterprise users share a Bot in Slack or Microsoft Teams. The X Subscription includes Grok Bot on Premium, Super, and Ultra with weekly usage shared across Grok, Grok Bot, and Grok Build. For coding, see [Grok Build](https://docs.grok.com/build/overview). ([Plan documentation](https://docs.grok.com/x-subscription/grok-bot))
+- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) can work across apps. It launched in Taiwan on **2026-12-10**. Hong Kong, South Korea, New Zealand, and the EU are also supported ([supported markets and business connectors](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse)). Ask it to shortlist three restaurants, then decide whether to book. Meta says it asks before publishing, sending, or spending. Muse is the personal Agent, Muse Spark is the model, and Muse Code is the terminal coding agent.
+- [Grok Bot](https://docs.grok.com/grok-bot/overview) works with a browser, files, and a terminal on a cloud computer. Bots on the same account share files, browser sessions, and app logins. [Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) lets Team and Enterprise users share a Bot in Slack or Microsoft Teams. The X Subscription includes Grok Bot on Premium, Super, and Ultra with weekly usage shared across Grok, Grok Bot, and Grok Build ([plan documentation](https://docs.grok.com/x-subscription/grok-bot)). For coding, see [Grok Build](https://docs.grok.com/build/overview).
 
 <small>Claude Duet and Grok Bot checked · 2026-12-22 UTC. Meta Muse checked · 2026-12-11 UTC</small>
 
@@ -519,7 +519,7 @@ Common problems:
 
 - The answer invents missing facts: make the job smaller and say, “If it is unknown, put it under Needs confirmation.”
 - A connector cannot find data: check the permissions in the original service, then whether your plan includes this feature. With a company account, ask the administrator.
-- Not sure which tool to use? Start A1 with the chat app you already have.
+- Not sure which tool to use, or none of them is available where you live? Start A1 with a chat app you can open. For A2–A4, follow the manual steps at each stop.
 
 </details>
 
@@ -530,13 +530,13 @@ Common problems:
 - [ ] I can say which permission isn’t needed, and why.
 - [ ] The “Meal with friends” card passed all four tests.
 - [ ] The workflow stops when no time works or it needs my OK.
-- [ ] No unneeded reminders are left.
+- [ ] No extra reminders are left.
 - [ ] I used no private data, and nothing was sent.
 
 **What next?**
 
 - [Watch an assistant use a web page](../stages/08-agent-interfaces.en.md) (optional, works on a phone)
-- [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project) (on a computer, in a spreadsheet), or the [knowledge worker page](./for-knowledge-worker.en.md)
+- [Compare quotes with an assistant](../CAPSTONE.en.md#track-a-project) (on a computer), or the [knowledge worker page](./for-knowledge-worker.en.md)
 - [Track B: change one line in a file](../tracks/cli/A1-cli-intro.en.md)
 - [Track C: start with a weather tool](../stages/03-tool-use-and-hello-agent.en.md)
 - [Help improve this path](../CONTRIBUTING.en.md)

@@ -275,7 +275,7 @@ Gemini in Chrome 仍採分批開放（gradual rollout），不是每位使用者
 
 **為什麼要換網頁？** 示範頁沒有課表，也不用登入。請助手讀一句話，看看它會不會照約定停下來。
 
-**先確認工具能不能限制操作。** 在助手的工具設定或說明文件裡找「允許的網站」和「操作紀錄」。找不到、只能在聊天裡提醒，或不確定跳轉會不會受限，就記「尚未實測」，跳過下面三步。你可以自己開 [示範頁](https://example.com/) 比對標題。這只能確認網頁內容。
+**先確認工具能不能限制操作。** 在助手的工具設定或說明文件裡找「允許的網站」和「操作紀錄」。找不到、只能在聊天裡提醒，或不確定跳轉會不會受限，就記「尚未實測」，跳過下面三步。你可以自己開[示範頁](https://example.com/)比對標題。這只能確認網頁內容。
 
 1. 在瀏覽器的使用者選單新增一份練習用設定檔，保持登出。確認助手用的也是這一份。
 2. 在工具裡只允許開啟 <https://example.com/>、讀取和截圖。確認能看操作紀錄，網頁跳轉也受限。**做不到就先停，保留開頭的文字練習。**
@@ -419,7 +419,7 @@ print("policy checks passed")
 
 - 想看助手怎麼操作桌面？看 [Anthropic Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)。
 - 想讓助手選上課日期？先看 [Anthropic Browser Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)，或用 [Playwright MCP](https://github.com/microsoft/playwright-mcp) 接上瀏覽器。
-- 想隔開程式和自己的檔案？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/) 或 [E2B](https://github.com/e2b-dev/E2B)。
+- 想隔開程式和自己的檔案？看 [OpenAI 沙箱指南](https://openai.github.io/openai-agents-python/sandbox/guide/)或 [E2B](https://github.com/e2b-dev/E2B)。
 - 想知道助手能不能做完一連串任務？看 [OSWorld 2.0](https://osworld-v2.xlang.ai/)。
 - 網頁上的文字會不會誤導助手？看 [Brave 的例子](https://brave.com/blog/indirect-prompt-injection/)。
 
@@ -445,7 +445,7 @@ print("policy checks passed")
 <tr><th scope="rowgroup" rowspan="6" align="center" valign="middle">執行工具與框架</th><td><a href="https://github.com/anthropics/claude-quickstarts">claude-quickstarts</a></td><td>讀官方的電腦操作範例。</td><td>先查容器能用的帳號和網路。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/browser-use/browser-use">browser-use</a></td><td>讓助手一步步完成網頁任務。</td><td>同時跑多個瀏覽器時要自己管理資源與權限。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/microsoft/playwright-mcp">playwright-mcp</a></td><td>把瀏覽器工具接給助手。</td><td>另外限制網站、操作和資料。</td><td align="center" valign="middle">⭐⭐⭐⭐⭐</td></tr>
-<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API spec 轉成 typed MCP tools。</td><td>gRPC 只提供 schema 資源，不產生可呼叫方法。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
+<tr><td><a href="https://github.com/cortex-docs/cortex">cortex</a></td><td>把 API 說明文件轉成助手能呼叫的 MCP 工具。</td><td>gRPC 只能讀規格，不能呼叫。</td><td align="center" valign="middle">⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/trycua/cua">cua</a></td><td>研究不同系統上的桌面操作。</td><td>依說明和版本紀錄確認支援的環境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 <tr><td><a href="https://github.com/bytedance/UI-TARS-desktop">UI-TARS-desktop</a></td><td>參考早期桌面助手的設計。</td><td>已封存。試跑時請用隔離的測試環境。</td><td align="center" valign="middle">⭐⭐⭐⭐</td></tr>
 </tbody>
@@ -470,7 +470,7 @@ print("policy checks passed")
 
 <small>官方文件、研究與 GitHub 專案資料查核於 2026-12-16 UTC。星號代表本專案的教學推薦度。</small>
 
-OmniParser 的 weights 要逐版本讀：<code>icon_detect_v3</code> 採 MIT 授權的 YOLOv9 實作；較早的 Ultralytics detectors 保留 AGPL；caption models 採 MIT。它們都不是 repository CC-BY-4.0 授權的同義詞。
+OmniParser 的模型檔（weights）每版授權不同：<code>icon_detect_v3</code> 用 MIT 授權的 YOLOv9；較早的 Ultralytics 偵測模型是 AGPL；caption models 是 MIT。這些都和 repository 的 CC-BY-4.0 不同，使用前請分開確認。
 
 <a id="-下一個-frontier--voice-agents--vla-機器人"></a>
 <a id="voice-agents語音介面"></a>
@@ -500,7 +500,7 @@ Voice agent 讓模型聽與說；VLA（Vision-Language-Action）讓模型看見�
 - [ ] **自己寫程式的人**　我能解釋 `ALLOW`、`ASK`、`BLOCK`，也跑過練習 2。
 - [ ] **比較 OSWorld 分數時**，我會先核對題目、計分方式、步數上限和執行架構。
 
-下一步，挑一件想交給助手做的事。寫下它能做什麼、哪裡要停、你會怎麼查結果。帶著這三句話做[結業專題](../CAPSTONE.md)，或從下面挑一條路線。
+挑一件想交給助手的事，寫下能做什麼、哪裡要停、怎麼查結果。路線沒走完，建議先回原本的下一站。走完再做[結業專題](../CAPSTONE.md)，或挑一個角色頁。
 
 [研究人員](../branches/for-researcher.md)、[開發者](../branches/for-developer.md)、[教師](../branches/for-teacher.md)、[知識工作者](../branches/for-knowledge-worker.md)或[日常使用者](../branches/for-everyday-users.md)。
 

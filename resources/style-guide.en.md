@@ -24,7 +24,7 @@ Read this before opening a PR. Maintainers will use this guide to review.
 
 ## 1. Project entry schema
 
-Every project entry uses this structure:
+Resources on chapter pages and role pages are rows in a table; see “Grouped resource tables” in section 6. Each project entry in the [MCP / Skills catalog](mcp-skills-catalog.en.md) uses this structure:
 
 ```markdown
 ### [Repo Name](https://github.com/owner/repo) ⭐⭐⭐⭐
@@ -78,8 +78,7 @@ Recommendation is a required editorial judgment for every entry.
 - `Notes`, `Run it`
 
 ### Heading conventions
-- Stages 1-4 / 6 use `### [Repo](url)`
-- Stage 5 / 7 / branches use `#### [Repo](url)` (when there's a parent H3 category)
+- Use `### [Repo](url)`, or `#### [Repo](url)` under a parent H3 category
 - Suffix with stars allowed: `### [Repo](url) ⭐⭐⭐⭐⭐` or sub-label: `### [Repo](url) ⭐ Official`
 
 ---
@@ -288,10 +287,7 @@ Every runnable folder must provide copy-ready PowerShell commands first, followe
 
 ## 🎯 Curated projects
 
-### [Project Name](url) ⭐⭐⭐⭐
-[entry schema per 1]
-
-[N entries]
+[Resource table; see “Grouped resource tables” in section 6]
 
 ## ✅ Self-check before Stage N+1
 Can you:
@@ -318,8 +314,8 @@ A page that shows everything at once looks hard. Show the titles first, and let 
 - **README**: keep the title and one line outside. Put tables and lists in `<details class="readme-fold" markdown="1">`. Never put the title inside `<summary>`, or GitHub’s outline and links can’t find it. The AI Agent explanation, the three-way choice, and the study time stay open.
 - **Lesson pages**: write normal Markdown and add no folding of your own. The site build opens the introduction and the first `##`, then leaves one line for each later title. Sections that start with `🛡`, `⚠`, or `🛑` always stay open, and so does a section with only a sentence or two. A page with fewer than three `##` titles, or one that takes a minute or two to read, stays whole.
 - **A title must make sense on its own**: before opening it, readers know what the section covers and whether they need it. If the title has a technical term, follow it with a plain phrase.
-- **Give each exercise a clear name**: under a closed title, the site lists the `###` names (only the first three if there are more than four) and drops “Exercise 1:”. Write “How long does it take, and what does it cost?”, not just “Latency”. Put reading that isn’t an exercise in another section, or it lands among those names.
-- **Use at most eight `###` titles in one section**: with more, the site stops folding the exercises one by one.
+- **Give each exercise a clear name**: under a closed title, the site lists the `###` names (if there are more than four, the first three and how many are left) and drops “Exercise 1:”. Write “How long does it take, and what does it cost?”, not just “Latency”. Put reading that isn’t an exercise in another section, or it lands among those names.
+- **Several `###` titles in one section**: when each holds a few paragraphs, the site opens the first and leaves only the titles of the others. When each holds a line or two, as in the glossary, it shows them all.
 - **Put troubleshooting, costs, and safety notes where readers need them**: next to the step where they get stuck, or under a title of their own if there is a lot. Never after the self-check, because the site folds them away with it.
 - **Start the exercises by saying where to work**: the site folds the entry requirements away, so readers may never open them. Before the first exercise, name the folder and say where to get missing files.
 - **Give neighboring sections different icons**: closed titles form a list, and two identical icons look like one section shown twice. The site turns marks such as `📌` and `🚪` into pictures.
@@ -408,7 +404,7 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 
 > **English** | [繁體中文](./for-X.md)
 
-> [← Back to main path README](../README.en.md) · Branching from end of Stage 7
+> [← Back to the main route](../README.en.md) · Branching from end of Stage 7
 
 ## Use cases
 - bullet 1
@@ -416,12 +412,7 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 
 ## Curated projects
 
-### Sub-category 1
-#### [Project](url) ⭐⭐⭐⭐
-[entry]
-
-### Sub-category 2
-...
+[Resource table; see “Grouped resource tables” in section 6]
 
 ## Required reading
 1. ...
@@ -431,7 +422,7 @@ State only the checked scope and date; do not repeat generic permanence disclaim
 - bullet 2
 ```
 
-Branch entries can be more concise than stage entries (full schema table optional), but link + stars + 1-2 sentence description is the minimum.
+Role-page resources are table rows too. Each row needs at least a link, a star rating, and a 1–2 sentence description.
 
 ---
 
@@ -455,6 +446,17 @@ Branch entries can be more concise than stage entries (full schema table optiona
 - Keep the tracks, stop names, study time, first exercises and AI Agent explanation the same on both. Rewrite the other sentences for each reader.
 - Syntax that only the docs site understands belongs in `index*`, not in lesson pages. People read lessons on GitHub too.
 - After a layout change, look at the page on GitHub and on the docs site.
+
+### What goes wrong on GitHub
+
+These four work on the docs site but go wrong on GitHub. The tests name the page:
+
+| Don't write | What GitHub shows | Write instead |
+|:---|:---|:---|
+| `**切分（Chunking）**是` | The `**` marks | `**切分**（Chunking）是` |
+| `## Title` on the line right after `</details>` | The `##` marks | Leave a blank line between them |
+| A link to a title that starts with an icon image or a symbol such as ⚠️ | A click that goes nowhere | Put `<a id="name"></a>` on its own line above the title, with a blank line before and after |
+| An icon with `align="middle"` | The icon sits a little below the words | `align="absmiddle"` |
 
 ### Sentence length
 - **Single sentence ≤ 25-30 words** for English
@@ -508,7 +510,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 
 ### Internal links
 - Between stages: relative path `[Stage 4](04-agent-frameworks.en.md)`
-- Branch ↔ README: `[← Back to main path](../README.en.md)`
+- Branch ↔ README: `[← Back to the main route](../README.en.md)`
 - Cross-stage repo references: full name + link, not just "as cited earlier"
 
 ### External links
@@ -520,6 +522,7 @@ The identity table must distinguish Provider API, Router, Model Runtime, Coding 
 ### Link text conventions
 - Repo entry heading: `[owner/repo](url)` or `[Project Name](url)`
 - In-prose citation: `[Repo Name](url)` or `\`owner/repo\`` (inline code for short references)
+- Our own guides: use the name in the page title, such as "Glossary" or "CLI agents guide," so readers know they landed on the right page
 - **Avoid**: "click here," "press this"
 
 ---

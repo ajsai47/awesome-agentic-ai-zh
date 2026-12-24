@@ -34,6 +34,8 @@ Imagine placing every sentence on a big map. Sentences that mean similar things 
 <a id="-run-path-a-first-local-free"></a>
 ## ▶️ Run the local version first (free)
 
+Open a terminal in the project folder that contains `stages` and `examples`. [Activate `.venv`](../../../resources/setup-guide.en.md#stage-3), then run `cd examples/stage-6/01-embeddings`. Now paste the commands.
+
 ```powershell
 pip install -r requirements.txt
 python starter.py
@@ -49,6 +51,8 @@ pip install -r requirements.txt
 $env:OPENAI_API_KEY = Read-Host "OpenAI API key"
 python starter_anthropic.py
 ```
+
+Run the lines one at a time. On macOS or Linux, replace the second line with `read -s OPENAI_API_KEY && export OPENAI_API_KEY`, paste the key, and press Enter. Nothing shows on screen; that is normal.
 
 Anthropic doesn't currently offer its own embedding API; the [official Anthropic embeddings guide](https://platform.claude.com/docs/en/build-with-claude/embeddings) uses Voyage AI as its main example. This starter uses OpenAI so you can do a simple side-by-side with the local result.
 
@@ -98,4 +102,4 @@ Picture each nonzero vector as an arrow. **Normalize** each arrow by setting its
 
 </details>
 
-Next: plug these vectors into [Exercise 2: Vector DB](../02-vector-db/README.en.md) so you don't have to compare against every sentence from scratch each time.
+Next: do [Exercise 2: Search by meaning in a vector database](../02-vector-db/README.en.md), so you don't have to compare against every sentence from scratch each time.

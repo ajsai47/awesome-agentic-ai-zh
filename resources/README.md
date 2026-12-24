@@ -58,7 +58,7 @@
 <tr><td align="left"><a href="agent-memory.md">記憶</a></td><td align="left">決定哪些資訊下次可以沿用、哪些該刪掉。</td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開發</th><td align="left"><a href="agent-paradigms.md">執行環境</a></td><td align="left">比較在自己電腦和雲端執行任務的差別。</td></tr>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle">開發</th><td align="left"><a href="agent-paradigms.md">工具怎麼分</a></td><td align="left">看一個工具能做什麼、在哪裡用、在哪裡執行。</td></tr>
 <tr><td align="left"><a href="schema-design-cheatsheet.md">工具說明</a></td><td align="left">助手選錯工具時，檢查名稱、用途和輸入。</td></tr>
 <tr><td align="left"><a href="subagent-cookbook.md">分工範例</a></td><td align="left">試著把一項小任務交給子助手（Subagent）。</td></tr>
 <tr><td align="left"><a href="subagent-advanced.md">進階分工</a></td><td align="left">兩個助手重複做同一件事時，重新劃分工作。</td></tr>
@@ -72,7 +72,7 @@
 ## 🔁 看完要回哪裡？
 
 - 想先弄懂原理，從 [Stage 0](../stages/00-foundations.md) 開始。
-- 用現成助手，從 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice) 開始。
+- 用現成助手，從 [A1 寫一則提醒](../branches/for-everyday-users.md#reminder-practice)開始。
 - 請 Coding agent 改檔案，到 [B1 改一行，再還原](../tracks/cli/A1-cli-intro.md)。
 - 想自己做 Agent，到 [C1 接上第一個工具](../stages/03-tool-use-and-hello-agent.md)。
 - 想讀更完整的中文教材，挑 [Hello-Agents](https://github.com/datawhalechina/hello-agents) 的對應章節。它從基本原理講到實作。
@@ -95,6 +95,6 @@
 
 繁中是主版本：zh-TW 是 canonical。先用官方來源查證；找不到時明寫未知，不要猜。不要保存會一直改變的 GitHub stars、固定總數和行數。
 
-送出修改前，再核對 [MCP／Skills catalog](mcp-skills-catalog.md)、[Cookbook](cookbook.md)、[style guide](style-guide.md) 與 [CONTRIBUTING](../CONTRIBUTING.md)。
+送出修改前，再核對 [MCP／Skills 目錄](mcp-skills-catalog.md)、[Cookbook](cookbook.md)、[寫作規範](style-guide.md)與 [CONTRIBUTING](../CONTRIBUTING.md)。
 
 </details>

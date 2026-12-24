@@ -22,7 +22,7 @@ hide:
 
 <div class="aaz-start-actions" markdown="1">
 
-[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一则消息变成提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
+[<span class="aaz-glyph aaz-glyph--everyday-users" aria-hidden="true"></span><span class="aaz-choice"><strong>A · 直接用 AI Agent</strong> <span class="aaz-choice-task">把一条消息变成提醒，不用写代码。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](branches/for-everyday-users.zh-Hans.md#reminder-practice){ .aaz-primary }
 [<span class="aaz-glyph aaz-glyph--terminal" aria-hidden="true"></span><span class="aaz-choice"><strong>B · 开发或写程序</strong> <span class="aaz-choice-task">请 Coding agent 改一行，再还原。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](tracks/cli/A1-cli-intro.zh-Hans.md){ .aaz-coding }
 [<span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span class="aaz-choice"><strong>C · 自己建一套 Agentic Workflow</strong> <span class="aaz-choice-task">从&nbsp;C1&nbsp;开始，写程序教它查气温。</span></span><span class="aaz-map-arrow" aria-hidden="true">→</span>](stages/03-tool-use-and-hello-agent.zh-Hans.md){ .aaz-build }
 
@@ -68,6 +68,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 <li><a href="branches/for-everyday-users.zh-Hans.md#agent-permissions"><span class="aaz-glyph aaz-glyph--key" aria-hidden="true"></span><span><span class="aaz-map-number">A2</span> 连接权限</span></a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#make-a-skill"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span><span class="aaz-map-number">A3</span> 做成 Skill</span></a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#build-a-workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span><span class="aaz-map-number">A4</span> 串成流程</span></a></li>
+<li><a href="stages/08-agent-interfaces.zh-Hans.md" class="aaz-map-reading"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span><span class="aaz-map-number">选修</span> 操作网页</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
@@ -162,7 +163,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
 
 这里也整理了[**开源项目**](stages/04-agent-frameworks.zh-Hans.md#-精选-projects)和[**免费课程**](resources/courses.zh-Hans.md)，让你参考别人的做法，解决工作或生活中遇到的问题。
 
-先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。遇到不懂的词，就查[核心术语](resources/glossary.zh-Hans.md)。
+先看学习目标，跟着示例做一次。接着只改一个地方再试，看看结果有什么不同。遇到不懂的词，就查[术语表](resources/glossary.zh-Hans.md)。
 
 想知道这份地图怎么整理、怎么授权，看[项目说明](README.zh-Hans.md)。
 
@@ -213,21 +214,21 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
     <span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 0</span>
     <span class="aaz-route-title">认识 AI 智能体</span>
-    <span class="aaz-route-result">个人助手也算 AI Agent 吗？ 看看它怎么调整行程，什么事该先问你。</span>
+    <span class="aaz-route-result">个人助手也算 AI Agent 吗？看看它怎么调整行程，什么事该先问你。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 1</span>
     <span class="aaz-route-title">认识语言模型</span>
-    <span class="aaz-route-result">AI 智能体的“大脑”是什么？ 看看语言模型如何回答，哪些信息需要另外查。</span>
+    <span class="aaz-route-result">AI 智能体的“大脑”是什么？看看语言模型如何回答，哪些信息需要另外查。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.zh-Hans.md" class="aaz-route-link">
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">Stage 2</span>
     <span class="aaz-route-title">提示词设计</span>
-    <span class="aaz-route-result">怎么说，助手才知道我要什么？ 用东京行程练习写提示词，检查每天的安排会不会太赶。</span>
+    <span class="aaz-route-result">怎么说，助手才知道我要什么？用东京行程练习写提示词，检查每天的安排会不会太赶。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/tools-and-skills.zh-Hans.md" class="aaz-route-link">
@@ -246,7 +247,7 @@ Stage 0–3 是共用基础。想直接用助手就选 A，想改文件或写程
     <span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span>
     <span class="aaz-route-label">A1</span>
     <span class="aaz-route-title">交代事情</span>
-    <span class="aaz-route-result">朋友没说几点，助手会自己猜吗？ 核对提醒草稿，确认消息还没发送。</span>
+    <span class="aaz-route-result">朋友没说几点，助手会自己猜吗？核对提醒草稿，确认消息还没发送。</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="branches/for-everyday-users.zh-Hans.md#agent-permissions" class="aaz-route-link">

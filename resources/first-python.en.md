@@ -4,7 +4,7 @@
 
 <a id="developer-tools"></a>
 
-<a id="optional-run-a-program-on-your-computer"></a>
+<a id="optional-run-a-program-on-your-computer"></a><a id="-optional-run-a-program-on-your-computer"></a>
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> Before you code: Run a program on your computer
 
 Follower counts on **GitHub** change over time. Use **Python** to look up a count, save it to a file, and compare the number on screen with the one in the file.
@@ -224,7 +224,7 @@ A token is like a temporary key used by a program. Anyone who gets it may act as
 - **JSON/YAML:** Two text formats for structured data. JSON is common in APIs. YAML is common in configuration files.
 - **Git:** A tool that records file versions. A commit is one version snapshot with a note.
 
-For other unfamiliar words, check the [glossary](glossary.en.md). To see why an agent may appear in a terminal, a chat app, or a device, read the [Agent Landscape](agent-paradigms.en.md). Neither is required before the coding exercise.
+For other unfamiliar words, check the [glossary](glossary.en.md). To see why an agent may appear in a terminal, a chat app, or a device, read [How to classify Agent tools](agent-paradigms.en.md). Neither is required before the coding exercise.
 
 </details>
 

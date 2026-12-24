@@ -19,7 +19,7 @@ This page does two things: **ask a second assistant to find mistakes, then delet
 ## 🚪 Entry requirements
 
 - You finished [the previous page](harness-and-loop.en.md). You can tell a red light from a green light, and you can save and undo with Git.
-- You can do this without a coding agent. Paste the text into any chat assistant and ask it to find mistakes.
+- No coding agent? Paste the text into any chat assistant and ask it to find mistakes.
 
 <details markdown="1">
 <summary>How long does it take? Does it cost anything?</summary>
@@ -65,7 +65,7 @@ Exercise 1 follows this picture.
 
 The assistant says, “Expired eggs are on the list now. All four questions pass.” The change below hides one mistake. See whether another assistant can find it.
 
-**① Get a practice copy ready.** [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it, and rename the folder `review-practice`. Open a terminal there.
+**① Get a practice copy ready.** [Download the shopping list](../examples/shopping-list/shopping-list.en.zip), unzip it in an empty folder, and rename `shopping-list` to `review-practice`. Open a terminal there.
 
 ```bash
 git init
@@ -73,7 +73,7 @@ git add .
 git commit -m "Start"
 ```
 
-`Author identity unknown` again? In a new folder, <a href="../resources/first-python.en.md#first-commit-author">fill in your name</a> once more.
+`Author identity unknown` again? <a href="../resources/first-python.en.md#first-commit-author">Fill in your name</a> for this new folder.
 
 Open `shopping.py`. Replace everything from `def to_buy` to `return result` with the code below, then save the file. Pretend your assistant just handed it back.
 
@@ -92,7 +92,7 @@ def to_buy(recipe, fridge, today):
     return result
 ```
 
-**② See how right it looks.**
+**② See how right it looks.** No `python`? Always use `uv run python`.
 
 ```bash
 python -m unittest
@@ -125,7 +125,7 @@ If you use a chat assistant, or it says it can’t run commands, run `git diff` 
 
 Why a new chat? The first assistant has just talked itself into the change. A new chat sees only the change, so it spots gaps more easily.
 
-**④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save the file and run `python shopping.py`.
+**④ Try it yourself before you believe it.** It may say, “Food that isn’t in the fridge gets skipped.” Replace the `RECIPE` line with the one below, which adds an onion. Save it and run `shopping.py` again.
 
 ```python
 RECIPE = {"tomato": 2, "egg": 3, "onion": 1}
@@ -294,7 +294,7 @@ In Claude Code, you can type [`/doctor prompt-audit`](https://code.claude.com/do
 
 After each try, run `git restore shopping.py` to put the recipe back before the next one.
 
-If it’s just as good, save the shorter file. If it’s worse, go back with `git restore RULES_FILE`. Replace `RULES_FILE` with your file name.
+If it’s just as good, run `git commit -am "Trim rules"`. If it’s worse, go back with `git restore RULES_FILE`. Replace `RULES_FILE` with your file name.
 
 Anthropic’s engineers found that every extra step <a href="https://www.anthropic.com/research/harness-design-long-running-apps">makes up for something the model couldn’t do</a> at the time. When the model gets better, remove one step and compare.
 

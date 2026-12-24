@@ -107,21 +107,21 @@ claude mcp add recipes -- npx -y @modelcontextprotocol/server-filesystem@2.5.0 -
 
 | 助手 | 加进去 | 移除 |
 |:---|:---|:---|
-| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex CLI | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> ChatGPT 桌面版的 Codex | **Settings → MCP servers → Add server** | 打开下面的说明 |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity 桌面版 | **Plugins → Installed → MCP Servers** | 同一页按 **⋮**，选 **Delete** |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="middle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="middle" /> OpenCode | `opencode mcp add recipes -- …` | 打开它显示的设置文件，删掉 `recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build 终端版 | `grok mcp add recipes -- …` | `grok mcp remove recipes` |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build 桌面版（原 Cursor） | 新增 `.cursor/mcp.json` | 删掉这个文件 |
-| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> Copilot（VS Code） | 新增 `.mcp.json` | 删掉这个文件 |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code | `claude mcp add recipes -- …` | `claude mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex CLI | `codex mcp add recipes -- …` | `codex mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> ChatGPT 桌面版的 Codex | **Settings → MCP servers → Add server** | 打开下面的说明 |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot CLI | `copilot mcp add recipes -- …` | `copilot mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity CLI | `agy mcp add recipes -- …` | `agy mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity 桌面版 | **Plugins → Installed → MCP Servers** | 同一页按 **⋮**，选 **Delete** |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/gemini.svg" alt="" width="24" height="24" align="absmiddle" /> Gemini CLI | `gemini mcp add recipes …` | `gemini mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt="" width="24" height="24" align="absmiddle" /> OpenCode | `opencode mcp add recipes -- …` | 打开它显示的设置文件，删掉 `recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 终端版 | `grok mcp add recipes -- …` | `grok mcp remove recipes` |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build 桌面版（原 Cursor） | 新增 `.cursor/mcp.json` | 删掉这个文件 |
+| <img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> Copilot（VS Code） | 新增 `.mcp.json` | 删掉这个文件 |
 
 </div>
 
-Gemini CLI 那行没有 `--`，不是漏打。PowerShell 说看不懂 `-y` 的话，把 `--` 改成 `'--'`。
+Gemini CLI 那行没有 `--`，不是漏打。移除后，把它留下的 `.gemini` 文件夹也删掉。PowerShell 说看不懂 `-y` 的话，把 `--` 改成 `'--'`。
 
 <details markdown="1">
 <summary>桌面版、Grok Build 和 VS Code：要填什么？</summary>
@@ -228,7 +228,7 @@ git restore shopping.py
 <a id="before-you-connect"></a>
 ### 练习 2：接任何工具前，先问五件事
 
-网络上有很多现成的 MCP 服务器。可以从[整合目录](../resources/mcp-skills-catalog.zh-Hans.md)挑一个你想接的，例如日历或云端硬盘。**先不要安装**，照着填一次。
+网络上有很多现成的 MCP 服务器。可以从 [MCP／Skills 目录](../resources/mcp-skills-catalog.zh-Hans.md)挑一个你想接的，例如日历或网盘。**先不要安装**，照着填一次。
 
 ```text
 名称：
@@ -257,7 +257,7 @@ git restore shopping.py
 | 食谱放在别的文件夹 | MCP | 要读项目外的资料 |
 | 上传到 GitHub | 终端指令 | `git` 就能做，不必另外接 |
 | 今天改成三人份 | 直接说 | 只用这一次 |
-| 有一大叠文件要翻 | 子智能体（Subagent） | 另外找一个助手看，只带重点回来 |
+| 有一大叠文档要翻 | 子智能体（Subagent） | 另外找一个助手看，只带重点回来 |
 
 </div>
 
@@ -274,11 +274,11 @@ git restore shopping.py
 
 没有安装的话，前三项改成：说得出 `--read-only` 和 `--confine-roots` 各挡住什么，还有用哪一行指令移除。
 
-规则写好了，工具也接上了。**助手自己跑的时候，谁来检查？什么时候该停？** 到 [B、C 共用](harness-and-loop.zh-Hans.md) 学怎么放心让它自己做。
+规则写好了，工具也接上了。**助手自己跑的时候，谁来检查？什么时候该停？** 到 [B、C 共用](harness-and-loop.zh-Hans.md)学怎么放心让它自己做。
 
 <a id="reference"></a>
 <a id="-查阅claude-code-的零件用到再看"></a>
-## 📖 查阅：各家助手的生态系，用到再看
+## 📖 查阅：各家助手的生态，用到再看
 
 规则文件、Skill 和 MCP，各家助手都能用。除了这些，每一家还有自己的一套功能。**第一次学可以跳过，不影响下一站。**
 
@@ -291,11 +291,11 @@ git restore shopping.py
 <table align="center">
 <thead><tr><th scope="col">助手</th><th scope="col">一次派多个帮手</th><th scope="col">特别的地方</th><th scope="col">打包和 Hook</th></tr></thead>
 <tbody>
-<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="middle" /> Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagent、agent teams</a>：帮手分头做</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>：把分工写成能重跑的程序</td><td><a href="https://code.claude.com/docs/en/plugins/overview">Plugin</a>、<a href="https://code.claude.com/docs/en/hooks">Hook</a></td></tr>
-<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="middle" /> Codex</strong></td><td><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Subagent</a>：帮手分头做</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>（在 ChatGPT 桌面版）：看着你的桌面，替你操作电脑</td><td><a href="https://learn.chatgpt.com/docs/plugins">Plugin</a>、<a href="https://learn.chatgpt.com/docs/hooks">Hook</a></td></tr>
-<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="middle" /> Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>：帮手共用一块留言板</td><td><a href="https://antigravity.google/docs/browser/">内置浏览器</a>：助手可以自己开网页</td><td><a href="https://antigravity.google/docs/plugins/">Plugin</a>、<a href="https://antigravity.google/docs/hooks/">Hook</a></td></tr>
-<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="middle" /> Grok Build（原 Cursor）</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>：几个帮手同时做</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agent</a>：关掉自己的电脑，它也能继续做</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugin</a>、<a href="https://docs.grok.com/build/agents-window/hooks">Hook</a></td></tr>
-<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="middle" /> GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion"><code>/fleet</code></a>：把工作拆给几个帮手</td><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">Copilot in the cloud</a>：把 issue 交给它，做好开 PR 等你看</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugin</a>、<a href="https://docs.github.com/en/copilot/reference/hooks-reference">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt="" width="24" height="24" align="absmiddle" /> Claude Code</strong></td><td><a href="https://code.claude.com/docs/en/agents">Subagent、agent teams</a>：帮手分头做</td><td><a href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a>：把分工写成能重跑的程序</td><td><a href="https://code.claude.com/docs/en/plugins/overview">Plugin</a>、<a href="https://code.claude.com/docs/en/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt="" width="24" height="24" align="absmiddle" /> Codex</strong></td><td><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Subagent</a>：帮手分头做</td><td><a href="https://learn.chatgpt.com/docs/features/skydive">Skydive</a>（在 ChatGPT 桌面版）：看着你的桌面，替你操作电脑</td><td><a href="https://learn.chatgpt.com/docs/plugins">Plugin</a>、<a href="https://learn.chatgpt.com/docs/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt="" width="24" height="24" align="absmiddle" /> Antigravity</strong></td><td><a href="https://antigravity.google/docs/swarm/"><code>/swarm</code></a>：帮手共用一块留言板</td><td><a href="https://antigravity.google/docs/browser/">内置浏览器</a>：助手可以自己开网页</td><td><a href="https://antigravity.google/docs/plugins/">Plugin</a>、<a href="https://antigravity.google/docs/hooks/">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt="" width="24" height="24" align="absmiddle" /> Grok Build（原 Cursor）</strong></td><td><a href="https://docs.grok.com/build/agents-window/help/ai-features/multi-agent"><code>/multitask</code></a>：几个帮手同时做</td><td><a href="https://docs.grok.com/build/agents-window/cloud-agent">Cloud Agent</a>：关掉自己的电脑，它也能继续做</td><td><a href="https://docs.grok.com/build/agents-window/plugins">Plugin</a>、<a href="https://docs.grok.com/build/agents-window/hooks">Hook</a></td></tr>
+<tr><td><strong><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt="" width="24" height="24" align="absmiddle" /> GitHub Copilot</strong></td><td><a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion"><code>/fleet</code></a>：把工作拆给几个帮手</td><td><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">Copilot in the cloud</a>：把 issue 交给它，做好开 PR 等你看</td><td><a href="https://docs.github.com/en/copilot/concepts/customizations/plugins">Plugin</a>、<a href="https://docs.github.com/en/copilot/reference/hooks-reference">Hook</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -308,7 +308,7 @@ git restore shopping.py
 
 ### 以 Claude Code 为例，看每个零件
 
-用别家助手？名称可能不同，先看[你用的那一家的文件](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+用别家助手？名称可能不同，先看[你用的那一家的文档](../tracks/cli/A1-cli-intro.zh-Hans.md)。
 
 <a id="stage5-terms"></a>
 <div class="reader-core-terms">
@@ -337,6 +337,8 @@ git restore shopping.py
 
 <details markdown="1">
 <summary>Claude Code 官方文档，照需要挑一份</summary>
+
+想看中文，把网址的 `/en/` 换成 `/zh-CN/`。
 
 1. [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) — 安装与第一个会话。
 2. [Extend Claude Code](https://code.claude.com/docs/en/features-overview) — 一张官方表区分 CLAUDE.md、Skill、MCP、Hook、Plugin 和 Subagent。
@@ -401,7 +403,7 @@ git restore shopping.py
 
 接上之前，先答完[五个问题](#before-you-connect)。登录时分清两把钥匙：你的助手连 MCP 服务器用的，和服务器再连其他服务用的。两把都只给需要的权限。
 
-看 [Agent 安全入门](../resources/agent-security.zh-Hans.md) 和 [MCP 官方安全指南](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)。
+看 [Agent 安全入门](../resources/agent-security.zh-Hans.md)和 [MCP 官方安全指南](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)。
 
 <details markdown="1">
 <summary>展开 5.2：Tools、Resources、Prompts、版本与安全</summary>
@@ -636,7 +638,7 @@ maxTurns: 10
 
 多开几个助手，用量、等待时间和整理的工作都会增加。会多多少，要看你自己的用量记录。
 
-想要现成的示例，这里有 15 个：[`resources/subagent-cookbook.zh-Hans.md`](../resources/subagent-cookbook.zh-Hans.md)。组合与排错：[`resources/subagent-advanced.zh-Hans.md`](../resources/subagent-advanced.zh-Hans.md)。
+想要现成的示例，[派工示例集](../resources/subagent-cookbook.zh-Hans.md)里有 15 个。组合与排错看[子助手进阶使用](../resources/subagent-advanced.zh-Hans.md)。
 
 </details>
 

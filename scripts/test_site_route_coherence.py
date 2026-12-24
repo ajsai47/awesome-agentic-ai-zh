@@ -861,6 +861,18 @@ def test_exercise_callouts_teach_run_change_one_thing_and_retest(
         assert marker not in testing_plan, marker
 
 
+def test_exercises_activate_the_shared_environment_before_entering_their_folder() -> None:
+    examples = ROOT / "examples"
+    folders = [*examples.glob("stage-3/0[2-6]-*"), *examples.glob("stage-6/0[1-5]-*")]
+    assert len(folders) == 10
+    for folder in folders:
+        enter = f"`cd {folder.relative_to(ROOT).as_posix()}`"
+        for suffix in ("", ".zh-Hans", ".en"):
+            text = read(folder / f"README{suffix}.md")
+            activate = text.index(f"setup-guide{suffix}.md#stage-3")
+            assert activate < text.index(enter), (folder.name, suffix)
+
+
 @pytest.mark.parametrize("locale,config", ENTRY_ROUTE.items())
 def test_landing_page_shows_every_stop_in_track_order(
     locale: str, config: dict[str, str]
@@ -906,7 +918,7 @@ def test_landing_page_shows_every_stop_in_track_order(
     ]
     # The map above the cards carries the full order of each track.
     lanes = {
-        "a": tuple(everyday + anchor for anchor in TRACK_A_ANCHORS),
+        "a": (*(everyday + anchor for anchor in TRACK_A_ANCHORS), f"{OPTIONAL_PAGES[0]}{suffix}.md"),
         "b": tuple(f"{page}{suffix}.md" for page in (*TRACK_B_PAGES, OPTIONAL_PAGES[0])),
         "c": tuple(f"{page}{suffix}.md" for page in (*TRACK_C_PAGES, OPTIONAL_PAGES[0])),
     }
@@ -975,6 +987,10 @@ def test_how_to_use_teaches_run_change_one_thing_and_retest() -> None:
     )
     for required in ("直接執行", "只改一個", "再跑測試", "git diff", "不要貼 API key"):
         assert required in text
+    # A new computer has no model yet, so the download comes before the live run.
+    for suffix in ("", ".en", ".zh-Hans"):
+        guide = read(ROOT / f"docs/HOW_TO_USE{suffix}.md")
+        assert "\npython test.py\nollama pull qwen2.5:3b\npython starter.py\n" in guide
     for stale in (
         "mv starter.py",
         "starter_" + "reference.py",

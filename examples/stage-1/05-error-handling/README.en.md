@@ -5,7 +5,7 @@
 # Exercise 5: Handle errors and retry
 
 Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 5.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing tests again: `python test.py` and `python test_anthropic.py`. If a test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
+> 🎓 Open a terminal in the project folder `examples/stage-1/05-error-handling`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, start the local model. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 ## Why this matters
 
@@ -28,13 +28,14 @@ Open Ollama first. To start it yourself, **open a second terminal**, run `ollama
 
 ```bash
 pip install -r requirements.txt
+python test.py
 ollama pull gemma4:e4b
 python starter.py
 ```
 
 **Budget** Local runs cost $0, each time and for the whole chapter. This version shows what happens when Ollama can’t be reached and when the input is too long.
 
-If you installed Python with `uv`, skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
+If you installed Python with `uv`, skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 <a id="path-b-anthropic-real-cloud-errors"></a>
 ### Cloud version (Anthropic, real errors)

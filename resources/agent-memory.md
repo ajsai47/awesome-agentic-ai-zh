@@ -6,7 +6,7 @@
 
 ← [回到 C2：查資料、記偏好](../stages/06-memory-rag.md)
 
-假設你習慣用攝氏看氣溫。下次問天氣時，助手怎麼記得這件事？這就是**代理記憶（Agent Memory）**的用途。設計時，只保存使用者同意、之後還用得上的資料，並讓使用者能查看、修改和刪除。
+假設你習慣用攝氏看氣溫。下次問天氣時，助手怎麼記得這件事？這就是**代理記憶**（Agent Memory）的用途。設計時，只保存使用者同意、之後還用得上的資料，並讓使用者能查看、修改和刪除。
 
 ## 📌 學習目標
 
@@ -180,7 +180,7 @@ OpenViking 整合前先讀 [LICENSE](https://github.com/volcengine/OpenViking/bl
 - [ ] 我不會把 Chat History、Context、RAG 與 Memory 當成同一件事。
 - [ ] 每筆長期 memory 都有 owner、source、時間與刪除方法。
 - [ ] 我能解釋 semantic memory 和 semantic search 的差別。
-- [ ] 我測過更新、刪除、過期與跨使用者隔離，不只測寫入和搜尋。
+- [ ] 我測過更新、刪除與跨使用者隔離，不只測寫入和搜尋。
 - [ ] 敏感資料預設不寫入，使用者能看見並控制被保存的內容。
 
 ← [回到 C2：查資料、記偏好](../stages/06-memory-rag.md)

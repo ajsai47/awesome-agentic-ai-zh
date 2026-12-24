@@ -4,7 +4,7 @@
 
 <a id="developer-tools"></a>
 
-<a id="選修在電腦上執行程式"></a>
+<a id="選修在電腦上執行程式"></a><a id="-選修在電腦上執行程式"></a>
 ## <img class="course-symbol" src="../resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> 開發前準備：在電腦上執行程式
 
 **GitHub** 上的追蹤者人數會變動。試著讓 **Python** 查一次，把結果存成檔案，再對照螢幕和檔案裡的數字。
@@ -176,7 +176,7 @@ git --version
 
 程式練習不需要 token。Token 是一串讓 GitHub 認出你的秘密文字。只有想理解「登入後的 API」時才做這一題。
 
-1. 依 [GitHub 官方說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) 建立 fine-grained personal access token。Fine-grained 表示你可以只開需要的權限。
+1. 依 [GitHub 官方說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)建立 fine-grained personal access token。Fine-grained 表示你可以只開需要的權限。
 2. 使用最短的有效期限，不加入額外權限。`GET /user` 對 fine-grained token 不要求任何權限。
 3. 把 token 放進環境變數 `GITHUB_TOKEN`。環境變數是電腦暫時保管資料、讓程式讀取的位置。不要把 token 寫進 Python、Markdown、截圖、終端機歷史或 Git commit。
 4. 呼叫 `https://api.github.com/user` 兩次。第一次不帶 token，應看到 `401`，意思是尚未登入。第二次帶 token，應看到 `200`，意思是 GitHub 接受了請求。
@@ -224,7 +224,7 @@ Token 就像程式使用的臨時鑰匙。拿到它的人可能以你的身分�
 - **JSON／YAML**：用文字保存結構化資料的兩種格式；JSON 常見於 API，YAML 常見於設定檔。
 - **Git**：記錄檔案版本的工具；commit 是一次有說明的版本快照。
 
-看到其他不懂的詞，先查 [術語表](glossary.md)。想知道 agent 為什麼可能出現在終端機、聊天軟體或裝置上，再看 [Agent 全景地圖](agent-paradigms.md)。這兩份都不是開始程式練習前的必讀內容。
+看到其他不懂的詞，先查[名詞表](glossary.md)。想知道 agent 為什麼可能出現在終端機、聊天軟體或裝置上，再看 [Agent 工具怎麼分](agent-paradigms.md)。這兩份都不是開始程式練習前的必讀內容。
 
 </details>
 

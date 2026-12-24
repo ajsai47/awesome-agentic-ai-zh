@@ -16,7 +16,7 @@ Pairs with Option A in [C4 — Agent Production Engineering: Testable, Observabl
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
+Open PowerShell in the project folder `examples/stage-7/01-multi-agent-debate` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -129,7 +129,7 @@ Next, replace the roles with “engineer/user,” add human approval, or evaluat
 
 ## 📚 Required reading and learning resources
 
-- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style Chinese agent material for fuller background.
+- ⭐⭐⭐⭐⭐ [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents): chapter-style agent material in Chinese and English for fuller background.
 - ⭐⭐⭐⭐⭐ [Anthropic: Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): decide whether one agent is enough before adding collaboration.
 - ⭐⭐⭐⭐ [Microsoft AutoGen](https://github.com/microsoft/autogen): archived reference for older multi-agent designs.
 

@@ -5,7 +5,7 @@
 # 練習 4：同一題，問不同的模型（Claude / GPT / Gemini）
 
 對應 [Stage 1 — 認識語言模型](../../../stages/01-llm-basics.md) 練習 4。
-> 🎓 **學習模式**：先執行提供的 `starter.py`（`python starter.py`），再只改一個小地方，然後重新執行既有測試 `python test.py`。如果測試失敗，就撤銷或修正這一個改動，再試一次。不需要改名檔案，也不需要整份解答重寫。完整方法看 [`docs/HOW_TO_USE.md`](../../../docs/HOW_TO_USE.md)。
+> 🎓 在專案的 `examples/stage-1/04-cross-provider` 資料夾開終端機，照下面的指令裝好套件，先執行離線測試。只改一個地方，再重新執行測試。檔案不需要改名，也不需要整份重寫。想看模型怎麼回答，再設一把雲端金鑰，或照後面的本機版加上 Ollama。[怎麼用這份教材](../../../docs/HOW_TO_USE.md)
 
 
 ## 為什麼要比較
@@ -26,6 +26,7 @@
 
 ```bash
 pip install -r requirements.txt
+python test.py
 
 # 至少設一個。沒設金鑰的那一家會跳過
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -36,7 +37,7 @@ python starter.py
 ```
 
 - **用 PowerShell** 金鑰改成這樣設：`$env:ANTHROPIC_API_KEY = "sk-ant-..."`。其他兩家把名稱換掉就好。
-- **用 `uv` 裝 Python** 跳過 `pip` 那行，最後一行換成 `uv run --python 3.12 --with-requirements requirements.txt python starter.py`。
+- **用 `uv` 裝 Python** 跳過 `pip` 那行，把 `python` 都換成 `uv run --python 3.12 --with-requirements requirements.txt python`。
 
 預期看到（樣本）：
 

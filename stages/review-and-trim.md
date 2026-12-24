@@ -19,7 +19,7 @@
 ## 🚪 進入條件
 
 - 做完[上一頁](harness-and-loop.md)，看得懂紅燈和綠燈，會用 Git 存檔和還原。
-- 沒有 Coding agent 也能做。把內容貼到任何聊天助手，一樣能請它挑錯。
+- 沒有 Coding agent？把內容貼到任何聊天助手，請它挑錯。
 
 <details markdown="1">
 <summary>要花多久？會收費嗎？</summary>
@@ -35,7 +35,7 @@
 <thead><tr><th scope="col">先想什麼</th><th scope="col">核心詞</th><th scope="col">白話說法</th><th scope="col">這次怎麼用</th></tr></thead>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">誰來挑錯</th><td><strong>Agent Review（請 Agent 審查）</strong></td><td>一個助手做，另一個助手挑錯。</td><td>看看買菜清單哪裡會算錯。</td></tr>
-<tr><td><strong>Diff（修改對照）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
+<tr><td><strong>Diff（差異）</strong></td><td>只列出哪幾行改了。</td><td>把這份交給挑錯的助手看。</td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">它說得準嗎</th><td><strong>誤報（False Positive）</strong></td><td>它說有錯，其實沒有。</td><td>自己試一次，沒錯就不用改。</td></tr>
@@ -65,7 +65,7 @@
 
 助手說：「過期的蛋會重買了，四題都過。」下面這份修改裡藏了一個錯，看看另一個助手找不找得到。
 
-**① 準備一份練習。** [下載買菜清單](../examples/shopping-list/shopping-list.zip)，解壓縮後把資料夾改名成 `review-practice`，在裡面開終端機。
+**① 準備一份練習。** [下載買菜清單](../examples/shopping-list/shopping-list.zip)，找個空資料夾解壓縮，再把 `shopping-list` 改名成 `review-practice`，在裡面開終端機。
 
 ```bash
 git init
@@ -92,7 +92,7 @@ def to_buy(recipe, fridge, today):
     return result
 ```
 
-**② 先看它有多像對的。**
+**② 先看它有多像對的。** 找不到 `python`？這一頁都改用 `uv run python`。
 
 ```bash
 python -m unittest
@@ -121,7 +121,7 @@ python shopping.py
 
 為什麼要開新對話？原本的助手剛說服過自己「這樣寫沒問題」。新對話只看到修改，比較容易發現漏洞。
 
-**④ 自己試一次，再決定信不信。** 它可能會說「冰箱裡沒有的食材會被跳過」。把 `RECIPE` 那一行換成下面這行，加上一顆洋蔥，按儲存後執行 `python shopping.py`。
+**④ 自己試一次，再決定信不信。** 它可能會說「冰箱裡沒有的食材會被跳過」。把 `RECIPE` 那一行換成下面這行，加上一顆洋蔥，按儲存，再跑一次 `shopping.py`。
 
 ```python
 RECIPE = {"番茄": 2, "蛋": 3, "洋蔥": 1}
@@ -279,7 +279,7 @@ git commit -m "Buy food that is not at home"
 
 每試完一次，先執行 `git restore shopping.py`，把食譜還原，再試下一次。
 
-一樣好，就把短的存起來。變差了，就用 `git restore 規則檔` 還原。`規則檔` 換成你的檔名。
+一樣好，就執行 `git commit -am "Trim rules"` 存起來。變差了，就用 `git restore 規則檔` 還原。`規則檔` 換成你的檔名。
 
 Anthropic 的工程師發現，每多加一道步驟，都是在<a href="https://www.anthropic.com/research/harness-design-long-running-apps">補模型當時做不到的事</a>。模型變強了，就一次拿掉一道，再比比看。
 

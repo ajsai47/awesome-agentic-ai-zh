@@ -19,7 +19,7 @@
 
 ## 共用基础
 
-这四章用手机就能学。想写程序，再看当中的程序范例。
+这四章用手机就能学。想写程序，再看当中的程序示例。
 
 - [ ] [**Stage 0 — 认识 AI 智能体**](stages/00-foundations.zh-Hans.md)　我能举例说明什么是个人助手，也用三笔餐费算出花了多少、能报销多少。
 - [ ] [**Stage 1 — 认识语言模型**](stages/01-llm-basics.zh-Hans.md)　我能解释为什么提到下雨，模型更容易想到雨伞，也知道去哪里查闭馆日期。
@@ -69,7 +69,7 @@
 - [ ] **[B、C 共用](stages/harness-and-loop.zh-Hans.md)** 我能替自己的流程写好边界、检查和停下来的条件。
 - [ ] **[B、C 共用（第二页）](stages/review-and-trim.zh-Hans.md)** 我请另一个助手挑过错，也试过少写一句系统提示。
 - [ ] [**C4 — Agent 上线工程：可测、可看、可停、可恢复**](stages/07-multi-agent-production.zh-Hans.md)　我查得到每次执行的记录。没批准就不发布，重跑也不会多发一次。
-- [ ] [**B4 — 分工查资料（选修，和路线 B 共用）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　从 5.5 开始，分头查景点资料，核对来源。
+- [ ] [**B4 — 分工查资料（选修，和路线 B 共用）**](stages/05-claude-code-ecosystem.zh-Hans.md#track-b-start)　我读了 5.5，说得出派另一个助手前要先看哪三件事。
 - [ ] [**进阶设计（选修，B、C 共用）**](stages/07.5-advanced-agentic-concepts.zh-Hans.md)　我能说出多加一道检查值不值得。
 - [ ] [**操作网页与电脑（选修）**](stages/08-agent-interfaces.zh-Hans.md)　我知道哪些网页操作要先问我，也看得懂执行记录。
 
@@ -89,15 +89,13 @@
 
 ---
 
-<a id="结业专题--capstone"></a>
-
 <a id="结业项目--capstone"></a>
 ## 结业专题 / Capstone
 
-结业专题选一条路线就好。 [查看题目和评分表](CAPSTONE.zh-Hans.md)
+结业专题选一条路线就好。[查看题目和评分表](CAPSTONE.zh-Hans.md)
 
-- [ ] **路线 A、B 专题** — 我核对了两批信和商品页，更新同一份 Excel，能说明两版周报为什么不同。 [看题目](CAPSTONE.zh-Hans.md#track-a-project)
-- [ ] **路线 C 专题** — 我做了一个比价工具。它会等我确认才改表。更新失败能回到上一版。别人照着做也能得到一样的结果。 [看题目](CAPSTONE.zh-Hans.md#track-b-project)
+- [ ] **路线 A、B 专题** — 我核对了两批信和商品页，更新同一份 Excel，能说明两版周报为什么不同。[看题目](CAPSTONE.zh-Hans.md#track-a-project)
+- [ ] **路线 C 专题** — 我做了一个比价工具。它会等我确认才改表。更新失败能回到上一版。别人照着做也能得到一样的结果。[看题目](CAPSTONE.zh-Hans.md#track-b-project)
 
 ---
 

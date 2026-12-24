@@ -6,7 +6,7 @@
 
 Pick an example you want to try and follow the first step. Expand the instructions when you need more detail.
 
-If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [Complete CLI Agent Guide](cli-agents-guide.en.md).
+If these terms are new to you, first return to [B4: Connect a tool](../stages/05-claude-code-ecosystem.en.md). To compare OpenRouter, Pi, OpenCode, and Ollama, open the [CLI agents guide](cli-agents-guide.en.md).
 
 ## 📌 What this Cookbook helps you do
 
@@ -130,7 +130,7 @@ If you want to do a formal eval, you can test the description with a fixed "shou
 
 **Result:** Create an MCP tool that adds two numbers and make it visible to Claude Code.
 
-First install the currently stable MCP SDK in a clean Python environment:
+The `python` commands on this page need an active virtual environment. If you don’t have one, first [install uv and Python 3.12](setup-guide.en.md#install-python), then [create the environment](setup-guide.en.md#stage-3). Next, install the currently stable MCP SDK:
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -384,10 +384,10 @@ Let’s first distinguish what they are:
 <details markdown="1">
 <summary>Expand the main path: OpenCode＋Ollama</summary>
 
-In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line.
+In a terminal, open a practice repository and check that `git status` shows a clean working tree. Start Ollama, then install and open OpenCode. If OpenCode is installed, run only the second line. In Windows PowerShell, install [Node.js](https://nodejs.org/) first and replace the first line with `npm install -g @opencode/cli`.
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -405,7 +405,7 @@ Success criteria: only README has been modified, diff meets the requirements, an
 <details markdown="1">
 <summary>Expand the Aider alternative, Pi/OpenRouter options, and troubleshooting</summary>
 
-Aider officially recommends using `aider-install`, and Ollama model prefix uses `ollama_chat/`:
+First [activate the virtual environment](setup-guide.en.md#stage-3). Aider recommends installing it with `aider-install`. Put `ollama_chat/` in front of an Ollama model name:
 
 ```bash
 python -m pip install aider-install
@@ -417,7 +417,7 @@ Other options:
 
 - [Pi](https://github.com/earendil-works/pi) is an extensible Agent harness and Coding Agent. It inherits the user's permissions by default, so use a separate sandbox or container for sensitive projects.
 - [OpenRouter](https://openrouter.ai/docs/quickstart) provides one API for many cloud models and providers. It may cost money, and data handling depends on the provider you select.
-- The [Complete CLI Agent Guide](cli-agents-guide.en.md) explains when to choose Claude Code, OpenCode, Pi, Aider, OpenRouter, or a local runtime.
+- The [CLI agents guide](cli-agents-guide.en.md) explains when to choose Claude Code, OpenCode, Pi, Aider, OpenRouter, or a local runtime.
 
 FAQ:
 
@@ -491,6 +491,8 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
   </tbody>
 </table>
 
+<small>Licenses of the four document skills checked · 2026-12-23 UTC</small>
+
 ## ✅ Completion check and next stop
 
 - [ ] I have completed at least one recipe and can point out the generated file, tool or answer.
@@ -499,4 +501,4 @@ The rating measures teaching usefulness in this project. It is not a GitHub star
 - [ ] I know whether I'm using the official feature or Community Integration.
 - [ ] Any write or bulk changes have preview, diff or manual approval.
 
-Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP/Skills Catalog](mcp-skills-catalog.en.md).
+Then return to [B4](../stages/05-claude-code-ecosystem.en.md) to choose the next skill. To find more tools, open the [MCP / Skills catalog](mcp-skills-catalog.en.md).

@@ -75,6 +75,8 @@
 <a id="-第一個練習完成一次可回復的小改"></a>
 ## 🛠 第一個練習：完成一次可還原的小改
 
+**手邊沒有專案或助手？** 先裝 [Git](https://git-scm.com/install/)，在新資料夾寫一份 `README.md`，放兩三句安裝說明。再依序執行 `git init`、`git add README.md`、`git commit -m "Start"`。看到 `Author identity unknown`，先[設定作者名稱](../resources/first-python.md#first-commit-author)。助手可以從[下面的表](#推薦工具)挑一個。
+
 找一個練習用的 Git 專案，確認 `README.md` 已經納入版本管理。在專案資料夾執行 `git status --short`。如果列出任何檔案，先換一份乾淨的練習專案。再把這段貼給助手。
 
 ```text
@@ -121,32 +123,32 @@ git diff --check
 <tbody>
 <tr>
 <td align="left">學完整的 permission 與 sandbox 流程</td>
-<td align="left"><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> Claude Code</a></td>
+<td align="left"><a href="https://code.claude.com/docs/en/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> Claude Code</a></td>
 <td align="left">文件把權限、隔離與多種 Surface 分開說清楚</td>
 </tr>
 <tr>
 <td align="left">使用 app、CLI、IDE 或 cloud 工作</td>
-<td align="left"><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="middle" /> OpenAI Codex</a></td>
+<td align="left"><a href="https://github.com/openai/codex"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="absmiddle" /> OpenAI Codex</a></td>
 <td align="left">同一個 Coding Agent 可以在多個入口工作</td>
 </tr>
 <tr>
 <td align="left">把 GitHub issue 交給雲端的 Copilot</td>
-<td align="left"><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> GitHub Copilot in the cloud</a></td>
+<td align="left"><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="absmiddle" /> GitHub Copilot in the cloud</a></td>
 <td align="left">說得出在雲端跑和在編輯器裡跑差在哪裡</td>
 </tr>
 <tr>
 <td align="left">有個人 Google 帳號，想先看計畫再改檔</td>
-<td align="left"><a href="https://antigravity.google/docs/getting-started/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="middle" /> Google Antigravity</a></td>
+<td align="left"><a href="https://antigravity.google/docs/getting-started/"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="absmiddle" /> Google Antigravity</a></td>
 <td align="left">可以切到計畫模式：先讀檔、列步驟，你同意才改</td>
 </tr>
 <tr>
 <td align="left">使用開源、可換 Provider 的工具</td>
-<td align="left"><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="middle" /> OpenCode</a></td>
+<td align="left"><a href="https://github.com/anomalyco/opencode"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> OpenCode</a></td>
 <td align="left">適合把 Coding Agent、Provider 與 Router 分開理解</td>
 </tr>
 <tr>
 <td align="left">從 IDE 開始並逐步核准</td>
-<td align="left"><a href="https://github.com/cline/cline"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> Cline</a></td>
+<td align="left"><a href="https://github.com/cline/cline"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> Cline</a></td>
 <td align="left">可以練習逐步核准工具、檔案與 browser 操作</td>
 </tr>
 </tbody>
@@ -177,19 +179,19 @@ git diff --check
 <table align="center">
 <thead><tr><th scope="col">分類</th><th scope="col">專案／文件</th><th scope="col">評分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
 <tbody>
-<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">官方／商業 Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／IDE／desktop／cloud</div><div data-field="use">學 permission、sandbox、project rules 與完整 workflow</div></td><td><div data-field="status">商業；permission prompt 要保留，先從小 repo 開始</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/openai/codex">codex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>app／CLI／IDE／cloud</div><div data-field="use">比較同一代理在本機與遠端的不同工作方式</div></td><td><div data-field="status">活躍；repo 程式碼為 Apache-2.0，app／cloud 依服務條款；不要關掉必要 Approval 或放大 workspace 權限</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／code assistant</div><div data-field="surface"><strong>主要 Surface：</strong>GitHub／IDE／CLI／app</div><div data-field="use">從 IDE 協作走到 issue、branch 與 PR</div></td><td><div data-field="status">商業；雲端和編輯器裡的權限不同，產出仍需人工 review</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="middle" /> <strong><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent + AI editor</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／cloud／SDK</div><div data-field="use">比較 editor、background agent 與其他 Surface</div></td><td><div data-field="status">商業；每個 Surface 的權限與資料邊界要分開確認</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://antigravity.google/docs/getting-started/">Google Antigravity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>app／IDE／CLI／cloud</div><div data-field="use">先看計畫再改檔，也能讓多個助手分工</div></td><td><div data-field="status">商業；CLI 和雲端版預設可能不問就改檔，先查權限設定</div></td></tr>
+<tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">官方／商業 Coding Agents</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/claude.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://code.claude.com/docs/en/overview">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／IDE／desktop／cloud</div><div data-field="use">學 permission、sandbox、project rules 與完整 workflow</div></td><td><div data-field="status">商業；permission prompt 要保留，先從小 repo 開始</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/codex.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/openai/codex">codex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>app／CLI／IDE／cloud</div><div data-field="use">比較同一代理在本機與遠端的不同工作方式</div></td><td><div data-field="status">活躍；repo 程式碼為 Apache-2.0，app／cloud 依服務條款；不要關掉必要 Approval 或放大 workspace 權限</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/github-copilot.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">GitHub Copilot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／code assistant</div><div data-field="surface"><strong>主要 Surface：</strong>GitHub／IDE／CLI／app</div><div data-field="use">從 IDE 協作走到 issue、branch 與 PR</div></td><td><div data-field="status">商業；雲端和編輯器裡的權限不同，產出仍需人工 review</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/grok.png" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://docs.grok.com/build">Grok Build（原 Cursor）</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent + AI editor</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／cloud／SDK</div><div data-field="use">比較 editor、background agent 與其他 Surface</div></td><td><div data-field="status">商業；每個 Surface 的權限與資料邊界要分開確認</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/antigravity.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://antigravity.google/docs/getting-started/">Google Antigravity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>app／IDE／CLI／cloud</div><div data-field="use">先看計畫再改檔，也能讓多個助手分工</div></td><td><div data-field="status">商業；CLI 和雲端版預設可能不問就改檔，先查權限設定</div></td></tr>
 </tbody>
 <tbody>
-<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">開源 Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／desktop</div><div data-field="use">切換 Provider 或相容 endpoint</div></td><td><div data-field="status">活躍；MIT；<code>AGENTS.md</code> 優先，缺少時才用 <code>CLAUDE.md</code></div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／SDK／RPC</div><div data-field="use">從小核心加 extensions、skills 與自訂流程</div></td><td><div data-field="status">活躍；MIT；沒有內建 sandbox，要自行隔離</div></td></tr>
+<tr><th scope="rowgroup" rowspan="6" align="center" valign="middle" width="80">開源 Coding Agents／Harnesses</th><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/opencode.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/anomalyco/opencode">opencode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／desktop</div><div data-field="use">切換 Provider 或相容 endpoint</div></td><td><div data-field="status">活躍；MIT；<code>AGENTS.md</code> 優先，缺少時才用 <code>CLAUDE.md</code></div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/pi.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/earendil-works/pi">pi</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／harness</div><div data-field="surface"><strong>主要 Surface：</strong>terminal／SDK／RPC</div><div data-field="use">從小核心加 extensions、skills 與自訂流程</div></td><td><div data-field="status">活躍；MIT；沒有內建 sandbox，要自行隔離</div></td></tr>
 <tr><td><div data-field="entry"><strong><a href="https://github.com/Aider-AI/aider">aider</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent／pair programmer</div><div data-field="surface"><strong>主要 Surface：</strong>CLI</div><div data-field="use">用 Git diff、commit 與 undo 管理小改</div></td><td><div data-field="status">可用，更新較慢。Apache-2.0。自動提交時仍要保留 Git hook 和人工審查</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／desktop／API</div><div data-field="use">連接 Providers、MCP 與 extensions</div></td><td><div data-field="status">活躍；Apache-2.0；先從低權限 extension 開始</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／SDK</div><div data-field="use">逐步核准工具、檔案與 browser 操作</div></td><td><div data-field="status">活躍；Apache-2.0；IDE Surface 本身不是安全保證</div></td></tr>
-<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/openhands.svg" alt='' width="24" height="24" align="middle" /> <strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong>web／CLI／SDK／cloud</div><div data-field="use">在隔離環境中處理較完整的 issue</div></td><td><div data-field="status">活躍；MIT；任務越大越需要 checkpoint 與人工 review</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/goose.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/aaif-goose/goose">goose</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding／general agent</div><div data-field="surface"><strong>主要 Surface：</strong>CLI／desktop／API</div><div data-field="use">連接 Providers、MCP 與 extensions</div></td><td><div data-field="status">活躍；Apache-2.0；先從低權限 extension 開始</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/cline.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/cline/cline">cline</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>coding agent</div><div data-field="surface"><strong>主要 Surface：</strong>IDE／CLI／SDK</div><div data-field="use">逐步核准工具、檔案與 browser 操作</div></td><td><div data-field="status">活躍；Apache-2.0；IDE Surface 本身不是安全保證</div></td></tr>
+<tr><td><div data-field="entry"><img class="aaz-brand-icon" src="../resources/ui/brands/openhands.svg" alt='' width="24" height="24" align="absmiddle" /> <strong><a href="https://github.com/OpenHands/OpenHands">OpenHands</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>software-development agent platform</div><div data-field="surface"><strong>主要 Surface：</strong>web／CLI／SDK／cloud</div><div data-field="use">在隔離環境中處理較完整的 issue</div></td><td><div data-field="status">活躍；MIT；任務越大越需要 checkpoint 與人工 review</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Workflow 支援</th><td><div data-field="entry"><strong><a href="https://github.com/obra/superpowers">superpowers</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity"><strong>核心身分：</strong>workflow collection</div><div data-field="surface"><strong>主要 Surface：</strong>agent plugin／skills</div><div data-field="use">參考 planning、TDD、debug 與 review 流程</div></td><td><div data-field="status">活躍；MIT；範本要配合你專案自己的檢查關卡</div></td></tr>
@@ -214,7 +216,7 @@ git diff --check
 
 <a id="pr-review"></a>**PR review**
 
-把代理意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
+把助手的意見當成候選 finding。要求它指出檔案、行為、重現方式與建議 Test；沒有證據的猜測不能直接變成阻擋理由。
 
 <a id="ci"></a>**CI**
 
@@ -231,7 +233,7 @@ CI agent 使用唯讀 token、最小 repository 權限與固定輸入。Issue、
 <details markdown="1">
 <summary>⏱ 時間、環境、費用與 secret 邊界</summary>
 
-第一個練習約需 20–40 分鐘。使用可丟棄 repo 或新 branch，先看 `git status`，不要把同事或另一個工具正在修改的檔案交給代理覆蓋。
+第一個練習約需 20–40 分鐘。使用可丟棄 repo 或新 branch，先看 `git status`，不要讓助手覆蓋同事或另一個工具正在修改的檔案。
 
 - API key 放環境變數或工具支援的 secret store，不貼進 prompt、README 或 commit。
 - 先關閉不需要的網路、外部目錄與 shell 權限。

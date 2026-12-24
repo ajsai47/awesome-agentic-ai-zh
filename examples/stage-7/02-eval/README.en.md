@@ -17,7 +17,7 @@ Pairs with core exercise 1 in [C4 — Agent Production Engineering: Testable, Ob
 
 ## Run the model-free tests first
 
-Open PowerShell in this folder and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
+Open PowerShell in the project folder `examples/stage-7/02-eval` and copy. On macOS or Linux, use the [other set of commands](#macos-linux).
 
 ```powershell
 uv venv --python 3.11 --seed .venv
@@ -178,7 +178,7 @@ Common problems:
 
 - ⭐⭐⭐⭐⭐ [promptfoo](https://github.com/promptfoo/promptfoo): version-control cases, providers, and assertions.
 - ⭐⭐⭐⭐⭐ [Anthropic Console Evals](https://console.anthropic.com/workbench/evals): build and compare test sets in Anthropic's interface.
-- ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents): Chapter-style Agent material for filling in the full background.
+- ⭐⭐⭐⭐⭐ [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents): Chapter-style Agent material, in Chinese or English, for filling in the full background.
 - ⭐⭐⭐⭐ [LangSmith](https://smith.langchain.com/): useful for teams already using LangChain or LangGraph.
 - ⭐⭐⭐⭐ [Weights & Biases Weave](https://wandb.ai/site/weave): connect traces, data, and evaluation workflows.
 - ⭐⭐⭐⭐ [Braintrust](https://www.braintrust.dev/): track experiments across model and prompt versions.

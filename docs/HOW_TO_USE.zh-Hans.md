@@ -12,7 +12,7 @@
 
 还没有项目文件？到 [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 选 **Code → Download ZIP** 并解压。
 
-以 C1 的练习为例，在项目最外层打开终端。用 `uv` 装 Python 的话，先[建立并启用虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
+以 C1 的练习为例，在项目最外层打开终端。还没装 Python，先[安装 uv 和 Python 3.12](../resources/setup-guide.zh-Hans.md#install-python)。用 `uv` 装 Python 的话，再[建立并激活虚拟环境](../resources/setup-guide.zh-Hans.md#stage-3)。
 
 再进入练习文件夹：
 
@@ -20,10 +20,11 @@
 cd examples/stage-3/03-react-from-scratch
 ```
 
-按[该题 README](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md) 安装依赖包，下载并启动 Ollama 模型。准备好后，先跑离线测试，再跑程序：
+按[该题 README](../examples/stage-3/03-react-from-scratch/README.zh-Hans.md) 安装依赖包。先跑第一行的离线测试，不用模型。想看模型怎么回答，再打开 Ollama（还没装就到 [ollama.com](https://ollama.com/) 下载），跑后面两行。模型约 1.9 GB，第一次要等它下载：
 
 ```powershell
 python test.py
+ollama pull qwen2.5:3b
 python starter.py
 ```
 
@@ -87,7 +88,7 @@ python starter.py
 2. 用 `git diff` 看刚才改了什么。用 ZIP 下载的话，和原本的文件比一比。只还原自己最后改的地方，再跑一次测试。
 3. 读 README 的成功条件、常见问题与该题测试名称。
 4. 如果助手选错工具，请参考 `examples/stage-5/tool-calling-tutor/`。
-5. 还是找不到原因？可以在 GitHub 开 Issue 提问。附上命令、错误信息、环境版本和相关的修改片段。不要贴 API key 或私人资料。
+5. 还是找不到原因？可以在 GitHub 开 Issue 提问。附上命令、错误信息、环境版本和相关的修改片段。不要贴 API key 或个人信息。
 
 一次只改一个地方，下次看到不同的结果，就比较容易知道该从哪里查起。
 

@@ -44,7 +44,7 @@
 <table align="center">
 <thead><tr><th scope="col" width="31%">我想…</th><th scope="col">从这里开始</th></tr></thead>
 <tbody>
-<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一则消息整理成提醒草稿</a>，不用写代码。</td></tr>
+<tr><td><img class="course-symbol" src="resources/ui/course/everyday-users.webp" width="28" height="28" align="absmiddle" alt=""> <strong>A<br>直接用 AI Agent</strong></td><td>用 <a href="https://muse.ai/">Meta Muse</a> 这类 App <a href="branches/for-everyday-users.zh-Hans.md#reminder-practice">把一条消息整理成提醒草稿</a>，不用写代码。</td></tr>
 <tr><td nowrap><img class="course-symbol" src="resources/ui/course/terminal.webp" width="28" height="28" align="absmiddle" alt=""> <strong>B<br>开发或写程序</strong></td><td>请 <strong>Coding agent</strong> 在你的文件夹里改文件。先<a href="tracks/cli/A1-cli-intro.zh-Hans.md">改一行，再还原</a>。</td></tr>
 <tr><td><img class="course-symbol" src="resources/ui/course/tools.webp" width="28" height="28" align="absmiddle" alt=""> <strong>C<br>自己建一套 Agentic Workflow</strong></td><td>自己写程序，把步骤接成工作流程。先到 C1 做一个<a href="stages/03-tool-use-and-hello-agent.zh-Hans.md">会回答“台北几度”的小工具</a>。第一次写程序，先看<a href="resources/first-python.zh-Hans.md#developer-tools">开发前准备</a>。</td></tr>
 </tbody>
@@ -128,7 +128,7 @@
 <details class="readme-fold" markdown="1">
 <summary>看 C1–C4 各章学什么</summary>
 
-[开发前准备](resources/first-python.zh-Hans.md#developer-tools)　先[用 Python 跑一次范例](resources/first-python.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）资料，再用 Git 保存版本。会了就直接看 C1。
+[开发前准备](resources/first-python.zh-Hans.md#developer-tools)　先[用 Python 跑一次示例](resources/first-python.zh-Hans.md#first-local-exercise)。你会读取一份用字段和值整理的 JSON（JavaScript Object Notation）资料，再用 Git 保存版本。会了就直接看 C1。
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="路线 C 各章">
 <table align="center">
@@ -176,7 +176,7 @@
 
 - Stage 2 · “查台北气温，用摄氏度回答”就是任务说明（**Prompt**）。不给示例、给一个、给几个，分别叫 Zero-Shot、One-Shot、Few-Shot。
 - C1 · 查一次、看结果，再决定要不要继续。这是 **Agent Loop**。
-- C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文件片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
+- C2 · 选出这次要给模型的资料，叫 **Context Engineering**。长期记忆（long-term memory）可以保存你偏好的单位。替文档片段补上地名再建立索引，是情境检索（contextual retrieval）的一种做法。
 - C3 · 先画工作流程图（**Workflow Graph**），再用框架实现。知道城市就查天气，没写城市就先问。
 - B、C 共用 · 可用的工具和必须遵守的规则，都是执行架构（**Harness**）的一部分。
 - C4 · 发出天气通知前，先等人确认（Human-in-the-loop）。
@@ -219,7 +219,7 @@
 <a id="-先收藏的学习入口"></a>
 <a id="-常用学习资源"></a>
 ## <img class="course-symbol" src="resources/ui/course/reading.webp" width="28" height="28" align="absmiddle" alt=""> 常用学习资源
-遇到不懂的词，先查[核心名词表](resources/glossary.zh-Hans.md)。第一次安装工具，照着[设置指南](resources/setup-guide.zh-Hans.md)做。
+遇到不懂的词，先查[术语表](resources/glossary.zh-Hans.md)。第一次安装工具，照着[设置指南](resources/setup-guide.zh-Hans.md)做。
 
 <details class="readme-fold" markdown="1">
 <summary>看十个常用入口，星星越多越建议先读</summary>
@@ -233,14 +233,14 @@
 <tr><td><a href="PROGRESS.zh-Hans.md">学习进度表</a><br>⭐⭐⭐⭐</td><td>记下进度，找下一站</td></tr>
 </tbody>
 <tbody>
-<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">核心名词表</a><br>⭐⭐⭐⭐⭐</td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td></tr>
+<tr><th nowrap scope="rowgroup" rowspan="3" align="center" valign="middle">学习</th><td><a href="resources/glossary.zh-Hans.md">术语表</a><br>⭐⭐⭐⭐⭐</td><td>查术语，例如思维链 Chain-of-Thought（CoT）</td></tr>
 <tr><td><a href="examples/README.zh-Hans.md">可运行示例入口</a><br>⭐⭐⭐⭐⭐</td><td>跑离线测试</td></tr>
 <tr><td><a href="resources/cookbook.zh-Hans.md">实战 Cookbook</a><br>⭐⭐⭐⭐</td><td>跟着示例做一个 Skill</td></tr>
 </tbody>
 <tbody>
-<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">资源工具柜</a><br>⭐⭐⭐⭐⭐</td><td>按任务找指南或示例</td></tr>
+<tr><th nowrap scope="rowgroup" rowspan="4" align="center" valign="middle">查资料</th><td><a href="resources/README.zh-Hans.md">学习资源</a><br>⭐⭐⭐⭐⭐</td><td>按任务找指南或示例</td></tr>
 <tr><td><a href="RESOURCES.zh-Hans.md">完整资源清单</a><br>⭐⭐⭐⭐</td><td>找官方文档、课程和社区</td></tr>
-<tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI Agent 选择指南</a><br>⭐⭐⭐⭐</td><td>比较终端工具</td></tr>
+<tr><td><a href="resources/cli-agents-guide.zh-Hans.md">CLI 助手指南</a><br>⭐⭐⭐⭐</td><td>比较终端工具</td></tr>
 <tr><td><a href="resources/courses.zh-Hans.md">课程与认证地图</a><br>⭐⭐⭐⭐</td><td>找免费课程，分清完成证书、技能徽章和认证考试</td></tr>
 </tbody>
 </table>
@@ -267,7 +267,7 @@
 <a id="-一起改进这张地图"></a>
 ## <img class="course-symbol" src="resources/ui/course/integrate.webp" width="28" height="28" align="absmiddle" alt=""> 一起改进这张地图
 - 发现错字、过时信息或失效链接？可以先看[最近更新](CHANGELOG.md)，再[反馈问题](https://github.com/WenyuChiou/awesome-agentic-ai-zh/issues)。
-- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。系统会先检查授权、封存状态和最近更新，再由维护者决定是否收录。
+- 想推荐项目或教材，请说明它适合放在哪一章，读者能跟着练习什么。系统会先检查授权、归档状态和最近更新，再由维护者决定是否收录。
 - 想提交修改、补翻译，或[认领章节](CONTRIBUTORS.md)？先看[投稿指南](CONTRIBUTING.zh-Hans.md)和[写作规范](resources/style-guide.zh-Hans.md)。
 
 <a id="-重要启发与相关项目"></a>
@@ -302,8 +302,8 @@
 
 <a id="-star-历史"></a>
 ## <img class="course-symbol" src="resources/ui/course/goal.webp" width="28" height="28" align="absmiddle" alt=""> Star 历史
-
 [![本项目的 GitHub Star 历史图](https://api.star-history.com/svg?repos=WenyuChiou/awesome-agentic-ai-zh&type=Date)](https://www.star-history.com/#WenyuChiou/awesome-agentic-ai-zh&Date)
 
+<a id="license"></a>
 ## <img class="course-symbol" src="resources/ui/course/check.webp" width="28" height="28" align="absmiddle" alt=""> License
 采用 MIT 授权，由 [@WenyuChiou](https://github.com/WenyuChiou) 维护。

@@ -4,7 +4,7 @@
 
 # `examples/` — small runnable exercises
 
-> [← Back to the main README](../README.en.md)
+> [← Back to the main route](../README.en.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
@@ -51,7 +51,7 @@ Passing offline tests does not mean a live model answers well.
 
 1. [Setup guide](../resources/setup-guide.en.md): make Python, Git, and the model you chose work first.
 2. [Stage 1: Language Models](../stages/01-llm-basics.en.md): choose a model and understand cost and Context.
-3. [CLI Agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
+3. [CLI agents guide](../resources/cli-agents-guide.en.md): separate a Coding Agent, Router, and Local Runtime.
 
 <a id="first-run"></a>
 ## 🛠 First run: start with a test that uses no model API
@@ -100,6 +100,8 @@ Check the budget first. Paste your practice key at the PowerShell prompt to keep
 $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
 python starter_anthropic.py
 ```
+
+On macOS or Linux, replace the first line with `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`, paste the key, and press Enter. Nothing shows on screen.
 
 A cloud call may use quota or create charges. Before running it, check the current official pricing/usage page and set a limit you accept. Never put a key in source code or a commit.
 

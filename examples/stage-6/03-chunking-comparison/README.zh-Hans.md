@@ -6,7 +6,7 @@
 
 ← 回到 [C2 — 查资料、记偏好](../../../stages/06-memory-rag.zh-Hans.md#练习-3chunking-对照)
 
-**切块（Chunking）**是把长文档分成几段。每段太长，细节容易被忽略。每段太短，一句话可能只剩一半。这次试试不同长度，看看哪一种比较容易找到完整答案。
+**切分**（Chunking）是把长文档分成几段。每段太长，细节容易被忽略。每段太短，一句话可能只剩一半。这次试试不同长度，看看哪一种比较容易找到完整答案。
 
 ## 📌 学习目标
 
@@ -36,6 +36,8 @@
 <a id="-先直接跑-path-a本机与厂商无关免费"></a>
 ## ▶️ 先直接跑本地版（免费，用哪家模型都一样）
 
+在项目最外层打开终端，先[激活 `.venv`](../../../resources/setup-guide.zh-Hans.md#stage-3)，再输入 `cd examples/stage-6/03-chunking-comparison`。接着粘贴命令。
+
 ```powershell
 pip install -r requirements.txt
 python starter.py
@@ -46,7 +48,7 @@ python starter.py
 <details markdown="1">
 <summary>选用版（预览：这一步之后怎么接到 Claude）</summary>
 
-Chunking 这一步只负责“怎么切文档”，跟之后用哪一家模型生成答案无关。这里跑一次 `starter_anthropic.py`，只是先让你看到同一套切块程序，之后会原封不动接到[练习 4](../04-full-rag-pipeline/README.zh-Hans.md) 的 Claude 生成步骤前面。这一步没有调用任何 API，费用是 **$0**。
+Chunking 这一步只负责“怎么切文档”，跟之后用哪一家模型生成答案无关。这里跑一次 `starter_anthropic.py`，只是先让你看到同一套切分程序，之后会原封不动接到[练习 4](../04-full-rag-pipeline/README.zh-Hans.md) 的 Claude 生成步骤前面。这一步没有调用任何 API，费用是 **$0**。
 
 ```powershell
 python starter_anthropic.py
@@ -61,7 +63,7 @@ python test.py
 python test_anthropic.py
 ```
 
-测试只验切块逻辑，不下载模型。
+测试只验切分逻辑，不下载模型。
 
 ## 三种切法
 
@@ -101,10 +103,10 @@ headings = chunk_headings(text)
 
 - Chunk 太大：一段塞太多主题，向量会变得模糊。
 - Chunk 太小：答案需要的前后文可能分散在不同段。
-- PDF 不等于纯文本：先处理分栏、表格、页眉页脚，再切块。
+- PDF 不等于纯文本：先处理分栏、表格、页眉页脚，再切分。
 - CJK 文字不要用 byte 数硬切；用 Python 字符串、tokenizer 或结构化 parser。
 - 进阶做法：先按 heading 切大段，再在段内用固定长度切小段。
 
 </details>
 
-下一步：把切块、embedding、搜索与回答接成 [练习 4：完整 RAG](../04-full-rag-pipeline/README.zh-Hans.md)。
+下一步：到[练习 4：先找资料，再请模型回答（RAG）](../04-full-rag-pipeline/README.zh-Hans.md)，把切分、embedding、搜索和回答接起来。

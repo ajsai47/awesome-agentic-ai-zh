@@ -1,4 +1,4 @@
-# MCP / Skills 集成目录
+# MCP／Skills 目录
 
 > [繁體中文](./mcp-skills-catalog.md) | **简体中文** | [English](./mcp-skills-catalog.en.md)
 
@@ -68,7 +68,7 @@
 16. [网页搜索 / 检索（Web Search / Retrieval）](#16-网页搜索--检索web-search--retrieval)
 17. [安全 / MCP 安全治理](#17-安全--mcp-安全治理)
 
-<small>授权与归档状态核查：2026-12-22 UTC</small>
+<small>授权与归档状态核查：2026-12-22 UTC。Outlook MCP 和 Excalidraw MCP 的授权核查：2026-12-23 UTC</small>
 
 ---
 
@@ -186,9 +186,10 @@
 **适合谁**：用 Anki 学语言 / 医学 / 法律的人——叫 LLM 从教材自动产卡。
 **备注**：需要 Anki 桌面版装 [AnkiConnect](https://ankiweb.net/shared/info/2055492159) addon。
 
+</details>
+
 ---
 
-</details>
 ## 2. 办公文件（Word / Excel / PowerPoint / PDF）
 
 要创建或修改文件，先备份原文件并核对输出；格式正确不代表内容正确。
@@ -288,12 +289,13 @@
 **适合谁**：跨格式批量处理文件、要 throughput 的工程师。
 **备注**：不只是 PDF / Office——还支持冷门格式如 HWP、ODT 等。
 
+</details>
+
 ---
 
-</details>
 ## 3. Google Workspace
 
-Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或 read-only 开始。
+Google Workspace 会涉及邮件、网盘与日历；先从测试账号或 read-only 开始。
 
 <details markdown="1">
 <summary>展开第 3 类精选项目</summary>
@@ -343,9 +345,10 @@ Google Workspace 会涉及邮件、云端硬盘与日历；先从测试账号或
 **适合谁**：只用 Google Sheets、不想装整套 Workspace MCP 的人。
 **备注**：scope 比 google_workspace_mcp 窄，但设置简单。
 
+</details>
+
 ---
 
-</details>
 ## 4. Microsoft 365
 
 Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策。
@@ -398,9 +401,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：M365 系统管理员、要操作 Tenant / 用户 / 策略的人。
 **备注**：对 IT admin 比 end user 更有用。
 
+</details>
+
 ---
 
-</details>
 ## 5. 开发协作（GitHub / Atlassian / Slack…）
 
 开发协作工具可能创建 issue、更新 PR 或发送消息；高影响操作保留人工批准。
@@ -421,7 +425,7 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 
 **教什么**：GitHub 官方 MCP——issue / PR / repo / Actions / Codespaces 操作。
 **适合谁**：需要查 repository、整理 issue 或协助 PR review 的 GitHub 用户。
-**备注**：优先使用 OAuth 或最小权限 token；建立 issue、修改 PR 与触发 workflow 前保留人工批准。想先练习接 MCP，可以从[路线 B 的 B4](../stages/05-claude-code-ecosystem.zh-Hans.md)开始。
+**备注**：优先使用 OAuth 或最小权限 token；建立 issue、修改 PR 与触发 workflow 前保留人工批准。想先练习接 MCP，可以从[路线 B 的 B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 开始。
 
 ### [sooperset/mcp-atlassian](https://github.com/sooperset/mcp-atlassian) ⭐⭐⭐⭐⭐
 
@@ -543,9 +547,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在大型或不熟的 repo 上跑 coding agent、想快速定位又想省 token 的人。
 **备注**：大改后要重新索引（graph 会 stale）；把它的回答当“快速第一手”、load-bearing 的结论（谁调用 X / 这段是不是死码）再用实际代码验证。
 
+</details>
+
 ---
 
-</details>
 ## 6. 数据库
 
 数据库工具先用只读账号、限制 schema，并把查询与写入分开授权。
@@ -673,9 +678,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：在 AWS 上、想让 agent 查询 / 操作云端资源的团队。
 **备注**：AWS 官方维护；沿用你现有的 AWS 登录（CLI profile / IAM role），不用另外管 token。
 
+</details>
+
 ---
 
-</details>
 ## 7. 浏览器自动化 / 网页抓取
 
 浏览器工具能操作真实网站；登录、付款、发布与下载文件要额外设限。
@@ -745,9 +751,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：本地跑浏览器太重 / 要在 cloud 并行跑多个 session 的人。
 **备注**：商业服务（有免费额度），跟 Playwright MCP 互补（local vs cloud）。
 
+</details>
+
 ---
 
-</details>
 ## 8. 设计（Figma / Excalidraw）
 
 设计工具可能改动真实资产；先复制测试稿，再让 Agent 编辑。
@@ -830,9 +837,10 @@ Microsoft 365 集成会沿用组织权限；公司账号先问管理员的政策
 **适合谁**：用 AI 生 UI / mockup / visual design 但结果都很 generic 的开发者；前端 + AI workflow。
 **备注**：不是 MCP server 也不是 Skill 包——是一份"**design language**"reference。让 AI 看到比较高质量的设计词汇才生得出比较好的东西。
 
+</details>
+
 ---
 
-</details>
 ## 9. 监控 / Observability
 
 Observability 工具能看到 trace 与 log；不要把 secret、个人信息或完整客户内容直接发送出去。
@@ -887,11 +895,12 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：用 Datadog 但 Datadog 还没出官方 MCP 的人。
 **备注**：等 Datadog 官方 MCP 出来可能换掉这个。
 
----
-
 </details>
+
+---
 <a id="10-媒体--流媒体youtube--spotify"></a>
 <a id="10-媒体--串流youtube--spotify"></a>
+
 ## 10. 媒体 / 流媒体（YouTube / Spotify）
 
 媒体工具常受账号、地区、版权与 API 配额限制；先核对服务条款。
@@ -944,10 +953,11 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：YouTube 创作者要自动化频道管理。
 **备注**：需要 YouTube Data API key + OAuth。
 
----
-
 </details>
+
+---
 <a id="11-中文生态专用"></a>
+
 ## 11. 中文圈专属
 
 中文社区项目解决本地平台与语言需求；小型项目也要检查最近维护和授权。
@@ -1122,9 +1132,10 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **适合谁**：想评估国产开源 agentic 模型、或需要 Apache-2.0 宽松许可权重的中文开发者。
 **备注**：zai-org 是智谱开源 org；同系列与 weights 的现行入口以官方 repo 和 Hugging Face 组织页为准。
 
+</details>
+
 ---
 
-</details>
 ## 12. 其他常用（Cloudflare / Stripe…）
 
 这组跨多种服务；先按工作选，不要因为“常用”就一次全部安装。
@@ -1178,6 +1189,7 @@ Observability 工具能看到 trace 与 log；不要把 secret、个人信息或
 **备注**：提供 MCP server + Python / TypeScript SDK；可通过 MCP 接到 Claude Code。属"工具聚合器"（跟 n8n / Zapier 自动化平台同类）。
 
 <a id="vercel-skills"></a>
+
 ### [Vercel Skills](https://github.com/vercel-labs/skills) ⭐⭐⭐⭐
 
 <div align="center" markdown="1">
@@ -1288,6 +1300,9 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 <small>投稿者实测 v0.0.165 · 2026-11-25 UTC。许可与文档核查 · 2026-12-07 UTC。</small>
 
 </details>
+
+---
+
 ## 13. 研究工作流 Skills（学术 / paper / 文献）
 
 研究 Skill 能整理文献与写作流程；引用、数据来源和学术诚信仍由研究者负责。
@@ -1357,10 +1372,11 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：同时用 Zotero / Obsidian / Gemini Notebook（旧名 NotebookLM）的研究者，想把它们绑成一个 workspace 给 LLM 操作。
 **备注**：跟单一工具的 MCP（mcp-obsidian、notion-mcp 等）互补——这份是 hub，可集成多个工具。
 
----
-
 </details>
+
+---
 <a id="14-multi-llm-delegation-skills"></a>
+
 ## 14. 把工作交给其他模型的 Skills
 
 委派工具要锁定文件、预算、验收与停止条件；另一个模型不会自动变成正确答案。
@@ -1371,6 +1387,7 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 > ⚠️ **maintainer 自家项目区**：以下是维护者把 daily workflow 抽出来公开的 delegation skills。选收标准是能否锁定责任、输入、输出与验收，不看 popularity。Multi-LLM 工具变化快，请和 C4 的 production framework 一起评估。
 
 <!-- not-an-entry -->
+
 ### Delegation skills 的组合（composition）
 
 下面的 skill 可以组合，但每一个都要有清楚的任务边界与验收。先请一个写好任务单，另一个照单做，第三个对照验收表检查。有一项不符，就退回去改。检查那一步怎么做，可以先练[请另一个助手挑错](../stages/review-and-trim.zh-Hans.md#review)。
@@ -1426,9 +1443,10 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：要协调多个 delegate、想看 multi-agent coordination 怎么打包成 marketplace 的人。
 **备注**：experimental——别把它当生产级 framework，当作维护者把自己 setup 公开的 reference 看就好。要可上线部署的请看 C4 的 LangGraph / Microsoft Agent Framework / CrewAI。
 
+</details>
+
 ---
 
-</details>
 ## 15. 金融 / 交易 Agents
 
 金融工具可能涉及真实资产与高风险决策；本目录只提供研究入口，不构成投资建议。
@@ -1468,9 +1486,10 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：看过 C4 multi-agent 想要一个完整应用案例的学习者；对 agent + 金融交叉领域有兴趣的人。
 **备注**：MIT 授权；**模拟性质、非投资建议**。
 
+</details>
+
 ---
 
-</details>
 ## 16. 网页搜索 / 检索（Web Search / Retrieval）
 
 搜索工具会把查询发送到外部服务；机密词语、配额与来源质量都要先考虑。
@@ -1508,24 +1527,25 @@ for id in $app $db $net "${vols[@]}"; do docker inspect "$id" >/dev/null 2>&1 &&
 **适合谁**：想练习让 Agent 搜索网页，并另外核对来源内容的新手。
 **备注**：需要 Tavily API key；方案与额度可能改变，使用前看当前官方文档。
 
----
-
 ### [last30days](https://github.com/mvanhorn/last30days-skill) ⭐⭐⭐
 
 <div align="center" markdown="1">
 
 | 字段 | 内容 |
 |:---|:---|
-| License | MIT <small>(核查 2026-11-25 UTC)</small> |
+| License | MIT <small>（核查 2026-11-25 UTC）</small> |
 | 推荐度 | ⭐⭐⭐（多来源搜索 Skill） |
 
 </div>
 
 **教什么**：把近期多来源搜索、去重和排序接成一个 Skill。对照摘要和原始链接，看看排序如何影响你先读到的内容。
 **适合谁**：想从单一搜索 API 进阶到多来源调查的人。
-**备注**：用公开主题练习。从 [v4.6.0 的设置说明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md) 开始，在干净环境只选 Hacker News、GitHub，并停用浏览器 Cookie。查询会发送到这两个来源。互动热度不能代替核查。<br><small>2026-11-25 实测：Python 3.12 容器未设置密钥或登录。公开查询“Python 3.15”取得 6 条 Hacker News 和 2 条 GitHub 结果。</small>
+**备注**：用公开主题练习。从 [v4.6.0 的设置说明](https://github.com/mvanhorn/last30days-skill/blob/64b1f006f800640022ce07f51de5ce56aad34b76/CONFIGURATION.md)开始，在干净环境只选 Hacker News、GitHub，并停用浏览器 Cookie。查询会发送到这两个来源。互动热度不能代替核查。<br><small>2026-11-25 实测：Python 3.12 容器未设置密钥或登录。公开查询“Python 3.15”取得 6 条 Hacker News 和 2 条 GitHub 结果。</small>
 
 </details>
+
+---
+
 ## 17. 安全 / MCP 安全治理
 
 安全治理工具用来缩小 Agent 权限和执行范围；正式依赖前仍要做自己的威胁模型。

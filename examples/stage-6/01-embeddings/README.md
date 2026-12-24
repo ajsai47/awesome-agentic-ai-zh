@@ -34,6 +34,8 @@
 <a id="-先直接跑-path-a本機免費"></a>
 ## ▶️ 先直接跑本機版（免費）
 
+在專案最外層開終端機，先[啟用 `.venv`](../../../resources/setup-guide.md#stage-3)，再輸入 `cd examples/stage-6/01-embeddings`。接著貼上指令。
+
 ```powershell
 pip install -r requirements.txt
 python starter.py
@@ -49,6 +51,8 @@ pip install -r requirements.txt
 $env:OPENAI_API_KEY = Read-Host "OpenAI API key"
 python starter_anthropic.py
 ```
+
+一行一行執行。macOS／Linux 把第二行換成 `read -s OPENAI_API_KEY && export OPENAI_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字，這是正常的。
 
 Anthropic 目前沒有自家的 embedding API；[Anthropic 官方 embedding 指南](https://platform.claude.com/docs/en/build-with-claude/embeddings)以 Voyage AI 為主要示例。這份入門程式用 OpenAI，讓你能跟本機結果做簡單對照。
 
@@ -98,4 +102,4 @@ top_idx = np.argsort(-sims)[:top_k]
 
 </details>
 
-下一步：把向量放進 [練習 2：Vector DB](../02-vector-db/README.md)，不必每次從頭比較全部句子。
+下一步：做[練習 2：存進向量資料庫，按意思找](../02-vector-db/README.md)，不必每次從頭比較全部句子。

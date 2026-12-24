@@ -4,7 +4,7 @@
 
 # `examples/` — 可以直接執行的小練習
 
-> [← 回主路線 README](../README.md)
+> [← 回主路線](../README.md)
 
 <!-- freshness: canonical=examples/README.md; verified_on=2026-12-16; scope=example-inventory,local-model-tags,download-sizes,sdk-entry-points; max_age_days=90 -->
 
@@ -52,7 +52,7 @@
 
 1. [安裝與環境設定](../resources/setup-guide.md)：先讓 Python、Git 和你選的模型能用。
 2. [Stage 1：認識語言模型](../stages/01-llm-basics.md)：選模型、看費用與理解 Context。
-3. [CLI Agents 指南](../resources/cli-agents-guide.md)：分清 Coding Agent、Router 與 Local Runtime。
+3. [CLI 助手指南](../resources/cli-agents-guide.md)：分清 Coding Agent、Router 與 Local Runtime。
 
 <a id="first-run"></a>
 ## 🛠 第一次執行：先跑不花模型費的測試
@@ -101,6 +101,8 @@ python starter.py
 $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "ANTHROPIC_API_KEY" -AsSecureString)).Password
 python starter_anthropic.py
 ```
+
+macOS／Linux 把第一行換成 `read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY`，貼上金鑰再按 Enter。畫面不會顯示你貼的字。
 
 雲端呼叫可能使用額度或產生費用。執行前看當日官方 pricing／usage 頁，設定自己能接受的上限；不要把 key 寫進程式或 commit。
 

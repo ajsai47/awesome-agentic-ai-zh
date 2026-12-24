@@ -4,7 +4,7 @@
 
 # Build Your First AI Agent in 7 Steps
 
-> [← Back to main path README](../README.en.md)
+> [← Back to the main route](../README.en.md)
 
 **This walkthrough costs money.** Every example calls the Anthropic API, and there is no local version. Before you start, set a small spending limit on your account, such as `$5`.
 
@@ -19,9 +19,9 @@ From Stage 1 through C4, you’ll add features to the same assistant using each 
 
 > **Before you start**, choose one folder for all your files. Later examples use code from earlier steps.
 >
-> 1. Set up the environment in Stage 0 and install every package there
-> 2. Save each stage to a new file (`step1_*.py`, `step2_*.py`, …)
-> 3. Later stages import from earlier ones via `from step1_xxx import ...`
+> 1. Set up the environment in Step 0 below and install every package there
+> 2. Save each step to a new file (`step1_*.py`, `step2_*.py`, …)
+> 3. Later steps import from earlier ones via `from step1_xxx import ...`
 
 Give **Paper Summary Bot** the URL of an arXiv paper. Its job is to write a 3-paragraph summary, list 5 keywords and compare the paper with related research.
 
@@ -43,7 +43,7 @@ Next, you’ll help the assistant remember relevant information, check the summa
 | 5 · B3 | Package as a Claude Code Skill | One `SKILL.md` file |
 | 6 · C2 | Add RAG and Memory: retrieve old papers, then compare | Medium |
 | 7 · C4 | Add Evals, Observability, human approval/recovery, and Deployment | Larger |
-| 8 · Optional | Choose the smallest interface and a safe exit | Exit, not another rewrite |
+| 8 · Optional | Choose the smallest interface and a safe exit | Choose an interface; no more code |
 
 </div>
 
@@ -65,7 +65,8 @@ Next, you’ll help the assistant remember relevant information, check the summa
 
 <a id="stage-0--environment"></a>
 <a id="-stage-0--environment"></a>
-## 🎒 Stage 0 — Set up your environment
+<a id="-stage-0--set-up-your-environment"></a>
+## 🎒 Step 0 — Set up your environment
 
 Work **outside** the course folder, for example on your desktop. On macOS/Linux, paste this:
 
@@ -115,7 +116,7 @@ $env:ANTHROPIC_API_KEY = "sk-ant-..."
 - `langfuse`: records which steps the assistant took (C4).
 - `fastapi`, `uvicorn`, `pydantic`: turn the assistant into a service other programs can call (C4).
 
-**Two more tools come up later.** The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those two parts and skip running them.
+**Three more tools come up later.** The B3 step uses a coding agent. If you don’t have one, [B1](../tracks/cli/A1-cli-intro.en.md#choose-cli) helps you pick. Not on Claude Code? Take your Skill folder from the [B3 table](../tracks/cli/A2-cli-workflow.en.md#cli-5). The eval tool in 7.1 runs with `npx`, which comes with [Node.js](https://nodejs.org/). Step 7.4 uses Docker. Without them, you can read those three parts and skip running them.
 
 **How much will it cost?** The [official prices](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-22 list `claude-sonnet-5` at `$2 / $10` per million input and output tokens.
 
@@ -316,7 +317,7 @@ if __name__ == "__main__":
 <a id="-c3--framework--reflection"></a>
 ## 🧭 C3 — Switch to a framework and add a self-check (Reflection)
 
-> You installed these packages in Stage 0.
+> You installed these packages in Step 0.
 
 Rewrite with LangGraph and add a self-review node:
 
@@ -457,7 +458,9 @@ your-repo/
 └── .claude/
     └── skills/
         └── paper-summary/
-            └── SKILL.md
+            ├── SKILL.md
+            └── references/
+                └── example-summaries.md
 ```
 
 `SKILL.md` content:
@@ -492,6 +495,8 @@ The user:
 ## References
 - `references/example-summaries.md` — 3 example outputs in the target style
 ```
+
+In `references/example-summaries.md`, paste 3 summaries you like, such as your outputs from the Stage 2 step.
 
 Once placed, **open Claude Code in this repo** — project-level skills auto-load (no install command needed). Claude triggers the skill when the user's input matches the `description`.
 
@@ -818,13 +823,15 @@ Record **Outcome** and **Trajectory** for every case. Iterate on the 16 developm
 
 Langfuse Python SDK v5 requires `langchain-core` 1.0 or later. Run `pip show langfuse langchain-core` to check both installed versions.
 
-> You installed `langfuse` in Stage 0.
+> You installed `langfuse` in Step 0.
 > **Env vars** (apply at [cloud.langfuse.com](https://cloud.langfuse.com)):
 > ```bash
 > export LANGFUSE_PUBLIC_KEY="pk-lf-..."
 > export LANGFUSE_SECRET_KEY="sk-lf-..."
 > export LANGFUSE_BASE_URL="https://cloud.langfuse.com"  # or your self-hosted URL
 > ```
+>
+> On Windows PowerShell, write `$env:LANGFUSE_PUBLIC_KEY = "pk-lf-..."` instead. Do the same for all three lines.
 
 ```python
 # step7_observability.py
@@ -909,7 +916,7 @@ Run the [C4 Safe Execution example](../examples/stage-7/06-safe-execution/README
 <a id="74-deploy-docker--fastapi"></a>
 ### 7.4 Deploy with Docker and FastAPI
 
-> You installed the Python packages in Stage 0.
+> You installed the Python packages in Step 0.
 
 ```python
 # main.py
@@ -1015,6 +1022,8 @@ EXPOSE 8000
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
+On Windows PowerShell, change two things in the commands below. Leave the Dockerfile above as it is. Replace each `\` at the end of a line with `` ` ``. Write `$env:NAME` in place of `$NAME`, for example `$env:ANTHROPIC_API_KEY`.
+
 ```bash
 docker build -t paper-summary-bot .
 docker volume create paper-summary-memory
@@ -1082,7 +1091,7 @@ This walkthrough is longer than a single framework exercise because it shows the
 
 1. Read [Optional: Advanced design](../stages/07.5-advanced-agentic-concepts.en.md) and choose only the advanced ideas this system actually needs.
 2. Then read the full [Optional chapter — Agent Interfaces](../stages/08-agent-interfaces.en.md) to confirm the current API/Fetch is small enough; upgrade to Browser Use, Computer Use, or Sandbox only when the task truly needs it.
-3. To choose a different route, return to the [main-path README](../README.en.md).
+3. To take a different track, compare the [three tracks](../README.en.md#-course-map).
 
 ---
 
@@ -1090,11 +1099,11 @@ This walkthrough is longer than a single framework exercise because it shows the
 
 If you want to go deeper, this paper-summary-bot can extend into:
 
-- **Multi-agent paper review**: two agents play supportive vs adversarial reviewer, while a third plays area chair → [researcher path](../branches/for-researcher.en.md)
-- **Conference report generator**: given a conference proceedings URL, produce per-track high-level summaries → [knowledge-worker path](../branches/for-knowledge-worker.en.md)
-- **Topic trend tracker**: scan arXiv weekly, compare new papers with existing Memory, and produce a weekly digest → [Track A](../branches/for-everyday-users.en.md)
+- **Multi-agent paper review**: two agents play supportive vs adversarial reviewer, while a third plays area chair → [the researcher page](../branches/for-researcher.en.md)
+- **Conference report generator**: given a conference proceedings URL, produce per-track high-level summaries → [the knowledge worker page](../branches/for-knowledge-worker.en.md)
+- **Topic trend tracker**: scan arXiv weekly, compare new papers with existing Memory, and produce a weekly digest → [the scheduling exercise in A4](../branches/for-everyday-users.en.md#build-a-workflow)
 
-Each maps to a specialized branch.
+The first two each have a role page to practice on. The third uses the scheduling taught in Track A.
 
 ---
 

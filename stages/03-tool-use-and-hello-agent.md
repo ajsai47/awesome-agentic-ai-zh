@@ -175,7 +175,7 @@ DeepSeek 於 2026-11-13 公告託管工具。讓模型決定何時搜尋，用�
 |:---|:---|:---|
 | **Chain-of-Thought（CoT）** | 早期 prompt 技巧常要求寫出中間推理。現在不把完整私人思維鏈當成通用輸出要求；需要檢查時，看最後答案與簡短、可驗證的理由 | [Stage 2](02-prompt-engineering.md) |
 | **ReAct** | 在迴圈中交替採取 action、讀 observation、再決定下一步 | 本章練習 3 |
-| **Reflection** | 用一次回饋改下一次嘗試的廣義做法 | 本章下方路由 |
+| **Reflection** | 用一次回饋改下一次嘗試的廣義做法 | 本章下方的「反思」段 |
 | **Reflexion／Self-Refine** | 有明確 Actor／Critic 或自我回饋流程的研究 pattern | 本章概念；持久記憶版到 [C2](06-memory-rag.md) |
 | **Planning** | 先拆成多步，再依結果調整計畫 | [進階設計](07.5-advanced-agentic-concepts.md) |
 
@@ -201,9 +201,9 @@ python -m pip install "openai>=3.5,<4" "anthropic>=1.1,<2"
 python examples/stage-3/01-function-calling/test.py
 ```
 
-看到 `all pass`，表示程式拿到了預設的 26°C，也擋下了清單外的工具。打開 [練習 1](../examples/stage-3/01-function-calling/README.md) 看測試和完整程式。
+看到 `all pass`，表示程式拿到了預設的 26°C，也擋下了清單外的工具。打開[練習 1](../examples/stage-3/01-function-calling/README.md) 看測試和完整程式。
 
-**換本機模型試試。** 打開 Ollama，執行 `ollama pull qwen2.5:3b`。展開下面的「本機版」，把程式存成 `hello_tool.py`。看它能不能根據工具結果回答 26°C。
+**換本機模型試試。** 打開 Ollama，執行 `ollama pull qwen2.5:3b`。展開下面的「本機版」，把程式存在專案根目錄，檔名用 `hello_tool.py`。看它能不能根據工具結果回答 26°C。
 
 <details markdown="1">
 <summary>本機版：Ollama 完整可複製範例（API 費 <code>$0</code>）</summary>
@@ -368,6 +368,8 @@ final = client.messages.create(
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
 
+把程式存在專案根目錄，檔名用 `hello_claude.py`。照本章開頭「環境設定、時間與費用」那一格裝好套件、設好金鑰，再執行 `python hello_claude.py`。
+
 Anthropic client tool 的失敗結果要使用對應 `tool_use_id`，並加上 `"is_error": true`。不要把工具結果插進 system prompt。
 
 </details>
@@ -508,7 +510,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 4. 能用 `enum`、範圍和 `additionalProperties: false` 就明確限制。
 5. Schema 只負責介面；權限、業務規則和資料安全仍在程式驗證。
 
-兩種跑法的完整程式在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.md)，速查表在 [`resources/schema-design-cheatsheet.md`](../resources/schema-design-cheatsheet.md)。
+兩種跑法的完整程式在 [`06-schema-design`](../examples/stage-3/06-schema-design/README.md)。更多寫法和常見錯誤看[工具規格速查表](../resources/schema-design-cheatsheet.md)。
 
 直接複製這張結果卡，不必先畫空表：
 
@@ -519,7 +521,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 結論｜哪個欄位幫助最大：________________
 ```
 
-不要寫「某模型幾乎必錯」。本機版的 API 費用是 `$0`；雲端版五輪比較先保留 `$0.25`。
+只記幾次對、幾次錯，不要寫「某模型幾乎必錯」。本機版的 API 費用是 `$0`；雲端版五輪比較先保留 `$0.25`。
 
 **本機比較選讀。** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) 的 `lfm2.5:8b` 下載約 5.2 GB，實際記憶體需求依環境而異。若要比較，沿用本章成功呼叫、錯誤參數和拒絕的案例。先看 [LFM 1.0 授權](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B)。本課程的標準練習繼續用原本的模型。 <small>查核：2026-12-03 UTC。</small>
 
@@ -528,7 +530,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 <a id="weather-mcp"></a>
 ### 練習 7：把天氣工具接成 MCP
 
-練習 1 的工具只有你的程式能用。改成**模型上下文協定（Model Context Protocol，MCP）**的規格後，別的助手也能接上來用。
+練習 1 的工具只有你的程式能用。改成**模型上下文協定**（Model Context Protocol，MCP）的規格後，別的助手也能接上來用。
 
 這題不呼叫模型，不用金鑰，也不收費。
 
@@ -541,7 +543,7 @@ python examples/stage-3/06-schema-design/test_anthropic.py
 python -m pip install "mcp>=2.4,<3"
 ```
 
-**② 把工具寫成伺服器。** 另開一個空資料夾，存成 `weather_server.py`。
+**② 把工具寫成伺服器。** 另開一個空資料夾，在終端機用 `cd` 進去，存成 `weather_server.py`。
 
 ```python
 from mcp.server import MCPServer
@@ -630,7 +632,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 
 ## 🎒 推薦小專案：安全的天氣小幫手
 
-把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好 `MAX_STEPS` 和逾時限制。
+把 `get_weather`（查氣溫）和 `convert_temperature`（換算單位）放進允許清單。只給讀取權限，檢查參數，設好步數上限（檔案裡叫 `max_iter`）和逾時限制。
 
 自己建三個檔案。
 
@@ -644,9 +646,10 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 2. 換成華氏，結果是 78.8°F 嗎？
 3. 沒說城市，能先問清楚再查嗎？
 4. 請它寄信，程式會擋下這個工具嗎？
-5. 工具一直沒回應，這次呼叫逾時後，助手會停下來嗎？
+5. 讓模擬工具回傳逾時錯誤，助手會停下來嗎？（寫法看[練習 5](../examples/stage-3/05-error-handling/README.md)）
 
-### 🪞 反思（Reflexion / Self-Refine）— 概念 + 路由
+<a id="-反思reflexion--self-refine-概念--路由"></a>
+### 🪞 反思（Reflexion / Self-Refine）— 看結果，再改一次
 
 <details markdown="1">
 <summary>展開 Reflection、Reflexion、Self-Refine 與記憶的關係</summary>
@@ -656,7 +659,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 - **Self-Refine** 常用「產生 → 批評 → 改寫」循環改善同一份輸出。
 - 這些都是 ReAct 的 sibling patterns，不等於 Tool Use，也不一定需要持久記憶。
 
-本章只理解 single-session loop。需要跨 session 保存失敗經驗時，看[怎麼把失敗經驗留到下一次](../resources/agent-memory.md)；需要更完整的 planning、verification 與長時執行，進 [進階設計](07.5-advanced-agentic-concepts.md)。
+本章只理解 single-session loop。需要跨 session 保存失敗經驗時，看[怎麼把失敗經驗留到下一次](../resources/agent-memory.md)；需要更完整的 planning、verification 與長時執行，進[進階設計](07.5-advanced-agentic-concepts.md)。
 
 </details>
 
@@ -664,7 +667,7 @@ Windows 的路徑要寫成 `C:\\Users\\...`，反斜線打兩次。
 
 助手說「我來查台北的氣溫」，哪一行程式才真的去查？先看下表的 **Hugging Face** 天氣範例，再回到練習 1 找出呼叫工具的那一步。
 
-> 推薦度是本 Stage 的學習優先順序，不是人氣排名：`⭐⭐⭐⭐⭐`＝跳過會卡住本章路線；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。
+> 推薦度說的是 C1 先學哪個，不是人氣排名：`⭐⭐⭐⭐⭐`＝沒讀會卡在這一章；`⭐⭐⭐⭐`＝建議優先；`⭐⭐⭐`＝有需要再看；`⭐⭐`＝歷史或少數情境。
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="精選專案與學習資源" data-stage-projects="true">
 <table align="center">

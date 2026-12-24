@@ -177,7 +177,7 @@ Suggested reading order:
 |:---|:---|:---|
 | **Chain-of-Thought (CoT)** | Early prompt techniques often asked for intermediate reasoning. Do not treat a full private chain of thought as a general output requirement; when checking, look at the final answer and a short, verifiable reason | [Stage 2](02-prompt-engineering.en.md) |
 | **ReAct** | Alternate actions and observations in a loop, then decide the next step | Exercise 3 of this chapter |
-| **Reflection** | A broad practice of using one round of feedback to improve the next attempt | The routing section below |
+| **Reflection** | A broad practice of using one round of feedback to improve the next attempt | The Reflection section below |
 | **Reflexion / Self-Refine** | Research patterns with an explicit Actor/Critic or self-feedback process | This chapter’s concepts; persistent-memory version in [C2](06-memory-rag.en.md) |
 | **Planning** | Break the task into steps, then adjust the plan from results | [Advanced design](07.5-advanced-agentic-concepts.en.md) |
 
@@ -205,7 +205,7 @@ python examples/stage-3/01-function-calling/test.py
 
 If you see `all pass`, the program got the expected 26°C and blocked a tool outside the allowlist. Open [Exercise 1](../examples/stage-3/01-function-calling/README.en.md) for the test and full program. Comments and some printed lines in the example programs are in Chinese. The English README explains them.
 
-**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand “Local version” below and save the code as `hello_tool.py`. Does the model use the tool result to answer 26°C?
+**Try a local model.** Start Ollama and run `ollama pull qwen2.5:3b`. Expand “Local version” below and save the code in the project root as `hello_tool.py`. Does the model use the tool result to answer 26°C?
 
 <details markdown="1">
 <summary>Local version: complete copyable Ollama example (API cost <code>$0</code>)</summary>
@@ -370,6 +370,8 @@ final = client.messages.create(
 print("\n".join(block.text for block in final.content if block.type == "text"))
 ```
 
+Save it in the project root as `hello_claude.py`. Install the package and set the key as shown under “setup, time, and costs” near the top of this page, then run `python hello_claude.py`.
+
 An Anthropic client-tool failure must use the corresponding `tool_use_id` and add `"is_error": true`. Do not insert a tool result into the system prompt.
 
 </details>
@@ -510,7 +512,7 @@ You pass when both show `all pass`. The two descriptions are in `starter_bad.py`
 4. Use `enum`, ranges, and `additionalProperties: false` to constrain inputs explicitly when possible.
 5. The schema owns only the interface; the program still validates permissions, business rules, and data safety.
 
-Both complete versions are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md), with a quick reference in [`resources/schema-design-cheatsheet.en.md`](../resources/schema-design-cheatsheet.en.md).
+Both complete versions are in [`06-schema-design`](../examples/stage-3/06-schema-design/README.en.md). For more rules and common mistakes, see the [schema design cheatsheet](../resources/schema-design-cheatsheet.en.md).
 
 Copy this result card directly; you do not need to draw a blank table first:
 
@@ -521,7 +523,7 @@ Good schema | success __ / 5 | main improvement: ________________
 Conclusion | most helpful field: ________________
 ```
 
-Do not write “a certain model almost always fails.” The local version has `$0` in API cost; reserve `$0.25` for five cloud comparisons first.
+Record counts, not verdicts such as “this model almost always fails.” The local version has `$0` in API cost; reserve `$0.25` for five cloud comparisons first.
 
 **Optional local comparison.** [LFM2.5 8B](https://ollama.com/library/lfm2.5/tags) downloads at about 5.2 GB as `lfm2.5:8b`. Memory needs vary. Reuse this chapter's successful call, bad argument, and denial cases. Check the [LFM 1.0 license](https://huggingface.co/LiquidAI/LFM2.5-8B-A1B) first. The standard exercises keep their existing model. <small>Checked 2026-12-03 UTC.</small>
 
@@ -543,7 +545,7 @@ This exercise does not call a model. It needs no API key and costs nothing.
 python -m pip install "mcp>=2.4,<3"
 ```
 
-**② Write the tool as a server.** Create a separate empty folder and save this as `weather_server.py`.
+**② Write the tool as a server.** Create a separate empty folder, `cd` into it in the terminal, and save this as `weather_server.py`.
 
 ```python
 from mcp.server import MCPServer
@@ -632,7 +634,7 @@ On Windows, write each path as `C:\\Users\\...`, with every backslash typed twic
 
 ## 🎒 Recommended mini-project: a safe weather helper
 
-Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments and set `MAX_STEPS` and a timeout.
+Put `get_weather` and `convert_temperature` on the allowlist with read-only access. Check the arguments. Set a step limit (`max_iter` in the file) and a timeout.
 
 Create three files.
 
@@ -646,9 +648,10 @@ Each tool in that example takes a single text argument, so pass the temperature 
 2. Does it convert that to 78.8°F?
 3. If you leave out the city, does it ask before looking up the weather?
 4. If you ask it to send an email, does the program block the tool call?
-5. If the tool never responds, does the call time out and the helper stop?
+5. Make the mock tool return a timeout error. Does the helper stop? ([Exercise 5](../examples/stage-3/05-error-handling/README.en.md) shows how.)
 
-### 🪞 Reflection (Reflexion / Self-Refine) — concept + routing
+<a id="-reflection-reflexion--self-refine--concept--routing"></a>
+### 🪞 Reflection (Reflexion / Self-Refine) — look at the result, then improve it
 
 <details markdown="1">
 <summary>Expand the relationship between Reflection, Reflexion, Self-Refine, and memory</summary>
@@ -666,7 +669,7 @@ This chapter covers a single-session loop only. For carrying failed experiences 
 
 The helper says, “I’ll check the temperature in Taipei.” Which line of code actually looks it up? Read the **Hugging Face** weather example below, then find the tool call in Exercise 1.
 
-> Ratings indicate this Stage’s learning priority, not popularity: `⭐⭐⭐⭐⭐` = skipping it will block this chapter’s route; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
+> Ratings show what to learn first in C1, not popularity: `⭐⭐⭐⭐⭐` = you will get stuck in this chapter without it; `⭐⭐⭐⭐` = recommended early; `⭐⭐⭐` = read if needed; `⭐⭐` = historical or niche context.
 
 <div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected projects and learning resources" data-stage-projects="true">
 <table align="center">
@@ -705,7 +708,7 @@ The helper says, “I’ll check the temperature in Taipei.” Which line of cod
     <tr><td><a href="https://docs.langchain.com/oss/python/langchain/agents">LangChain · Agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td>Compare the tool loop with your own.</td><td>Official guide. Some examples require a model API key.</td></tr>
   </tbody>
   <tbody>
-    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chinese chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use this route for complete Chinese chapters.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle">Chapter-style textbooks</th><td><a href="https://github.com/datawhalechina/hello-agents">hello-agents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Use this route for complete chapters in Chinese or English.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
     <tr><td><a href="https://github.com/jjyaoao/HelloAgents">HelloAgents</a></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td>Run the code alongside the textbook; check the matching branch first.</td><td>Maintained; upstream metadata provides no SPDX</td></tr>
   </tbody>
   <tbody>

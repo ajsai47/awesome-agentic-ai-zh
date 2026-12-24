@@ -2,7 +2,7 @@
 
 # Agent 工具怎麼分：身分、操作介面、部署位置
 
-> [← 回主路線 README](../README.md)
+> [← 回主路線](../README.md) · 選讀：B1 挑工具或 C3 挑框架前再看
 
 <!-- freshness: canonical=resources/agent-paradigms.md; verified_on=2026-12-16; scope=tool-identity,surfaces,deployment,security,project-status; max_age_days=90 -->
 
@@ -20,7 +20,7 @@
 
 </div>
 
-例如，程式開發助手從終端機換到編輯器，改變的是**操作介面（Surface）**。從雲端模型換成本機模型，改變的是**部署方式（Deployment）**。它的**主要用途（Identity）**仍然是幫你寫程式。
+例如，程式開發助手從終端機換到編輯器，改變的是**操作介面**（Surface）。從雲端模型換成本機模型，改變的是**部署位置**（Deployment）。它的**身分**（Identity）仍然是幫你寫程式的助手。
 
 ## 🎯 你會學會什麼
 
@@ -67,7 +67,7 @@
 <a id="-必讀閱讀"></a>
 ## 📚 必修閱讀
 
-1. [CLI Agents 指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
+1. [CLI 助手指南](cli-agents-guide.md)：比較登入、Provider、Sandbox、project rules 與權限。
 2. [C3：Workflow Graph 與 Agent 框架](../stages/04-agent-frameworks.md)：學 Framework 與 Workflow Graph。
 3. [B4：接工具](../stages/05-claude-code-ecosystem.md)：學 Skills、MCP、Hooks 與 Subagents。
 4. [C4：Agent 上線工程](../stages/07-multi-agent-production.md)：學 Harness、Loop、Graph、跨系統 Eval 與上線邊界。
@@ -116,7 +116,7 @@ Hermes Agent 這類工具可以接 Messaging Gateway。你仍要處理主機更�
 
 不論哪條路，都要給子助手明確範圍、輸出格式、預算、停止條件與驗證方式。主助手仍要讀結果；「用了多個 Agent」不是正確性的證明。
 
-延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[可直接複製的 Subagent Cookbook](subagent-cookbook.md)。
+延伸：[B4 的 Subagents](../stages/05-claude-code-ecosystem.md) 與[派工範例集](subagent-cookbook.md)。
 
 ## 🎯 精選 Projects 與學習資源
 

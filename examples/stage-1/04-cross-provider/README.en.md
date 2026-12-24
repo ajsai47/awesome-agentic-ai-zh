@@ -5,7 +5,7 @@
 # Exercise 4: Ask different models the same question (Claude / GPT / Gemini)
 
 Corresponds to [Stage 1 — Language Models](../../../stages/01-llm-basics.en.md) Exercise 4.
-> 🎓 **How to use this**: First run the provided `starter.py` (`python starter.py`), then change exactly one small thing and run the existing test again: `python test.py`. If the test fails, undo or fix that one change and try again. You do not need to rename the file or rewrite the whole solution. See [`docs/HOW_TO_USE.en.md`](../../../docs/HOW_TO_USE.en.md) for the full method.
+> 🎓 Open a terminal in the project folder `examples/stage-1/04-cross-provider`. Install the packages with the commands below. First run the offline test. Then change exactly one thing and run the existing test again. You do not need to rename the file or rewrite the whole solution. To see how a model answers, set one cloud key, or add Ollama as shown in the local version below. [How to use this curriculum](../../../docs/HOW_TO_USE.en.md)
 
 ## Why compare
 
@@ -25,6 +25,7 @@ The steps below use cloud models. If you don’t have a cloud key, start with th
 
 ```bash
 pip install -r requirements.txt
+python test.py
 
 # Set at least one. Any provider without a key is skipped
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -35,7 +36,7 @@ python starter.py
 ```
 
 - **PowerShell** Set a key like this instead: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`. Change the name for the other two.
-- **Python from `uv`** Skip the `pip` line and use `uv run --python 3.12 --with-requirements requirements.txt python starter.py` as the last line.
+- **Python from `uv`** Skip the `pip` line and replace each `python` with `uv run --python 3.12 --with-requirements requirements.txt python`.
 
 Expected output (sample):
 

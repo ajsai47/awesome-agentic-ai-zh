@@ -1,4 +1,4 @@
-# Subagent Cookbook — 15 個派工範例，複製就能用
+# 派工範例集
 
 > **繁體中文** | [简体中文](./subagent-cookbook.zh-Hans.md) | [English](./subagent-cookbook.en.md)
 
@@ -409,5 +409,5 @@ React Hook Form + Zod>. Include: component code, validation schema,
 
 - **想弄懂子助手、Skill 和 MCP 差在哪裡** → [B4 的 5.5](../stages/05-claude-code-ecosystem.md#55--subagentsclaude-code-原生-multi-agent-機制-2025-新功能)
 - **想自己寫子助手、讓幾個分工，或找出問題** → [子助手進階使用](./subagent-advanced.md)
-- **想看子助手跟其他 Agent 做法的差別** → [Agent 運作方式比較](./agent-paradigms.md#subagent--在-agent-runtime-裡再-spawn-agent)
-- **查名詞** → [詞彙表的 Subagent](./glossary.md#subagent子助手)
+- **想看子助手跟其他 Agent 做法的差別** → [Agent 工具怎麼分](./agent-paradigms.md#subagent--在-agent-runtime-裡再-spawn-agent)
+- **查名詞** → [名詞表的 Subagent](./glossary.md#subagent子助手)

@@ -24,7 +24,9 @@ Describe what happened. The tutor uses these four situations to choose what to c
 
 ## Install
 
-Open a terminal in the project folder that contains `stages` and `examples`. Choose one of the two install options below.
+The tutor runs inside Claude Code. If you have not installed it, see [Open Claude Code for the first time](../../../resources/setup-guide.en.md#-d--open-claude-code-for-the-first-time).
+
+Need the project files? On [GitHub](https://github.com/WenyuChiou/awesome-agentic-ai-zh), choose **Code → Download ZIP** and unzip the file. Then open a terminal in the folder that contains `stages` and `examples`. Choose one of the two install options below.
 
 ### Option A: user-level (shared across all projects)
 
@@ -113,6 +115,8 @@ From the top-level project folder, run this command to check the tutor’s five 
 python examples/stage-5/tool-calling-tutor/evals/check_evals.py
 ```
 
+If you installed Python with `uv`, replace `python` with `uv run --python 3.12 python`.
+
 If you see `PASS: 5/5`, all five cases describe the expected behavior and the referenced files were found. This check runs without a model. To grade actual model responses, see [promptfoo](https://github.com/promptfoo/promptfoo). The bundled `evals.json` is for this example’s checker.
 
 ## Relationship to other resources
@@ -121,7 +125,7 @@ If you see `PASS: 5/5`, all five cases describe the expected behavior and the re
 2. If you see `Expected exactly one tool call; received 0.`, the model didn’t ask the program to check the weather. After installing the tutor, type `/tool-calling-tutor` in Claude Code, paste the message, and ask, “What should I check first?”
 3. Make one change and run `python starter.py` again. Look for `C1 Exercise 1 Ollama check passed` to confirm it worked.
 
-To check what data a tool can accept, use the [schema design cheat sheet](../../../resources/schema-design-cheatsheet.en.md). Look up unfamiliar terms in the [glossary](../../../resources/glossary.en.md).
+To check what data a tool can accept, use the [schema design cheatsheet](../../../resources/schema-design-cheatsheet.en.md). Look up unfamiliar terms in the [glossary](../../../resources/glossary.en.md).
 
 ## What this skill does NOT handle
 

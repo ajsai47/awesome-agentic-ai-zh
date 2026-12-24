@@ -43,6 +43,8 @@ EXCLUDE_PATTERNS: list[str] = []  # mirror files now validated (see module docst
 # Markdown link with anchor: [text](path.md#anchor) or [text](#anchor)
 # Anchor part: starts with # then any non-) char
 ANCHOR_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]*?)#([^)]+)\)')
+# The same link written as HTML, as on a button or a card of the course map.
+HTML_ANCHOR_LINK_RE = re.compile(r'<a\b[^>]*?\shref\s*=\s*["\']([^"\'#]*)#([^"\']+)["\']', re.IGNORECASE)
 
 # Relative link or image without an anchor, in Markdown or HTML. GitHub answers 404
 # when the file is missing; the site quietly falls back to the canonical page, so a
@@ -183,6 +185,23 @@ def anchor_exists(content: str, fragment: str) -> bool:
     )
 
 
+def named_differently_on_github(content: str, fragment: str) -> bool:
+    """True when only the site has this anchor, so the link does nothing on GitHub.
+
+    GitHub keeps the space after a course icon and the invisible U+FE0F inside
+    some emoji: ``## <img ...> License`` is ``#-license`` there, not ``#license``.
+    An explicit ``<a id>`` above the heading works in both places.
+    """
+    if fragment in collect_explicit_anchors(content):
+        return False
+    visible = strip_code_blocks(content)
+    same_in_both = {
+        slugify(m.group(2)) for m in HEADER_RE.finditer(visible)
+        if '<img' not in m.group(0) and '\ufe0f' not in m.group(0)
+    }
+    return slugify(fragment) not in same_in_both
+
+
 def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, str]]:
     """
     Extract (line_no, target_file, anchor) tuples from anchor-style links.
@@ -191,9 +210,10 @@ def parse_anchor_links(content: str, file_path: Path) -> list[tuple[int, str, st
     clean = strip_code_blocks(content, source=str(file_path))
     results = []
     for lineno, line in enumerate(clean.split('\n'), 1):
-        for m in ANCHOR_LINK_RE.finditer(line):
-            target_raw = m.group(2).strip()
-            anchor = m.group(3).strip()
+        links = [m.group(2, 3) for m in ANCHOR_LINK_RE.finditer(line)]
+        links += HTML_ANCHOR_LINK_RE.findall(INLINE_CODE_RE.sub('', line))
+        for target_raw, anchor in links:
+            target_raw, anchor = target_raw.strip(), anchor.strip()
             # Skip external URLs (http://..., https://...)
             if target_raw.startswith(('http://', 'https://')):
                 continue
@@ -250,6 +270,8 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
                 own_content = content
             if not anchor_exists(own_content, anchor):
                 broken.append((path, lineno, f'same-file anchor not found: #{anchor}'))
+            elif named_differently_on_github(own_content, anchor):
+                broken.append((path, lineno, f'needs <a id="{anchor}"></a> to work on GitHub'))
         else:
             # Cross-file: resolve target path relative to current file
             tgt_path = (path.parent / target_raw).resolve()
@@ -265,6 +287,10 @@ def validate_file(path: Path, repo_root: Path) -> list[tuple[Path, int, str]]:
             if not anchor_exists(target_content, anchor):
                 broken.append(
                     (path, lineno, f'anchor not found in {target_raw}: #{anchor}')
+                )
+            elif named_differently_on_github(target_content, anchor):
+                broken.append(
+                    (path, lineno, f'{target_raw} needs <a id="{anchor}"></a> to work on GitHub')
                 )
     for lineno, target in missing_link_targets(content, path):
         broken.append((path, lineno, f'target file not found: {target}'))

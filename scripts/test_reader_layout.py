@@ -3,6 +3,8 @@
 from html import unescape
 from pathlib import Path
 import re
+import string
+import unicodedata
 
 import pytest
 
@@ -502,6 +504,52 @@ def test_no_title_hides_inside_a_box() -> None:
     assert {page: titles for page, titles in hidden.items() if titles} == {}
 
 
+BLOCK = ("address|article|aside|blockquote|center|dd|details|dialog|div|dl|dt|fieldset|figcaption|figure|footer|form|"
+         "h[1-6]|header|hr|li|main|nav|ol|p|section|summary|table|tbody|td|tfoot|th|thead|tr|ul")
+STARTS_HTML = re.compile(rf" {{0,3}}</?(?:{BLOCK})(?:\s|/?>|$)", re.I)
+LONE_TAG = re.compile(r" {0,3}(?:<[a-zA-Z][\w-]*(?:\s[^<>]*)?/?>|</[a-zA-Z][\w-]*\s*>)\s*$")
+
+
+def shown_as_typed(text: str) -> list[str]:
+    """Titles and bold words that the site formats but GitHub prints with their # or ** marks."""
+    found, in_html, above = [], False, ""
+    # GitHub counts ASCII marks and Unicode punctuation, not other symbols.
+    punctuation = lambda mark: mark in string.punctuation or unicodedata.category(mark)[0] == "P"
+    word = lambda mark: bool(mark) and not mark.isspace() and not punctuation(mark)
+    for line, code in zip(text.split("\n"), code_line_flags(text)):
+        # HTML runs on until a blank line, so a title anywhere below a tag is still HTML.
+        if not line.strip():
+            in_html = False
+        elif not code and (STARTS_HTML.match(line) or (not above.strip() and LONE_TAG.match(line))):
+            in_html = True
+        if in_html and not code and (re.match(r" {0,3}#{1,6}\s", line) or re.search(r"\*\*\S|\]\(", re.sub(r"`[^`]*`", "", line))):
+            found.append(line)
+        above = line
+        plain = "" if code else re.sub(r"`[^`]*`", "`code`", line)
+        marks = [mark.start() for mark in re.finditer(r"\*\*", plain)]
+        for start, end in zip(marks[::2], marks[1::2]):
+            # Punctuation just inside the marks needs a space or punctuation just outside them.
+            opens = punctuation(plain[start + 2]) and word(plain[max(start - 1, 0):start])
+            closes = punctuation(plain[end - 1]) and word(plain[end + 2:end + 3])
+            if opens or closes:
+                found.append(line)
+    return found
+
+
+def test_github_formats_every_title_and_bold_word() -> None:
+    assert shown_as_typed("**切分（Chunking）**是") and shown_as_typed("叫**「切分」**。")
+    assert shown_as_typed("</details>\n## Next") == ["## Next"]
+    assert shown_as_typed('</details>\n<a id="12"></a>\n## 12.') == shown_as_typed("</ul>\n## 12.") == ["## 12."]
+    assert shown_as_typed("**切分**（Chunking）是 **`a`** 和**工具**。升到**26℃**時\n```text\n**（a）**b\n```") == []
+    assert shown_as_typed('</details>\n\n<a id="next"></a>\n\n## Next') == []
+    pages = [page for page in all_pages() if not page.name.startswith("CHANGELOG")]
+    typed = {page.relative_to(ROOT).as_posix(): shown_as_typed(page.read_text(encoding="utf-8")) for page in pages}
+    assert {page: lines for page, lines in typed.items() if lines} == {}
+    # With "middle", GitHub draws an icon a few pixels below the words next to it.
+    low = re.compile(r"""<img [^>]*\balign=["']?middle""")
+    assert [page.relative_to(ROOT).as_posix() for page in pages if low.search(page.read_text(encoding="utf-8"))] == []
+
+
 def test_a_practice_section_holds_only_exercises() -> None:
     """The site names the ### titles under a closed section, so a note there would look like one more exercise."""
     exercise = re.compile(r"(?:(?:核心)?(?:練習|练习) |(?:Core )?[Ee]xercise )\d+|A\d · ")
@@ -515,6 +563,30 @@ def test_a_practice_section_holds_only_exercises() -> None:
             assert exercises in ([], titles), page.relative_to(ROOT).as_posix()
             found += bool(exercises)
     assert found > 30
+
+
+def test_every_stop_keeps_the_seven_signposts() -> None:
+    # Stage 0 shows the same signposts as pictures, so its titles carry no symbols.
+    stops = [page for folder in ("stages", "tracks/cli") for page in (ROOT / folder).glob("*.md")
+             if not page.name.startswith(("00-", "DESIGN"))]
+    assert len(stops) == 48
+    missing = {}
+    for page in stops:
+        titles = set(re.findall(r"^## (.)", page.read_text(encoding="utf-8"), re.M))
+        if lost := set("📌🚪🧩📚🛠🎯✅") - titles:
+            missing[page.relative_to(ROOT).as_posix()] = lost
+    assert missing == {}
+
+
+def test_a_check_date_is_never_hidden_from_the_reader() -> None:
+    # Only the machine marker at the top of a page may keep a date in a comment.
+    hidden = [
+        (page.relative_to(ROOT).as_posix(), comment)
+        for page in all_pages()
+        for comment in re.findall(r"<!--.*?-->", page.read_text(encoding="utf-8"), re.S)
+        if re.search(r"\b20\d\d-\d\d-\d\d\b", comment) and not comment.startswith("<!-- freshness:")
+    ]
+    assert hidden == []
 
 
 # These pages give fewer stars on purpose, and the same row says why.
@@ -534,10 +606,14 @@ def test_a_resource_has_the_same_stars_on_every_page() -> None:
         text, rows = page.read_text(encoding="utf-8"), re.compile(r"<tr\b.*?</tr>", re.S)
         for row in rows.findall(text) + rows.sub("", text).splitlines():
             ratings, link = set(re.findall("⭐+", row)), re.search(r'https?://[^\s"<>)|]+', row)
-            if link and len(ratings) == 1:
-                # A folder inside a repository belongs to that repository.
-                repository = re.match(r"https://github\.com/[\w.-]+/[\w.-]+", link[0])
-                url = (repository[0] if repository else re.sub(r"[#?].*", "", link[0])).rstrip("/").lower()
+            guide = re.search(r'(?:\]\(|href=")(?!\w+:)([^)"#\s]+?)(?:\.en|\.zh-Hans)?\.md\b', row)
+            if (link or guide) and len(ratings) == 1:
+                if link:
+                    # A folder inside a repository belongs to that repository.
+                    repository = re.match(r"https://github\.com/[\w.-]+/[\w.-]+", link[0])
+                    url = (repository[0] if repository else re.sub(r"[#?].*", "", link[0])).rstrip("/").lower()
+                else:  # one of our own guides, the same one in every language
+                    url = (page.parent / guide[1]).resolve().relative_to(ROOT).as_posix()
                 found.setdefault(url, {}).setdefault(len(ratings.pop()), set()).add(page.relative_to(ROOT).as_posix())
     assert len(found) > 200
     fewer = {url: [pages for _, pages in sorted(stars.items())[:-1]] for url, stars in found.items() if len(stars) > 1}
@@ -566,8 +642,21 @@ def test_assistant_names_keep_the_same_brand_icons_in_every_locale(stem: str, co
         icons = [re.search(r'src="([^"]+)"', tag)[1] for tag in tags]
         # The name is right next to the icon, so a screen reader should not hear it twice.
         assert all(re.search(r"alt=(?:\"\"|'')", tag) for tag in tags)
+        assert all('align="absmiddle"' in tag for tag in tags)
         assert all((path.parent / icon).resolve().is_file() for icon in icons)
         seen.append(icons)
     assert len(seen[0]) == count and seen[0] == seen[1] == seen[2]
     for icon in ("github-copilot", "opencode", "goose", "cline", "pi", "openhands"):
         assert f"{icon}.svg: " in sources
+
+
+def test_menus_cards_and_the_footer_break_between_words() -> None:
+    # Without it the phone menu read 路線 C — 自己建一 / 套 Agentic Workflow.
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.md-sidebar :is\(\.md-nav__link \.md-ellipsis, label\.md-nav__title\) \{([^}]*)\}", css)
+    assert rule, "the menu entries and the phone menu title share one rule"
+    assert "word-break: keep-all" in rule[1] and "text-wrap: balance" in rule[1]
+    # Under keep-all, Safari breaks only at a space or a <wbr>. A card needs both rules to stay inside its box.
+    task = re.search(r"\.md-typeset \.aaz-role-task \{([^}]*)\}", css)
+    assert task and "word-break: keep-all" in task[1] and "overflow-wrap: anywhere" in task[1]
+    assert ":is(.md-sidebar, .md-footer) .aaz-menu-word { white-space: nowrap; }" in css

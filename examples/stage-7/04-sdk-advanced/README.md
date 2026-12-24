@@ -4,7 +4,7 @@
 
 # 進階選修：一邊顯示答案，一邊確認 Cache
 
-**串流輸出（Streaming）**讓你在回答寫完前就能讀到前幾個字。**提示詞快取（Prompt caching）**則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
+**串流輸出**（Streaming）讓你在回答寫完前就能讀到前幾個字。**提示詞快取**（Prompt caching）則讓模型服務有機會重用先前處理過的相同開頭，例如一大段重複的指令。
 
 對應 [C4 — Agent 上線工程：可測、可看、可停、可恢復](../../../stages/07-multi-agent-production.md) 選修 B。Streaming 與 Cache 是體驗／成本技巧，不取代 Approval、Checkpoint 或 Recovery。
 
@@ -16,7 +16,7 @@
 
 ## 先跑不花模型費的測試
 
-在這個資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
+在專案的 `examples/stage-7/04-sdk-advanced` 資料夾開 PowerShell，直接複製。macOS／Linux 用[另一組指令](#macos-linux)。
 
 ```powershell
 uv venv --python 3.11 --seed .venv

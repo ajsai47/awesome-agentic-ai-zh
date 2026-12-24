@@ -6,7 +6,7 @@
 
 先挑一个你想做的示例，照着第一步试一次。需要更完整的做法时，再展开后面的步骤。
 
-如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看[完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md)。
+如果名词还不熟，先回 [B4：接工具](../stages/05-claude-code-ecosystem.zh-Hans.md)。想比较 OpenRouter、Pi、OpenCode 与 Ollama，直接看 [CLI 助手指南](cli-agents-guide.zh-Hans.md)。
 
 ## 📌 这份 Cookbook 帮你做什么
 
@@ -130,7 +130,7 @@ Skill 可以指挥 Agent 使用已有工具，但 Skill 本身不是新的 API�
 
 **成果：** 做出一个两数相加的 MCP tool，并让 Claude Code 看见它。
 
-先在干净的 Python 环境安装目前稳定的 MCP SDK：
+这一页的 `python` 命令，都要先激活虚拟环境。还没有的话，先[安装 uv 和 Python 3.12](setup-guide.zh-Hans.md#install-python)，再[建立虚拟环境](setup-guide.zh-Hans.md#stage-3)。接着安装目前稳定的 MCP SDK：
 
 ```bash
 python -m pip install "mcp>=2,<3"
@@ -384,10 +384,10 @@ ollama pull gemma4:e4b
 <details markdown="1">
 <summary>展开主要路径：OpenCode＋Ollama</summary>
 
-先在终端中进入由 Git 管理的练习文件夹，用 `git status` 确认没有待处理的更改。启动 Ollama 后，安装并打开 OpenCode。已安装的人只运行第二行。
+先在终端中进入由 Git 管理的练习文件夹，用 `git status` 确认没有待处理的更改。启动 Ollama 后，安装并打开 OpenCode。已安装的人只运行第二行。在 Windows PowerShell 里，先装 [Node.js](https://nodejs.org/)，再把第一行换成 `npm install -g @opencode/cli`。
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 opencode
 ```
 
@@ -403,9 +403,9 @@ OpenCode 会到 `http://127.0.0.1:11434` 查找 Ollama。输入 `/models`，选�
 </details>
 
 <details markdown="1">
-<summary>展开 Aider 替代路径、Pi／OpenRouter入口与排错</summary>
+<summary>展开 Aider 替代路径、Pi／OpenRouter 入口与排错</summary>
 
-Aider 官方建议使用 `aider-install`，Ollama model prefix 使用 `ollama_chat/`：
+先[激活虚拟环境](setup-guide.zh-Hans.md#stage-3)。Aider 官方建议用 `aider-install` 安装。Ollama 的模型名称前面要加 `ollama_chat/`：
 
 ```bash
 python -m pip install aider-install
@@ -417,7 +417,7 @@ aider --model ollama_chat/gemma4:e4b
 
 - [Pi](https://github.com/earendil-works/pi) 是可扩展的 Agent harness 与 Coding Agent；它默认继承启动者权限，敏感项目要另外使用 sandbox 或 container。
 - [OpenRouter](https://openrouter.ai/docs/quickstart) 提供多模型统一 API 与 provider routing；它会产生云端费用，资料政策也取决于所选 provider。
-- [完整 CLI Agent 指南](cli-agents-guide.zh-Hans.md) 说明何时选 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本地 runtime。
+- [CLI 助手指南](cli-agents-guide.zh-Hans.md)说明何时选 Claude Code、OpenCode、Pi、Aider、OpenRouter 或本地 runtime。
 
 常见问题：
 
@@ -491,6 +491,8 @@ aider --model ollama_chat/gemma4:e4b
   </tbody>
 </table>
 
+<small>四个文档技能的许可核查 · 2026-12-23 UTC</small>
+
 ## ✅ 完成检查与下一站
 
 - [ ] 我完成至少一份 recipe，而且能指出生成的文件、tool 或回答。
@@ -499,4 +501,4 @@ aider --model ollama_chat/gemma4:e4b
 - [ ] 我知道使用的是官方功能还是 Community Integration。
 - [ ] 任何写入或大量改动都有 preview、diff 或人工批准。
 
-接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills Catalog](mcp-skills-catalog.zh-Hans.md)。
+接着回 [B4](../stages/05-claude-code-ecosystem.zh-Hans.md) 选下一个能力；要找更多工具，进入 [MCP／Skills 目录](mcp-skills-catalog.zh-Hans.md)。
